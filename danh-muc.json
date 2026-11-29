@@ -15,6 +15,20 @@
    "chain": "a203a50d719f133d03e59efb2af2bbf58d77c7569f106634fb43600d5b2baec1",
    "khoa": "ce407f7ed7ef",
    "ly_do": "weekly"
+  },
+  {
+   "stt": 2,
+   "tuan": "2026-W48",
+   "luc": "2026-11-29T13:13:08.071Z",
+   "tep": "sao-luu/2026/2026-W48-0002.json.enc",
+   "so_muc": 101,
+   "seq": 353,
+   "epoch": "abf47f259ae834e3",
+   "sha256": "b0e7081dfc47375d6f5fb17111c09f82ef44b17b47160f9f3fc3e9b3e4af9d88",
+   "truoc": "a203a50d719f133d03e59efb2af2bbf58d77c7569f106634fb43600d5b2baec1",
+   "chain": "5436be4a39aeda258bdcf0b5dc6d997845d481e3842c9adf9741a4b305a1005c",
+   "khoa": "ce407f7ed7ef",
+   "ly_do": "weekly"
   }
  ]
 }
