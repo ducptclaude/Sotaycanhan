@@ -41,6 +41,30 @@ Mỗi phiên bản là một **nhánh cố định** `phien-ban/vX.Y.Z` trên Gi
 
 *1.9.0 và 1.10.0 được gộp vào `main` cùng 1.11.0; 1.13.5 cùng 1.14.0; 1.14.3 cùng 1.15.0; ảnh đại diện (PR #28) cùng 1.16.0; 1.1.0 là bản đầu tiên. Bản đang chạy trên Railway: **v1.16.2**.*
 
+## Điểm sao lưu – khôi phục hiện tại (cập nhật 2026-12-07)
+
+| Loại | Điểm khôi phục | Chi tiết |
+|---|---|---|
+| **Code đang chạy** | **v1.16.2** | `main` = `4ab5fe3`, cùng mã nguồn với nhánh `phien-ban/v1.16.2` (`375c2f4`) – đã so khớp, không khác dòng nào. `/health` báo `"ver":"1.16.2"` |
+| **Code bản trước** | v1.16.1 | Nhánh `phien-ban/v1.16.1` – dùng khi cần quay lại ngay trước 1.16.2 |
+| **Dữ liệu (GitHub)** | 2026-W49 #3 – 06/12/2026 20:13 | Nhánh `sao-luu-du-lieu`, 62 mục, SHA-256 `f3e4a1fc61d8…`. Chuỗi băm 3 bản: **toàn vẹn** (`node server/kiem-tra-sao-luu.js`) |
+| Dữ liệu bản trước | 2026-W48 #2 – 29/11/2026 20:13 | 101 mục, SHA-256 `b0e7081dfc47…` |
+
+**Lưu ý số mục:** bản 06/12 có 62 mục, ít hơn bản 29/11 (101 mục). Nếu tuần qua bạn **không** chủ động xoá dữ liệu thì **đừng** để bản sao lưu tuần sau ghi đè lên làm điểm mới nhất trước khi kiểm tra. Cách kiểm tra: giải mã cả 2 bản (lệnh 2 ở HUONG-DAN.md §4e) và so sánh. Các bản cũ không bị xoá, nên bản 29/11 vẫn khôi phục được.
+
+**Đang chờ, chưa triển khai** (chưa vào `main`, không phải điểm khôi phục):
+
+| PR | Nội dung |
+|---|---|
+| [ducptclaude/Sotaycanhan#33](https://github.com/ducptclaude/Sotaycanhan/pull/33) | v1.17.0: App 1 Sổ Tài Chính (iOS). Nhánh `phien-ban/v1.17.0` đã có nhưng **chưa chạy trên Railway** |
+| [ducptclaude/Sotaycanhan#34](https://github.com/ducptclaude/Sotaycanhan/pull/34) | Chuẩn bị App 2 & App 3 |
+| [ducptclaude/Sotaycanhan#35](https://github.com/ducptclaude/Sotaycanhan/pull/35) | v1.18.0: Nhiều tài khoản gia đình, **thay đổi cách lưu dữ liệu** |
+
+**Trước khi gộp bản đổi dữ liệu (1.18.0):**
+1. App → nút trạng thái → **🗄️ Sao lưu ngay**, để có điểm khôi phục dữ liệu mới nhất trên GitHub.
+2. Bấm **☁️ Tải bản sao máy chủ**, để giữ thêm một tệp `.json` trên máy.
+3. Ghi lại điểm code `phien-ban/v1.16.2` (hoặc bản cuối cùng đã chạy ổn).
+
 ## Cách rollback
 
 ### Cách 1 – Nhanh nhất, trên Railway (không đụng code) – khuyên dùng khi bản mới lỗi
