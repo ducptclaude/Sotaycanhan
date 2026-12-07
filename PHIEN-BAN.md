@@ -6,6 +6,7 @@ Mỗi phiên bản là một **nhánh cố định** `phien-ban/vX.Y.Z` trên Gi
 
 | Phiên bản | Ngày | Commit | Nội dung | Tải về |
 |---|---|---|---|---|
+| **v1.19.3** | 2026-12-07 | _(sau khi gộp)_ | Sổ tổng: MỌI lối vào mục của sổ con (ô ngang trang chủ, thanh bên, thanh đáy, menu Khác, liên kết cũ) đều mở đúng sổ /taichinh · /hoctap · /suckhoe | |
 | **v1.19.2** | 2026-12-07 | _(sau khi gộp)_ | Nút "Về Sổ tổng" ở 3 sổ; giữ đăng nhập khi chuyển sổ (trong thời gian tự khoá); tên sổ và các mục không bị mất chữ | |
 | **v1.19.1** | 2026-12-07 | _(sau khi gộp)_ | Sổ tổng: bấm Tài chính / Sức khỏe / Học tập ở thanh bên mở sổ riêng /taichinh · /suckhoe · /hoctap | |
 | **v1.19.0** | 2026-12-07 | _(sau khi gộp)_ | 3 sổ trên web theo đường dẫn /taichinh · /hoctap · /suckhoe, dùng chung dữ liệu với Sổ tổng; manifest riêng từng sổ | [code](https://github.com/ducptclaude/Sotaycanhan/tree/claude/chia-3-duong-dan) |
