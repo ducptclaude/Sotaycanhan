@@ -6,6 +6,7 @@ Mỗi phiên bản là một **nhánh cố định** `phien-ban/vX.Y.Z` trên Gi
 
 | Phiên bản | Ngày | Commit | Nội dung | Tải về |
 |---|---|---|---|---|
+| **v1.17.0** | 2026-12-07 | `a5144f4` | App 1 Sổ Tài Chính (iOS): chế độ chỉ Tài chính, Face ID gốc, build TestFlight, trang chính sách quyền riêng tư | [code](https://github.com/ducptclaude/Sotaycanhan/tree/phien-ban/v1.17.0) · [.zip](https://github.com/ducptclaude/Sotaycanhan/archive/refs/heads/phien-ban/v1.17.0.zip) |
 | **v1.16.2** | 2026-11-28 | `8a853c8` | Số dài không bị cắt trên điện thoại, menu Khác = thanh bên web, chấm trạng thái đồng bộ | [code](https://github.com/ducptclaude/Sotaycanhan/tree/phien-ban/v1.16.2) · [.zip](https://github.com/ducptclaude/Sotaycanhan/archive/refs/heads/phien-ban/v1.16.2.zip) |
 | **v1.16.1** | 2026-11-28 | `5a71f33` | Bảng Thông báo khi bấm 🔔 (như app khác): nhắc nhở, cần chú ý, lịch sử hoạt động | [code](https://github.com/ducptclaude/Sotaycanhan/tree/phien-ban/v1.16.1) · [.zip](https://github.com/ducptclaude/Sotaycanhan/archive/refs/heads/phien-ban/v1.16.1.zip) |
 | **v1.16.0** | 2026-11-28 | `2073269` | Giao diện 3 phong cách (Light Premium · Light Analytics · Dark Digital) + Sáng/Tối/Theo máy, dashboard số liệu thật, ảnh đại diện | [code](https://github.com/ducptclaude/Sotaycanhan/tree/phien-ban/v1.16.0) · [.zip](https://github.com/ducptclaude/Sotaycanhan/archive/refs/heads/phien-ban/v1.16.0.zip) |
