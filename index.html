@@ -10,10 +10,10 @@
 <script>/* 3 đường dẫn = 3 app trên web: /taichinh · /hoctap · /suckhoe (dùng chung tài khoản & dữ liệu với Sổ tổng "/") */(function(){var m={taichinh:'fin',hoctap:'learn',suckhoe:'life'},p=location.pathname.replace(/^\/+|\/+$/g,'').toLowerCase();if(!window.SCN_APP&&m[p]){window.SCN_APP=m[p];window.SCN_PATH='/'+p;}})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <script>if(window.SCN_PATH){document.querySelector('link[rel="manifest"]').href=window.SCN_PATH+'.webmanifest';document.title={fin:'Sổ Tài Chính',learn:'Sổ Học Tập',life:'Sổ Sức Khỏe & Đời Sống'}[window.SCN_APP];}</script>
-<link rel="icon" href="icons/favicon.ico?v=1.19.0" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=1.19.0">
-<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=1.19.0">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=1.19.0">
+<link rel="icon" href="icons/favicon.ico?v=1.19.1" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=1.19.1">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=1.19.1">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=1.19.1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1365,7 +1365,7 @@ button.acctbtn{padding:0;font:inherit;cursor:pointer;color:inherit}
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="hdr-l"><a class="hdr-logo" href="#tong-quan" aria-label="Trang chủ"><img src="assets/happylucky-logo-512.png?v=1.19.0" alt=""></a><div>
+    <div class="hdr-l"><a class="hdr-logo" href="#tong-quan" aria-label="Trang chủ"><img src="assets/happylucky-logo-512.png?v=1.19.1" alt=""></a><div>
       <h1 id="title">Tổng quan</h1>
       <div class="sub" id="subtitle">Sổ cá nhân · Tài chính</div>
     </div></div>
@@ -1378,7 +1378,7 @@ button.acctbtn{padding:0;font:inherit;cursor:pointer;color:inherit}
 <button class="fab" id="fab" aria-label="Thêm" data-act="fab">+</button>
 <button class="syncfab none" id="syncfab" data-act="sync-now" aria-label="Đồng bộ ngay" title="Đồng bộ ngay" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 21v-5h5"/><path d="M3 12A9 9 0 0 1 18.4 5.6L21 8"/><path d="M21 3v5h-5"/></svg><span class="bd" hidden></span></button>
 <nav class="tabs" id="tabs" aria-label="Điều hướng chính">
-  <a class="nv-brand" href="#tong-quan" aria-label="Sổ Cá Nhân"><img src="assets/happylucky-logo-512.png?v=1.19.0" alt=""><span><b>Sổ Cá Nhân</b><small>Quản lý cá nhân</small></span></a>
+  <a class="nv-brand" href="#tong-quan" aria-label="Sổ Cá Nhân"><img src="assets/happylucky-logo-512.png?v=1.19.1" alt=""><span><b>Sổ Cá Nhân</b><small>Quản lý cá nhân</small></span></a>
   <a href="#tong-quan" data-tab="home"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg></span>Trang chủ</a>
   <a href="#tai-chinh" data-tab="fin"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></span>Tài chính</a>
   <a href="#suc-khoe" data-tab="health"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></span>Sức khỏe</a>
@@ -1386,7 +1386,7 @@ button.acctbtn{padding:0;font:inherit;cursor:pointer;color:inherit}
   <button type="button" class="nv-more" data-act="more" aria-label="Mục khác: Lịch, Kế hoạch, Mục tiêu, Thói quen, Tài khoản…"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>Khác</button>
 </nav>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
-<div class="lock" id="lock"><div class="lockbox"><div class="hd"><div class="logo"><img src="assets/happylucky-logo-512.png?v=1.19.0" alt=""><span>🔒</span></div><div class="brand">SỔ CÁ NHÂN</div><h2>Đang mở…</h2></div></div></div>
+<div class="lock" id="lock"><div class="lockbox"><div class="hd"><div class="logo"><img src="assets/happylucky-logo-512.png?v=1.19.1" alt=""><span>🔒</span></div><div class="brand">SỔ CÁ NHÂN</div><h2>Đang mở…</h2></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1812,7 +1812,7 @@ const accList = () => Object.entries(S.accounts).map(([id, a]) => ({ id, ...a })
 const accName = id => (S.accounts[id] && S.accounts[id].name) || '(đã xoá)';
 
 // ================= PWA: LƯU TRÊN MÁY (IndexedDB) + ĐỒNG BỘ + TRẠNG THÁI MẠNG =================
-const APP_VER = '1.19.0';
+const APP_VER = '1.19.1';
 const STANDALONE_HOST = /^https?:$/.test(location.protocol); // chạy độc lập qua web (Railway) – không phụ thuộc Claude
 const IDB = { db: null, pending: 0, cfg: { url: '', token: '', auto: true }, lastSync: 0, lastSyncAt: 0, syncing: false, syncErr: '', device: '' };
 function idbOpen() {
@@ -3844,6 +3844,8 @@ function navBuild() { // thêm các mục "Khác" vào thanh bên (chỉ hiện 
   }
   more.insertAdjacentHTML('beforebegin', `<div class="nv-sep nv-d" aria-hidden="true">Khác</div>` + NAV_MORE.map(([h, k, l]) => `<a href="#${h}" data-nav="${h}" class="nv-d${h === 'ca-nhan' ? ' nv-acct' : ''}"><span class="ic">${dbIc(k)}</span>${l}</a>`).join(''));
   NAV_MAIN.forEach(h => { const a = nav.querySelector(`a[href="#${h}"][data-tab]`); if (a) a.dataset.nav = h; });
+  // Sổ tổng trên web: Tài chính / Sức khỏe / Học tập mở sổ riêng (/taichinh · /suckhoe · /hoctap) – cùng tài khoản & dữ liệu
+  if (APP_MODE === 'all' && !NATIVE) [['tai-chinh', '/taichinh'], ['suc-khoe', '/suckhoe'], ['hoc-tap', '/hoctap']].forEach(([h, u]) => { const a = nav.querySelector(`a[data-tab][data-nav="${h}"]`); if (a) { a.setAttribute('href', u + '#' + h); a.title = 'Mở sổ riêng: ' + location.host + u; } });
 }
 function moreMenu() { // "Khác" ở thanh điều hướng đáy (điện thoại): cùng danh sách với thanh bên của web
   const cur = navKey(UI.tab);
