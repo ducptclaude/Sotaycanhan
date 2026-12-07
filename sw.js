@@ -10,7 +10,7 @@
      Khoá 'scn-sync' (Web Locks) đảm bảo trang và Service Worker không đồng bộ cùng lúc. */
 const VERSION = 'scn-v1.19.3';
 const SHELL = VERSION + '-shell', RUNTIME = VERSION + '-rt', FONTS = 'scn-fonts', OCR = 'scn-ocr', SHARE = 'scn-share';
-const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png?v=1.19.3', './icons/icon-512.png?v=1.19.3', './icons/maskable-192.png?v=1.19.3', './icons/maskable-512.png?v=1.19.3', './icons/apple-touch-icon.png?v=1.19.3', './icons/favicon-32.png?v=1.19.3', './icons/favicon-16.png?v=1.19.3', './icons/favicon.ico?v=1.19.3', './assets/happylucky-logo-512.png?v=1.19.3', './assets/dang-nhap-fintech-dt.webp', './assets/dang-nhap-fintech-web.webp', './assets/dang-nhap-lua-dt.webp', './assets/dang-nhap-lua-web.webp', './assets/i18n-en.json']; // ảnh nền đăng nhập: hiện cả khi mất mạng
+const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png?v=1.19.3', './icons/icon-512.png?v=1.19.3', './icons/maskable-192.png?v=1.19.3', './icons/maskable-512.png?v=1.19.3', './icons/apple-touch-icon.png?v=1.19.3', './icons/favicon-32.png?v=1.19.3', './icons/favicon-16.png?v=1.19.3', './icons/favicon.ico?v=1.19.3', './assets/happylucky-logo-512.png?v=1.19.3', './assets/i18n-en.json']; // ảnh nền đăng nhập (8 ảnh Sáng/Tối): không tải trước – SW tự lưu ảnh máy đã dùng
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(PRECACHE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.registration.active ? null : self.skipWaiting()));

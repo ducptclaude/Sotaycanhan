@@ -1365,8 +1365,10 @@ button.acctbtn{padding:0;font:inherit;cursor:pointer;color:inherit}
 /* ===== v1.19.3 · Màn đăng nhập kính mờ – Sáng: teal · Tối: navy → teal → blue neon, 2 hình nền đổi nhanh: fintech (mặc định) · lụa vàng ===== */
 .lock{--lk-glass:rgba(255,255,255,.14);--lk-in:rgba(12,28,24,.55);--lk-acc:#5EEAD4;--lk-acc-rgb:94,234,212;--lk-link:#99F6E4;
   --lk-cta:#0D9488;--lk-cta-h:#0F766E;--lk-cta-sh:0 10px 24px rgba(13,148,136,.40);--lk-badge:linear-gradient(135deg,#2DD4BF,#0D9488);--lk-badge-ink:#fff;
-  background:#022C22 url(assets/dang-nhap-fintech-dt.webp) center top/cover no-repeat;padding:max(23vh,calc(29vw + 52px),calc(env(safe-area-inset-top) + 150px)) 20px calc(28px + env(safe-area-inset-bottom))}
-html[data-lkbg="lua"] .lock{background-image:url(assets/dang-nhap-lua-dt.webp);padding-top:max(16vh,calc(env(safe-area-inset-top) + 28px))}
+  background:#0B4F4A url(assets/dang-nhap-fintech-dt-sang.webp) center top/cover no-repeat;padding:max(23vh,calc(29vw + 52px),calc(env(safe-area-inset-top) + 150px)) 20px calc(28px + env(safe-area-inset-bottom))}
+:root[data-theme="dark"] .lock{background-color:#06122E;background-image:url(assets/dang-nhap-fintech-dt-toi.webp)}
+html[data-lkbg="lua"] .lock{background-image:url(assets/dang-nhap-lua-dt-sang.webp);padding-top:max(16vh,calc(env(safe-area-inset-top) + 28px))}
+:root[data-theme="dark"][data-lkbg="lua"] .lock{background-image:url(assets/dang-nhap-lua-dt-toi.webp)}
 :root[data-theme="dark"] .lock{--lk-glass:rgba(10,22,48,.55);--lk-in:rgba(6,14,32,.62);--lk-acc:#22D3EE;--lk-acc-rgb:34,211,238;--lk-link:#7DD3FC;
   --lk-cta:linear-gradient(90deg,#0B1F4D 0%,#0E7490 45%,#14B8A6 70%,#3B82F6 100%);--lk-cta-h:linear-gradient(90deg,#102a63 0%,#0891B2 45%,#2DD4BF 70%,#60A5FA 100%);
   --lk-cta-sh:0 0 0 1px rgba(34,211,238,.45),0 0 18px rgba(34,211,238,.45),0 10px 26px rgba(59,130,246,.35);--lk-badge:linear-gradient(135deg,#22D3EE,#3B82F6);--lk-badge-ink:#04122e}
@@ -1408,8 +1410,10 @@ html:not([data-lkbg="lua"]) .lockbox .lk-brand{visibility:hidden}
 .lockbox .lk-bioln:hover{color:#fff;text-decoration:underline}
 .lockbox .msg{border-radius:12px}
 @media (min-width:760px) and (min-aspect-ratio:1/1){
-  .lock{background-image:url(assets/dang-nhap-fintech-web.webp);background-position:left center;align-items:center;justify-content:flex-start;padding:32px 0 32px 6vw}
-  html[data-lkbg="lua"] .lock{background-image:url(assets/dang-nhap-lua-web.webp);padding:32px 0 32px 6vw}
+  .lock{background-image:url(assets/dang-nhap-fintech-web-sang.webp);background-position:left center;align-items:center;justify-content:flex-start;padding:32px 0 32px 6vw}
+  html[data-lkbg="lua"] .lock{background-image:url(assets/dang-nhap-lua-web-sang.webp);padding:32px 0 32px 6vw}
+  :root[data-theme="dark"] .lock{background-image:url(assets/dang-nhap-fintech-web-toi.webp)}
+  :root[data-theme="dark"][data-lkbg="lua"] .lock{background-image:url(assets/dang-nhap-lua-web-toi.webp)}
   .lock::before{background:linear-gradient(90deg,rgba(2,30,24,.45) 0%,rgba(2,30,24,.18) 38%,transparent 60%)}
   :root[data-theme="dark"] .lock::before{background:linear-gradient(90deg,rgba(4,12,36,.68) 0%,rgba(4,14,40,.40) 45%,rgba(4,14,40,.22) 100%)}
   .lock::after{display:none}
