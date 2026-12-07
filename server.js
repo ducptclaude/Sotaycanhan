@@ -60,9 +60,27 @@ const SEC = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-orig
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
   ...(process.env.RAILWAY_PUBLIC_DOMAIN ? { 'Strict-Transport-Security': 'max-age=15552000' } : {}) };
 
+// ---- 3 app trên web: /taichinh · /hoctap · /suckhoe = cùng trang index.html (trang tự chọn chế độ theo đường dẫn), dùng chung tài khoản & dữ liệu ----
+const WEB_APPS = { taichinh: { mode: 'fin', name: 'Sổ Tài Chính', short: 'Tài Chính', home: 'tai-chinh', desc: 'Thu chi, ngân sách, vay nợ, tiết kiệm, tài sản.', share: true },
+  hoctap: { mode: 'learn', name: 'Sổ Học Tập', short: 'Học Tập', home: 'hoc-tap', desc: 'Tiếng Anh, thẻ từ, khoá học, đọc sách.' },
+  suckhoe: { mode: 'life', name: 'Sổ Sức Khỏe & Đời Sống', short: 'Sức Khỏe', home: 'suc-khoe', desc: 'Sức khỏe, lịch, nhắc nhở, kế hoạch.' } };
+{
+  let base = {}; try { base = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8')); } catch (e) { }
+  for (const [k, a] of Object.entries(WEB_APPS)) { // manifest riêng → "Thêm vào MH chính" ra đúng app, mở đúng đường dẫn
+    const m = { ...base, name: a.name, short_name: a.short, description: a.desc, id: '/' + k, start_url: '/' + k + '#' + a.home, scope: '/',
+      icons: (base.icons || []).map(i => ({ ...i, src: '/' + i.src.replace(/^\.?\//, '') })), shortcuts: undefined, share_target: undefined };
+    if (a.share && base.share_target) m.share_target = { ...base.share_target, action: '/share-target' };
+    const buf = Buffer.from(JSON.stringify(m, null, 1));
+    FILES.set('/' + k + '.webmanifest', { type: TYPES['.webmanifest'], buf, gz: zlib.gzipSync(buf, { level: 9 }), etag: '"' + crypto.createHash('sha1').update(buf).digest('base64').slice(0, 16) + '"', cache: 'no-cache' });
+  }
+}
 function serveStatic(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return false;
   let p; try { p = decodeURIComponent(req.url.split('?')[0]); } catch (e) { return false; }
+  { // /TaiChinh, /taichinh/ … → /taichinh (giữ ?… và #…; đường dẫn có "/" cuối làm sai đường dẫn tương đối của ảnh, icon)
+    const k = p.replace(/^\/+|\/+$/g, '').toLowerCase();
+    if (WEB_APPS[k]) { if (p !== '/' + k) { const q = req.url.indexOf('?'); res.writeHead(301, { Location: '/' + k + (q >= 0 ? req.url.slice(q) : ''), ...SEC }); res.end(); return true; } p = '/index.html'; }
+  }
   if (p === '/') p = '/index.html';
   const f = FILES.get(p); if (!f) return false;
   const h = { 'Content-Type': f.type, 'Cache-Control': f.cache, 'ETag': f.etag, 'Vary': 'Accept-Encoding', ...SEC };

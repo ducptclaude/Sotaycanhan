@@ -6,6 +6,7 @@ Mỗi phiên bản là một **nhánh cố định** `phien-ban/vX.Y.Z` trên Gi
 
 | Phiên bản | Ngày | Commit | Nội dung | Tải về |
 |---|---|---|---|---|
+| **v1.19.0** | 2026-12-07 | _(sau khi gộp)_ | 3 sổ trên web theo đường dẫn /taichinh · /hoctap · /suckhoe, dùng chung dữ liệu với Sổ tổng; manifest riêng từng sổ | [code](https://github.com/ducptclaude/Sotaycanhan/tree/claude/chia-3-duong-dan) |
 | **v1.18.0** | 2026-12-07 | _(sau khi gộp)_ | Nhiều tài khoản gia đình: mã mời, kho dữ liệu riêng từng người, mã khôi phục, trang quản trị thành viên, thông báo biến động theo từng người, mã hoá dữ liệu khi lưu (`DATA_KEY`) | [code](https://github.com/ducptclaude/Sotaycanhan/tree/claude/nhieu-tai-khoan-gia-dinh) |
 | **v1.17.0** | 2026-12-07 | `a5144f4` | App 1 Sổ Tài Chính (iOS): chế độ chỉ Tài chính, Face ID gốc, build TestFlight, trang chính sách quyền riêng tư | [code](https://github.com/ducptclaude/Sotaycanhan/tree/phien-ban/v1.17.0) · [.zip](https://github.com/ducptclaude/Sotaycanhan/archive/refs/heads/phien-ban/v1.17.0.zip) |
 | **v1.16.2** | 2026-11-28 | `8a853c8` | Số dài không bị cắt trên điện thoại, menu Khác = thanh bên web, chấm trạng thái đồng bộ | [code](https://github.com/ducptclaude/Sotaycanhan/tree/phien-ban/v1.16.2) · [.zip](https://github.com/ducptclaude/Sotaycanhan/archive/refs/heads/phien-ban/v1.16.2.zip) |

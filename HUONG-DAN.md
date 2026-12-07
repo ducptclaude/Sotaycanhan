@@ -152,6 +152,19 @@ Lệnh 1 kiểm tra chuỗi băm (không cần mã) · lệnh 2 giải mã thử
 
 **Mã khôi phục khi quên mật khẩu – biến `BACKUP_TOKEN` (từ bản 1.14.1):** đặt biến `BACKUP_TOKEN` trên Railway (Variables) bằng một chuỗi dài, bí mật, cất riêng. Khi đã đặt, màn **Quên mật khẩu** CHỈ nhận mã này (SYNC_TOKEN không còn đặt lại được mật khẩu) → tách mã đồng bộ và mã khôi phục. Chưa đặt thì dùng SYNC_TOKEN như trước. Đặt lại mật khẩu sẽ đăng xuất mọi thiết bị khác; sai mã nhiều lần bị khoá tạm như đăng nhập. Không nhầm với `BACKUP_KEY` (khoá mã hoá bản sao lưu GitHub).
 
+## 4h. Ba sổ trên web: /taichinh · /hoctap · /suckhoe (từ bản 1.19.0)
+| Địa chỉ | Sổ | Mục có trong sổ |
+|---|---|---|
+| `…/` | **Sổ tổng** | Đầy đủ mọi mục (như trước) |
+| `…/taichinh` | Sổ Tài Chính | Báo cáo, thu chi, lịch sử, ngân sách, vay nợ, tiết kiệm, tài sản, ví & ngân hàng |
+| `…/hoctap` | Sổ Học Tập | Tổng quan, tiếng Anh, thẻ từ, khoá học, đọc sách, nhật ký học |
+| `…/suckhoe` | Sổ Sức Khỏe & Đời Sống | Sức khỏe, lịch, nhắc nhở, kế hoạch, sự kiện, uống thuốc, mục tiêu, thói quen, ghi chép, danh bạ |
+
+- **Cùng một tài khoản, cùng một kho dữ liệu**: nhập ở sổ nào thì Sổ tổng thấy ngay, đăng nhập 1 lần dùng cho cả 4 địa chỉ.
+- Mỗi sổ **Thêm vào MH chính** thành 1 app riêng (tên, trang mở đầu riêng). Chạy được khi mất mạng.
+- Chuyển sổ: 👤 Tài khoản → **🗂️ Các sổ**.
+- Gõ hoa/thường hay thêm `/` cuối đều được (tự chuyển về `/taichinh`).
+
 ## 4g. Nhiều tài khoản trong gia đình (từ bản 1.18.0)
 Mỗi người một tài khoản và **kho dữ liệu riêng** trên chính máy chủ Railway của anh – miễn phí, không giới hạn số người (thiết kế cho < 10 người).
 
