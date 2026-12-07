@@ -37,6 +37,7 @@ Repo có sẵn `server.js`, `package.json`, `railway.json`: Railway tự cài th
 | `DATABASE_URL` | ✅ khuyên dùng | `${{Postgres.DATABASE_URL}}` – lưu dữ liệu vào Postgres, **không mất khi triển khai lại**. Không có thì cần Volume `/data`. |
 | `GITHUB_TOKEN` | Tuỳ chọn | Bật **sao lưu hằng tuần lên GitHub** (xem mục 6). |
 | `BACKUP_KEY` | Tuỳ chọn | Khoá mã hoá bản sao lưu. Không đặt thì dùng `SYNC_TOKEN` – **nên đặt riêng** để đổi `SYNC_TOKEN` không ảnh hưởng bản sao cũ. |
+| `DATA_KEY` | Tuỳ chọn | (bản 1.18) **Mã hoá dữ liệu khi lưu** trong Postgres / tệp (AES-256-GCM, ≥ 16 ký tự). Lộ CSDL cũng không đọc được nội dung. ⚠️ **MẤT `DATA_KEY` = MẤT DỮ LIỆU** – cất 2 nơi. Đặt sai/đổi khoá → máy chủ **dừng khởi động** (không ghi đè dữ liệu). |
 | `BACKUP_WEEKDAY`, `BACKUP_HOUR` | Tuỳ chọn | Lịch sao lưu (mặc định Chủ nhật 20 giờ, giờ Việt Nam; 0 = Chủ nhật … 6 = Thứ 7). |
 
 Kiểm tra máy chủ: mở `…/health` → `"sync":true` (đồng bộ bật) · `"storage":"postgres"` (lưu bền vững) · `"push":true` · `"backup":true` (đã đặt GITHUB_TOKEN).
@@ -150,6 +151,37 @@ Lệnh 1 kiểm tra chuỗi băm (không cần mã) · lệnh 2 giải mã thử
 - Các máy khác đang dùng mã cũ sẽ tự hiện màn hình **Đăng nhập** → đăng nhập 1 lần → tiếp tục đồng bộ như cũ.
 
 **Mã khôi phục khi quên mật khẩu – biến `BACKUP_TOKEN` (từ bản 1.14.1):** đặt biến `BACKUP_TOKEN` trên Railway (Variables) bằng một chuỗi dài, bí mật, cất riêng. Khi đã đặt, màn **Quên mật khẩu** CHỈ nhận mã này (SYNC_TOKEN không còn đặt lại được mật khẩu) → tách mã đồng bộ và mã khôi phục. Chưa đặt thì dùng SYNC_TOKEN như trước. Đặt lại mật khẩu sẽ đăng xuất mọi thiết bị khác; sai mã nhiều lần bị khoá tạm như đăng nhập. Không nhầm với `BACKUP_KEY` (khoá mã hoá bản sao lưu GitHub).
+
+## 4h. Ba sổ trên web: /taichinh · /hoctap · /suckhoe (từ bản 1.19.0)
+| Địa chỉ | Sổ | Mục có trong sổ |
+|---|---|---|
+| `…/` | **Sổ tổng** | Đầy đủ mọi mục (như trước) |
+| `…/taichinh` | Sổ Tài Chính | Báo cáo, thu chi, lịch sử, ngân sách, vay nợ, tiết kiệm, tài sản, ví & ngân hàng |
+| `…/hoctap` | Sổ Học Tập | Tổng quan, tiếng Anh, thẻ từ, khoá học, đọc sách, nhật ký học |
+| `…/suckhoe` | Sổ Sức Khỏe & Đời Sống | Sức khỏe, lịch, nhắc nhở, kế hoạch, sự kiện, uống thuốc, mục tiêu, thói quen, ghi chép, danh bạ |
+
+- **Cùng một tài khoản, cùng một kho dữ liệu**: nhập ở sổ nào thì Sổ tổng thấy ngay, đăng nhập 1 lần dùng cho cả 4 địa chỉ.
+- Mỗi sổ **Thêm vào MH chính** thành 1 app riêng (tên, trang mở đầu riêng). Chạy được khi mất mạng.
+- Chuyển sổ: 👤 Tài khoản → **🗂️ Các sổ**.
+- Gõ hoa/thường hay thêm `/` cuối đều được (tự chuyển về `/taichinh`).
+
+## 4g. Nhiều tài khoản trong gia đình (từ bản 1.18.0)
+Mỗi người một tài khoản và **kho dữ liệu riêng** trên chính máy chủ Railway của anh – miễn phí, không giới hạn số người (thiết kế cho < 10 người).
+
+| Việc | Cách làm |
+|---|---|
+| Mời người thân | Chủ (quản trị viên): 👤 Tài khoản → **👨‍👩‍👧 Thành viên gia đình → ➕ Tạo mã mời** → gửi mã `MOI-XXXXX-XXXXX` qua Zalo. Mã dùng 1 lần, hết hạn sau 7 ngày, tối đa 20 mã chờ |
+| Người được mời | Mở web / app → màn đăng nhập → **Có mã mời? Tạo tài khoản** → nhập mã, ID, mật khẩu → **lưu mã khôi phục** (chỉ hiện 1 lần) |
+| Quên mật khẩu | Màn đăng nhập → **Quên mật khẩu?** → nhập ID + **mã khôi phục** của chính mình → mật khẩu mới (app cấp mã khôi phục mới). Mất mã: quản trị viên bấm **Đặt lại MK** |
+| Quản trị viên | Thấy tên, số thiết bị, **số mục & dung lượng** của từng người – **không xem được** giao dịch người khác. Khoá / mở khoá, đặt lại mật khẩu, xoá tài khoản (xoá luôn dữ liệu, cần xác thực lại) |
+| Thành viên | Tự xoá tài khoản của mình (cần mật khẩu). Không thấy mục quản trị |
+
+- **Dữ liệu cũ của anh giữ nguyên**: tài khoản chủ trước đây tự thành *quản trị viên*, dùng tiếp kho dữ liệu cũ, các máy không phải đăng nhập lại.
+- **Thông báo biến động kiểu ngân hàng** (số tiền, số dư) chỉ gửi tới thiết bị của **đúng chủ dữ liệu**; số dư tính trên dữ liệu của người đó.
+- **Một máy dùng chung**: đăng nhập tài khoản khác → app hỏi rồi **xoá dữ liệu người trước khỏi máy** (trên máy chủ vẫn còn) để không lẫn dữ liệu.
+- **Sao lưu tuần lên GitHub** gồm dữ liệu của mọi người (đã mã hoá). Xuất riêng 1 người: `node server/kiem-tra-sao-luu.js --khoa-tep <tệp mã> --xuat moi-nhat --nguoi <ID>`.
+- `SYNC_TOKEN` / `BACKUP_TOKEN` chỉ đặt lại được mật khẩu **tài khoản chủ**, không dùng được cho thành viên.
+- Chi phí Railway với 5 người: dữ liệu mỗi người vài MB, RAM tăng không đáng kể → vẫn nằm trong gói Hobby **5 USD/tháng**.
 
 **Giao diện Sáng / Tối và ngôn ngữ Tiếng Việt / English (từ bản 1.13.0):** chọn ở ⚙️ Ứng dụng & dữ liệu, 👤 Tài khoản › 🎨 Giao diện & ngôn ngữ, hoặc nút nhanh 🌙 / EN dưới màn đăng nhập. *Theo máy* = tự đổi theo chế độ sáng/tối của điện thoại. Lựa chọn lưu riêng trên từng máy. English: từ điển `assets/i18n-en.json` (~2.650 cụm) chỉ tải khi chọn, được lưu sẵn để dùng khi mất mạng; dữ liệu bạn nhập (ghi chú, tên tài khoản…) không bị đổi. Tên can chi âm lịch và nội dung đọc dài (truyện, tóm tắt sách) giữ tiếng Việt. Thêm chữ mới vào app: chạy lại bộ trích chữ rồi bổ sung bản dịch vào tệp từ điển.
 

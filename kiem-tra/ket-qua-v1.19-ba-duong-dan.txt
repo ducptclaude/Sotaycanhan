@@ -1,0 +1,20 @@
+✓ chuyển hướng /taichinh/ → /taichinh
+✓ chuyển hướng /TaiChinh → /taichinh
+✓ chuyển hướng /hoctap/?a=1 → /hoctap?a=1
+✓ /taichinh trả trang app
+✓ /hoctap trả trang app
+✓ /suckhoe trả trang app
+✓ manifest riêng /suckhoe.webmanifest
+✓ app Tài chính nhận ảnh chia sẻ
+✓ /taichinh: chế độ Tài chính, mở trang Báo cáo
+✓ /taichinh: không có mục Học tập / Sức khỏe
+✓ trang Tài khoản có mục Các sổ (chuyển giữa 4 sổ)
+✓ /suckhoe: chế độ Sức khỏe & đời sống, mở trang Sức khỏe
+✓ /suckhoe: có chuông nhắc nhở
+✓ /hoctap: chế độ Học tập
+✓ Sổ tổng "/": đủ mọi mục + thấy giao dịch nhập ở /taichinh
+✓ máy chủ đã nhận giao dịch (đồng bộ về kho chung)
+✓ mất mạng: mở /suckhoe vẫn ra app Sức khỏe
+✓ không lỗi JS
+
+TẤT CẢ ĐẠT

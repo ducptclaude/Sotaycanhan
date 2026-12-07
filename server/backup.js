@@ -35,7 +35,7 @@ const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 
 function createBackup({ store, sync, push, token = process.env.GITHUB_TOKEN || '', repo = process.env.GITHUB_REPO || 'ducptclaude/Sotaycanhan',
   branch = process.env.BACKUP_BRANCH || 'sao-luu-du-lieu', secret = process.env.BACKUP_KEY || process.env.SYNC_TOKEN || '',
-  weekday = Number(process.env.BACKUP_WEEKDAY || 0), hour = Number(process.env.BACKUP_HOUR || 20), api = process.env.GITHUB_API || 'https://api.github.com' }) {
+  weekday = Number(process.env.BACKUP_WEEKDAY || 0), hour = Number(process.env.BACKUP_HOUR || 20), api = process.env.GITHUB_API || 'https://api.github.com', uids = () => [], people = () => ({}), isAdmin = () => true }) {
   let st = {}; try { st = JSON.parse(store.get('backup-state')) || {}; } catch (e) { }
   const saveSt = () => store.set('backup-state', JSON.stringify(st));
   if (!st.remindAt && !st.lastAt) { st.remindAt = Date.now(); saveSt(); } // lần chạy đầu: không nhắc ngay, đợi mốc tuần kế tiếp
@@ -69,14 +69,14 @@ function createBackup({ store, sync, push, token = process.env.GITHUB_TOKEN || '
     if (running) return running;
     running = (async () => {
       sync.flush();
-      const snap = sync.snapshot(), now = Date.now(), week = isoWeek(now);
+      const snap = { ...sync.snapshotAll(uids()), nguoi: people() }, now = Date.now(), week = isoWeek(now);
       const plain = Buffer.from(JSON.stringify(snap)), hash = sha256(plain);
       const idxRaw = await readFile('danh-muc.json'); const idx = idxRaw ? JSON.parse(idxRaw) : { app: 'so-ca-nhan', mo_ta: 'Danh mục sao lưu – mỗi dòng 1 tuần. chain = SHA-256(chain trước + sha256).', ban_sao: [] };
       const prev = idx.ban_sao.length ? idx.ban_sao[idx.ban_sao.length - 1] : null;
       const stt = (prev ? prev.stt : 0) + 1, chain = sha256((prev ? prev.chain : '') + hash);
       const file = 'sao-luu/' + week.slice(0, 4) + '/' + week + '-' + String(stt).padStart(4, '0') + '.json.enc';
       const keyId = sha256('scn-key:' + secret).slice(0, 12); // nhận diện khoá (không lộ khoá)
-      const entry = { stt, tuan: week, luc: new Date(now).toISOString(), tep: file, so_muc: snap.count, seq: snap.seq, epoch: snap.epoch, sha256: hash, truoc: prev ? prev.chain : '', chain, khoa: keyId, ly_do: reason };
+      const entry = { stt, tuan: week, luc: new Date(now).toISOString(), tep: file, so_muc: snap.count, seq: snap.seq, epoch: (snap.users['sync-db'] || {}).epoch, so_nguoi: Object.keys(snap.users).length, sha256: hash, truoc: prev ? prev.chain : '', chain, khoa: keyId, ly_do: reason };
       idx.ban_sao.push(entry);
       const env = { ...encrypt(plain, secret), stt, tuan: week, sha256: hash, khoa: keyId };
       const files = [{ path: file, content: JSON.stringify(env) }, { path: 'danh-muc.json', content: JSON.stringify(idx, null, 1) }];
@@ -108,7 +108,8 @@ function createBackup({ store, sync, push, token = process.env.GITHUB_TOKEN || '
   function handle(req, res) {
     const url = req.url.split('?')[0];
     if (url !== '/admin/backup/status' && url !== '/admin/backup/run') return false;
-    if (!sync.auth(req, res)) return true;
+    const uid = sync.auth(req, res); if (!uid) return true;
+    if (!isAdmin(uid)) { sync.send(res, 403, { error: 'Chỉ quản trị viên xem / chạy được sao lưu toàn hệ thống' }); return true; }
     const slot = lastSlot(Date.now(), weekday, hour);
     if (url === '/admin/backup/status') { sync.send(res, 200, { enabled, repo, branch, schedule: { weekday, hour, tz: 'Asia/Ho_Chi_Minh', next: new Date(slot + 7 * 864e5).toISOString() }, ...st }); return true; }
     if (req.method !== 'POST') { sync.send(res, 405, { error: 'method not allowed' }); return true; }

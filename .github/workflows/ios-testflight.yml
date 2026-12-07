@@ -1,0 +1,116 @@
+# App 1 – Sổ Tài Chính (iOS): build trên máy Mac của GitHub rồi tải lên TestFlight.
+# Chạy: tab Actions → "iOS – TestFlight (App 1 Tài chính)" → Run workflow.
+# Tự chạy lại ngày 1 của mỗi tháng lẻ (≤ 62 ngày) để bản TestFlight không bao giờ quá hạn 90 ngày.
+# Cần các Secrets (Settings → Secrets and variables → Actions) – xem ios-app/HUONG-DAN-IOS.md:
+#   APPLE_TEAM_ID · ASC_KEY_ID · ASC_ISSUER_ID · ASC_KEY_P8 (nội dung tệp AuthKey_xxx.p8)
+# Tuỳ chọn (Variables): IOS_BUNDLE_ID (mặc định com.sotaycanhan.taichinh) · SCN_SERVER (địa chỉ máy chủ gợi ý)
+name: iOS – TestFlight (App 1 Tài chính)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 1 1,3,5,7,9,11 *'
+
+concurrency:
+  group: ios-testflight
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  testflight:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      BUNDLE_ID: ${{ vars.IOS_BUNDLE_ID || 'com.sotaycanhan.taichinh' }}
+      SCN_SERVER: ${{ vars.SCN_SERVER || 'https://sotaycanhan-production.up.railway.app' }}
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - name: Kiểm tra Secrets
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          miss=""
+          for v in TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do [ -z "${!v}" ] && miss="$miss $v"; done
+          if [ -n "$miss" ]; then echo "::error::Thiếu Secrets:$miss – xem ios-app/HUONG-DAN-IOS.md mục 3"; exit 1; fi
+
+      - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Cài thư viện (gốc + ios-app)
+        run: |
+          npm ci --no-audit --no-fund
+          cd ios-app && npm ci --no-audit --no-fund
+
+      - name: Đóng gói giao diện + đồng bộ project iOS
+        working-directory: ios-app
+        run: |
+          node scripts/build-www.js fin
+          npx cap sync ios
+
+      - name: Khoá App Store Connect API
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/asc"
+          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8"
+          grep -q 'BEGIN PRIVATE KEY' "$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8" || { echo "::error::ASC_KEY_P8 phải là nội dung tệp .p8 (bắt đầu bằng -----BEGIN PRIVATE KEY-----)"; exit 1; }
+
+      - name: Build (archive)
+        working-directory: ios-app/ios/App
+        run: |
+          VER=$(node -p "require('../../package.json').version")
+          BUILD="$(date -u +%Y%m%d).$GITHUB_RUN_NUMBER$GITHUB_RUN_ATTEMPT"  # luôn tăng: ngày.lần chạy
+          echo "Phiên bản $VER ($BUILD) · $BUNDLE_ID"
+          xcodebuild archive \
+            -project App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" \
+            MARKETING_VERSION="$VER" CURRENT_PROJECT_VERSION="$BUILD" \
+            | tail -n 150
+          test "${PIPESTATUS[0]}" = 0
+
+      - name: Tải lên TestFlight
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+            <key>testFlightInternalTestingOnly</key><false/>
+          </dict></plist>
+          EOF
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            | tail -n 60
+          test "${PIPESTATUS[0]}" = 0
+          echo "✓ Đã tải lên App Store Connect. Sau 5–15 phút bản build hiện trong TestFlight." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Dọn khoá
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/asc"

@@ -25,7 +25,7 @@ let sync = null, push = null, backup = null, store = null, auth = null;
 
 // ---- Tệp tĩnh: CHỈ các tệp của ứng dụng (không lộ server/, data/, kiem-tra/…) ----
 const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.webmanifest': 'application/manifest+json; charset=utf-8', '.png': 'image/png', '.ico': 'image/x-icon', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
-const PUBLIC = ['index.html', 'sw.js', 'manifest.webmanifest'];
+const PUBLIC = ['index.html', 'sw.js', 'manifest.webmanifest', 'chinh-sach-rieng-tu.html']; // + trang chính sách quyền riêng tư (bắt buộc khi đưa app lên App Store)
 try { fs.readdirSync(path.join(ROOT, 'icons')).forEach(f => PUBLIC.push('icons/' + f)); } catch (e) { }
 try { fs.readdirSync(path.join(ROOT, 'assets')).filter(f => /\.(webp|png|jpg|svg|json)$/.test(f)).forEach(f => PUBLIC.push('assets/' + f)); } catch (e) { } // ảnh nền đăng nhập
 const FILES = new Map(); // nạp sẵn vào bộ nhớ + nén gzip một lần
@@ -60,9 +60,27 @@ const SEC = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-orig
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
   ...(process.env.RAILWAY_PUBLIC_DOMAIN ? { 'Strict-Transport-Security': 'max-age=15552000' } : {}) };
 
+// ---- 3 app trên web: /taichinh · /hoctap · /suckhoe = cùng trang index.html (trang tự chọn chế độ theo đường dẫn), dùng chung tài khoản & dữ liệu ----
+const WEB_APPS = { taichinh: { mode: 'fin', name: 'Sổ Tài Chính', short: 'Tài Chính', home: 'tai-chinh', desc: 'Thu chi, ngân sách, vay nợ, tiết kiệm, tài sản.', share: true },
+  hoctap: { mode: 'learn', name: 'Sổ Học Tập', short: 'Học Tập', home: 'hoc-tap', desc: 'Tiếng Anh, thẻ từ, khoá học, đọc sách.' },
+  suckhoe: { mode: 'life', name: 'Sổ Sức Khỏe & Đời Sống', short: 'Sức Khỏe', home: 'suc-khoe', desc: 'Sức khỏe, lịch, nhắc nhở, kế hoạch.' } };
+{
+  let base = {}; try { base = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8')); } catch (e) { }
+  for (const [k, a] of Object.entries(WEB_APPS)) { // manifest riêng → "Thêm vào MH chính" ra đúng app, mở đúng đường dẫn
+    const m = { ...base, name: a.name, short_name: a.short, description: a.desc, id: '/' + k, start_url: '/' + k + '#' + a.home, scope: '/',
+      icons: (base.icons || []).map(i => ({ ...i, src: '/' + i.src.replace(/^\.?\//, '') })), shortcuts: undefined, share_target: undefined };
+    if (a.share && base.share_target) m.share_target = { ...base.share_target, action: '/share-target' };
+    const buf = Buffer.from(JSON.stringify(m, null, 1));
+    FILES.set('/' + k + '.webmanifest', { type: TYPES['.webmanifest'], buf, gz: zlib.gzipSync(buf, { level: 9 }), etag: '"' + crypto.createHash('sha1').update(buf).digest('base64').slice(0, 16) + '"', cache: 'no-cache' });
+  }
+}
 function serveStatic(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return false;
   let p; try { p = decodeURIComponent(req.url.split('?')[0]); } catch (e) { return false; }
+  { // /TaiChinh, /taichinh/ … → /taichinh (giữ ?… và #…; đường dẫn có "/" cuối làm sai đường dẫn tương đối của ảnh, icon)
+    const k = p.replace(/^\/+|\/+$/g, '').toLowerCase();
+    if (WEB_APPS[k]) { if (p !== '/' + k) { const q = req.url.indexOf('?'); res.writeHead(301, { Location: '/' + k + (q >= 0 ? req.url.slice(q) : ''), ...SEC }); res.end(); return true; } p = '/index.html'; }
+  }
   if (p === '/') p = '/index.html';
   const f = FILES.get(p); if (!f) return false;
   const h = { 'Content-Type': f.type, 'Cache-Control': f.cache, 'ETag': f.etag, 'Vary': 'Accept-Encoding', ...SEC };
@@ -75,8 +93,19 @@ function serveStatic(req, res) {
   return true;
 }
 
+// ---- App iOS (Capacitor) chạy từ nguồn capacitor://localhost → cho phép gọi /sync, /auth, /push… (xác thực bằng mã Bearer, không dùng cookie) ----
+const APP_ORIGINS = new Set(['capacitor://localhost', ...(process.env.APP_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean)]);
+function appCors(req, res) {
+  const o = req.headers.origin; if (!o || !APP_ORIGINS.has(o)) return false;
+  res.setHeader('Access-Control-Allow-Origin', o); res.setHeader('Vary', 'Origin');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Device'); res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS'); res.setHeader('Access-Control-Max-Age', '86400');
+  if (req.method === 'OPTIONS') { res.writeHead(204); res.end(); return true; }
+  return false;
+}
+
 const server = http.createServer((req, res) => {
   try {
+    if (appCors(req, res)) return;
     if (auth.handle(req, res, sync)) return;
     // Tải / sao lưu TOÀN BỘ dữ liệu: thao tác nhạy cảm → cần vừa xác thực lại (sinh trắc hoặc mật khẩu)
     { const u = req.url.split('?')[0]; if ((u === '/admin/export' || u === '/admin/backup/run') && auth.check(req.headers.authorization) && !auth.stepUpOk(req.headers.authorization)) { sync.send(res, 403, { error: 'Cần xác thực lại bằng vân tay / Face ID hoặc mật khẩu', code: 'stepup' }); return; } }
@@ -94,11 +123,14 @@ const server = http.createServer((req, res) => {
   const bio = await openBioDB(store); // CSDL sinh trắc riêng (bảng scn_sinh_trac / tệp sinh-trac.json), tự tạo nếu chưa có
   const challenges = await openChallengeStore(store); // challenge WebAuthn: Postgres scn_challenge (dùng 1 lần, 5 phút) / bộ nhớ khi chạy thử
   auth = createAuth({ store, bio, challenges });
-  sync = createSync({ store, token: process.env.SYNC_TOKEN || '', allowOrigin: process.env.ALLOW_ORIGIN || '', onChange: c => push && push.onChange(c), check: h => auth.check(h) });
-  auth.setOnRevoke((mode, device) => { sync.dropStreams(mode, device); if (mode !== 'all' && push) push.removeDevices(mode, device); });
+  // Mỗi tài khoản (uid) một kho dữ liệu riêng: chủ = 'sync-db' (dữ liệu cũ giữ nguyên), thành viên = 'sync-db:<uid>'
+  sync = createSync({ store, token: process.env.SYNC_TOKEN || '', allowOrigin: process.env.ALLOW_ORIGIN || '', onChange: c => push && push.onChange(c), check: h => auth.check(h), dataKeyOf: uid => auth.dataKeyOf(uid) });
+  auth.setOnRevoke((mode, device, uid) => { sync.dropStreams(mode, device, uid); if (mode !== 'all' && push) push.removeDevices(mode, device, uid); });
+  auth.setHooks({ usage: uid => sync.usage(uid), onDeleteUser: uid => { sync.removeUser(uid); if (push) push.removeDevices('user', '', uid); } });
   const domain = process.env.RAILWAY_PUBLIC_DOMAIN || '';
-  push = createPush({ store, sync, isLive: d => sync.isLive(d), subject: process.env.PUSH_SUBJECT || (domain ? 'https://' + domain : 'mailto:so-ca-nhan@example.com') });
-  backup = createBackup({ store, sync, push });
+  push = createPush({ store, sync, isLive: d => sync.isLive(d), ownerUid: () => auth.ownerUid() || '_', subject: process.env.PUSH_SUBJECT || (domain ? 'https://' + domain : 'mailto:so-ca-nhan@example.com') });
+  const isAdmin = uid => uid === '_' || auth.roleOf(uid) === 'admin';
+  backup = createBackup({ store, sync, push, uids: () => auth.uids(), isAdmin, people: () => auth.people() });
   const _h = sync.handle; // /health: thêm nơi lưu trữ để kiểm tra từ xa
   sync.handle = (req, res) => {
     if (req.method === 'GET' && req.url.split('?')[0] === '/health') {

@@ -1,0 +1,11 @@
+{
+  "appId": "com.sotaycanhan.taichinh",
+  "appName": "Sổ Tài Chính",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#eaf1f7",
+    "scrollEnabled": true,
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}

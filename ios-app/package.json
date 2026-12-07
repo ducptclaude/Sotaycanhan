@@ -1,0 +1,19 @@
+{
+  "name": "so-tai-chinh-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App 1 – Sổ Tài Chính (iOS): đóng gói phần Tài chính của Sổ Cá Nhân bằng Capacitor",
+  "scripts": {
+    "build:www": "node scripts/build-www.js",
+    "sync": "node scripts/build-www.js && cap sync ios"
+  },
+  "dependencies": {
+    "@aparajita/capacitor-biometric-auth": "10.0.0",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.3.8",
+    "@capacitor/ios": "8.3.8"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.3.8"
+  }
+}
