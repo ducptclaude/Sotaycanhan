@@ -25,7 +25,7 @@ let sync = null, push = null, backup = null, store = null, auth = null;
 
 // ---- Tệp tĩnh: CHỈ các tệp của ứng dụng (không lộ server/, data/, kiem-tra/…) ----
 const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.webmanifest': 'application/manifest+json; charset=utf-8', '.png': 'image/png', '.ico': 'image/x-icon', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
-const PUBLIC = ['index.html', 'sw.js', 'manifest.webmanifest'];
+const PUBLIC = ['index.html', 'sw.js', 'manifest.webmanifest', 'chinh-sach-rieng-tu.html']; // + trang chính sách quyền riêng tư (bắt buộc khi đưa app lên App Store)
 try { fs.readdirSync(path.join(ROOT, 'icons')).forEach(f => PUBLIC.push('icons/' + f)); } catch (e) { }
 try { fs.readdirSync(path.join(ROOT, 'assets')).filter(f => /\.(webp|png|jpg|svg|json)$/.test(f)).forEach(f => PUBLIC.push('assets/' + f)); } catch (e) { } // ảnh nền đăng nhập
 const FILES = new Map(); // nạp sẵn vào bộ nhớ + nén gzip một lần
@@ -75,8 +75,19 @@ function serveStatic(req, res) {
   return true;
 }
 
+// ---- App iOS (Capacitor) chạy từ nguồn capacitor://localhost → cho phép gọi /sync, /auth, /push… (xác thực bằng mã Bearer, không dùng cookie) ----
+const APP_ORIGINS = new Set(['capacitor://localhost', ...(process.env.APP_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean)]);
+function appCors(req, res) {
+  const o = req.headers.origin; if (!o || !APP_ORIGINS.has(o)) return false;
+  res.setHeader('Access-Control-Allow-Origin', o); res.setHeader('Vary', 'Origin');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Device'); res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS'); res.setHeader('Access-Control-Max-Age', '86400');
+  if (req.method === 'OPTIONS') { res.writeHead(204); res.end(); return true; }
+  return false;
+}
+
 const server = http.createServer((req, res) => {
   try {
+    if (appCors(req, res)) return;
     if (auth.handle(req, res, sync)) return;
     // Tải / sao lưu TOÀN BỘ dữ liệu: thao tác nhạy cảm → cần vừa xác thực lại (sinh trắc hoặc mật khẩu)
     { const u = req.url.split('?')[0]; if ((u === '/admin/export' || u === '/admin/backup/run') && auth.check(req.headers.authorization) && !auth.stepUpOk(req.headers.authorization)) { sync.send(res, 403, { error: 'Cần xác thực lại bằng vân tay / Face ID hoặc mật khẩu', code: 'stepup' }); return; } }

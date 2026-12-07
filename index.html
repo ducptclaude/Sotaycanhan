@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#eaf1f7">
 <script>/* phong cách, chế độ sáng/tối & ngôn ngữ đã chọn – áp dụng trước khi vẽ trang (không nháy sai màu) */try{var D=document.documentElement,_t=localStorage.getItem('scn-theme')||'auto';if(_t==='binance'){_t='dark';localStorage.setItem('scn-theme','dark')}var _u=localStorage.getItem('scn-ui');if(_u!=='premium'&&_u!=='digital')_u='analytics';var _d=_t==='dark'||(_t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);D.dataset.theme=_d?'dark':'light';D.dataset.skin=_d?'navy':'';D.dataset.ui=_u;var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.content=_d?'#07131c':_u==='premium'?'#f5f8fa':'#eaf1f7';if(localStorage.getItem('scn-lang')==='en'){D.lang='en';D.classList.add('i18n-wait');setTimeout(function(){D.classList.remove('i18n-wait')},3000)}}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=1.16.2">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=1.16.2">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=1.17.0">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=1.17.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1302,7 +1302,7 @@ body.ntf-on{overflow:hidden}
 @media (max-width:359px){.ntf-tabs button{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.ntf,.ntf-bk{transition:none}}
 :root[data-theme="dark"] .ntf{box-shadow:0 18px 50px rgba(0,0,0,.5)}
-/* --- 1.16.2: số tiền dài không bị cắt; danh sách mục dùng chung --- */
+/* --- 1.17.0: số tiền dài không bị cắt; danh sách mục dùng chung --- */
 .dbcard{min-width:0}.dbcard>*{min-width:0;max-width:100%}
 .dbfin-g{grid-template-columns:minmax(0,1fr)}
 @media (min-width:768px){.dbfin-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -1342,12 +1342,14 @@ body.ntf-on{overflow:hidden}
 :root[data-theme="dark"][data-skin="navy"][data-sec="plan"]{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 900%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Ccircle cx=%221210%22 cy=%22220%22 r=%22150%22 fill=%22none%22 stroke=%22%23ff9f43%22 stroke-opacity=%220.07%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%221210%22 cy=%22220%22 r=%22110%22 fill=%22none%22 stroke=%22%23ff9f43%22 stroke-opacity=%220.1%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%221210%22 cy=%22220%22 r=%2270%22 fill=%22none%22 stroke=%22%23ff9f43%22 stroke-opacity=%220.13%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%221210%22 cy=%22220%22 r=%2230%22 fill=%22none%22 stroke=%22%23ff9f43%22 stroke-opacity=%220.18%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%221210%22 cy=%22220%22 r=%226%22 fill=%22%23ff9f43%22 fill-opacity=%22.25%22/%3E%3Cpath d=%22M1080 350L1205 225M1205 225l-4 16M1205 225l-16 4%22 stroke=%22%23ff9f43%22 stroke-opacity=%22.22%22 stroke-width=%222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M60 820 L300 740 L460 780 L700 640 L900 690 L1120 540%22 fill=%22none%22 stroke=%22%23ff9f43%22 stroke-opacity=%22.12%22 stroke-width=%221.6%22 stroke-dasharray=%227 7%22/%3E%3Ccircle cx=%2260%22 cy=%22820%22 r=%225%22 fill=%22%2307131c%22 stroke=%22%23ff9f43%22 stroke-opacity=%220.18%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%22300%22 cy=%22740%22 r=%225%22 fill=%22%2307131c%22 stroke=%22%23ff9f43%22 stroke-opacity=%220.18%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%22460%22 cy=%22780%22 r=%225%22 fill=%22%2307131c%22 stroke=%22%23ff9f43%22 stroke-opacity=%220.18%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%22700%22 cy=%22640%22 r=%225%22 fill=%22%2307131c%22 stroke=%22%23ff9f43%22 stroke-opacity=%220.18%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%22900%22 cy=%22690%22 r=%225%22 fill=%22%2307131c%22 stroke=%22%23ff9f43%22 stroke-opacity=%220.18%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%221120%22 cy=%22540%22 r=%229%22 fill=%22%2307131c%22 stroke=%22%23ff9f43%22 stroke-opacity=%220.3%22 stroke-width=%221.6%22/%3E%3C/svg%3E") center/cover no-repeat fixed,var(--scn-grid) center/cover no-repeat fixed #07131c!important}
 :root[data-theme="dark"][data-skin="navy"][data-sec="acct"]{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 900%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cpath d=%22M0 96 L144 96 L192 144 L384 144 L432 96 L624 96%22 fill=%22none%22 stroke=%22%232fc4b2%22 stroke-opacity=%220.1%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%220%22 cy=%2296%22 r=%223.2%22 fill=%22none%22 stroke=%22%232fc4b2%22 stroke-opacity=%220.16%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%22624%22 cy=%2296%22 r=%223.2%22 fill=%22none%22 stroke=%22%232fc4b2%22 stroke-opacity=%220.16%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%22144%22 cy=%2296%22 r=%221.7%22 fill=%22%232fc4b2%22 fill-opacity=%220.15%22/%3E%3Ccircle cx=%22192%22 cy=%22144%22 r=%221.7%22 fill=%22%232fc4b2%22 fill-opacity=%220.15%22/%3E%3Ccircle cx=%22384%22 cy=%22144%22 r=%221.7%22 fill=%22%232fc4b2%22 fill-opacity=%220.15%22/%3E%3Ccircle cx=%22432%22 cy=%2296%22 r=%221.7%22 fill=%22%232fc4b2%22 fill-opacity=%220.15%22/%3E%3Cpath d=%22M0 240 L96 240 L144 192 L288 192%22 fill=%22none%22 stroke=%22%232dd4bf%22 stroke-opacity=%220.1%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%220%22 cy=%22240%22 r=%223.2%22 fill=%22none%22 stroke=%22%232dd4bf%22 stroke-opacity=%220.16%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%22288%22 cy=%22192%22 r=%223.2%22 fill=%22none%22 stroke=%22%232dd4bf%22 stroke-opacity=%220.16%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%2296%22 cy=%22240%22 r=%221.7%22 fill=%22%232dd4bf%22 fill-opacity=%220.15%22/%3E%3Ccircle cx=%22144%22 cy=%22192%22 r=%221.7%22 fill=%22%232dd4bf%22 fill-opacity=%220.15%22/%3E%3Cpath d=%22M1440 120 L1296 120 L1248 168 L1104 168 L1056 216 L960 216%22 fill=%22none%22 stroke=%22%232fc4b2%22 stroke-opacity=%220.1%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%221440%22 cy=%22120%22 r=%223.2%22 fill=%22none%22 stroke=%22%232fc4b2%22 stroke-opacity=%220.16%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%22960%22 cy=%22216%22 r=%223.2%22 fill=%22none%22 stroke=%22%232fc4b2%22 stroke-opacity=%220.16%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%221296%22 cy=%22120%22 r=%221.7%22 fill=%22%232fc4b2%22 fill-opacity=%220.15%22/%3E%3Ccircle cx=%221248%22 cy=%22168%22 r=%221.7%22 fill=%22%232fc4b2%22 fill-opacity=%220.15%22/%3E%3Ccircle cx=%221104%22 cy=%22168%22 r=%221.7%22 fill=%22%232fc4b2%22 fill-opacity=%220.15%22/%3E%3Ccircle cx=%221056%22 cy=%22216%22 r=%221.7%22 fill=%22%232fc4b2%22 fill-opacity=%220.15%22/%3E%3Cpath d=%22M1440 336 L1344 336 L1296 288 L1152 288%22 fill=%22none%22 stroke=%22%232dd4bf%22 stroke-opacity=%220.1%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%221440%22 cy=%22336%22 r=%223.2%22 fill=%22none%22 stroke=%22%232dd4bf%22 stroke-opacity=%220.16%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%221152%22 cy=%22288%22 r=%223.2%22 fill=%22none%22 stroke=%22%232dd4bf%22 stroke-opacity=%220.16%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%221344%22 cy=%22336%22 r=%221.7%22 fill=%22%232dd4bf%22 fill-opacity=%220.15%22/%3E%3Ccircle cx=%221296%22 cy=%22288%22 r=%221.7%22 fill=%22%232dd4bf%22 fill-opacity=%220.15%22/%3E%3Cpath d=%22M0 720 L120 720 L168 672 L336 672 L384 624 L480 624%22 fill=%22none%22 stroke=%22%232fc4b2%22 stroke-opacity=%220.1%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%220%22 cy=%22720%22 r=%223.2%22 fill=%22none%22 stroke=%22%232fc4b2%22 stroke-opacity=%220.16%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%22480%22 cy=%22624%22 r=%223.2%22 fill=%22none%22 stroke=%22%232fc4b2%22 stroke-opacity=%220.16%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%22120%22 cy=%22720%22 r=%221.7%22 fill=%22%232fc4b2%22 fill-opacity=%220.15%22/%3E%3Ccircle cx=%22168%22 cy=%22672%22 r=%221.7%22 fill=%22%232fc4b2%22 fill-opacity=%220.15%22/%3E%3Ccircle cx=%22336%22 cy=%22672%22 r=%221.7%22 fill=%22%232fc4b2%22 fill-opacity=%220.15%22/%3E%3Ccircle cx=%22384%22 cy=%22624%22 r=%221.7%22 fill=%22%232fc4b2%22 fill-opacity=%220.15%22/%3E%3Cpath d=%22M720 0 L720 72 L768 120 L768 216%22 fill=%22none%22 stroke=%22%232dd4bf%22 stroke-opacity=%220.1%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%22720%22 cy=%220%22 r=%223.2%22 fill=%22none%22 stroke=%22%232dd4bf%22 stroke-opacity=%220.16%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%22768%22 cy=%22216%22 r=%223.2%22 fill=%22none%22 stroke=%22%232dd4bf%22 stroke-opacity=%220.16%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%22720%22 cy=%2272%22 r=%221.7%22 fill=%22%232dd4bf%22 fill-opacity=%220.15%22/%3E%3Ccircle cx=%22768%22 cy=%22120%22 r=%221.7%22 fill=%22%232dd4bf%22 fill-opacity=%220.15%22/%3E%3Cpath d=%22M1200 900 L1200 820 L1248 772 L1392 772%22 fill=%22none%22 stroke=%22%232fc4b2%22 stroke-opacity=%220.1%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%221200%22 cy=%22900%22 r=%223.2%22 fill=%22none%22 stroke=%22%232fc4b2%22 stroke-opacity=%220.16%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%221392%22 cy=%22772%22 r=%223.2%22 fill=%22none%22 stroke=%22%232fc4b2%22 stroke-opacity=%220.16%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%221200%22 cy=%22820%22 r=%221.7%22 fill=%22%232fc4b2%22 fill-opacity=%220.15%22/%3E%3Ccircle cx=%221248%22 cy=%22772%22 r=%221.7%22 fill=%22%232fc4b2%22 fill-opacity=%220.15%22/%3E%3Cpath d=%22M1440 600 L1320 600 L1272 552 L1176 552%22 fill=%22none%22 stroke=%22%232dd4bf%22 stroke-opacity=%220.1%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%221440%22 cy=%22600%22 r=%223.2%22 fill=%22none%22 stroke=%22%232dd4bf%22 stroke-opacity=%220.16%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%221176%22 cy=%22552%22 r=%223.2%22 fill=%22none%22 stroke=%22%232dd4bf%22 stroke-opacity=%220.16%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%221320%22 cy=%22600%22 r=%221.7%22 fill=%22%232dd4bf%22 fill-opacity=%220.15%22/%3E%3Ccircle cx=%221272%22 cy=%22552%22 r=%221.7%22 fill=%22%232dd4bf%22 fill-opacity=%220.15%22/%3E%3Cpath d=%22M240 900 L240 840 L288 792 L432 792%22 fill=%22none%22 stroke=%22%232fc4b2%22 stroke-opacity=%220.1%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%22240%22 cy=%22900%22 r=%223.2%22 fill=%22none%22 stroke=%22%232fc4b2%22 stroke-opacity=%220.16%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%22432%22 cy=%22792%22 r=%223.2%22 fill=%22none%22 stroke=%22%232fc4b2%22 stroke-opacity=%220.16%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%22240%22 cy=%22840%22 r=%221.7%22 fill=%22%232fc4b2%22 fill-opacity=%220.15%22/%3E%3Ccircle cx=%22288%22 cy=%22792%22 r=%221.7%22 fill=%22%232fc4b2%22 fill-opacity=%220.15%22/%3E%3Crect x=%221180%22 y=%22420%22 width=%2264%22 height=%2244%22 rx=%225%22 fill=%22none%22 stroke=%22%232fc4b2%22 stroke-opacity=%220.13%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M1188 420v-9M1188 464v9%22 stroke=%22%232fc4b2%22 stroke-opacity=%220.10%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M1200 420v-9M1200 464v9%22 stroke=%22%232fc4b2%22 stroke-opacity=%220.10%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M1212 420v-9M1212 464v9%22 stroke=%22%232fc4b2%22 stroke-opacity=%220.10%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M1224 420v-9M1224 464v9%22 stroke=%22%232fc4b2%22 stroke-opacity=%220.10%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M1236 420v-9M1236 464v9%22 stroke=%22%232fc4b2%22 stroke-opacity=%220.10%22 stroke-width=%221.2%22/%3E%3C/svg%3E") center/cover no-repeat fixed,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 900%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cdefs%3E%3Cpattern id=%22g%22 width=%2248%22 height=%2248%22 patternUnits=%22userSpaceOnUse%22%3E%3Cpath d=%22M48 0H0V48%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.032%22/%3E%3C/pattern%3E%3Cpattern id=%22p%22 width=%22192%22 height=%22192%22 patternUnits=%22userSpaceOnUse%22%3E%3Cpath d=%22M-4 0h8M0-4v8%22 stroke=%22%23fff%22 stroke-opacity=%22.09%22 transform=%22translate(0 0)%22/%3E%3C/pattern%3E%3Cpattern id=%22d%22 width=%2210%22 height=%2210%22 patternUnits=%22userSpaceOnUse%22%3E%3Ccircle cx=%221%22 cy=%221%22 r=%22.8%22 fill=%22%23fff%22 fill-opacity=%22.06%22/%3E%3C/pattern%3E%3C/defs%3E%3Crect width=%221440%22 height=%22900%22 fill=%22url(%23g)%22/%3E%3Crect width=%221440%22 height=%22900%22 fill=%22url(%23p)%22/%3E%3Crect width=%22360%22 height=%22240%22 fill=%22url(%23d)%22/%3E%3Crect x=%221080%22 y=%22660%22 width=%22360%22 height=%22240%22 fill=%22url(%23d)%22/%3E%3C/svg%3E") center/cover no-repeat fixed #07131c!important}
 /* ==== HẾT GIAO DIỆN 1.16 ==== */
+/* App riêng (VD App 1 Tài chính trên iOS): ẩn chuông thông báo tổng hợp của các mục khác */
+html[data-app] #hdrbell{display:none}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="hdr-l"><a class="hdr-logo" href="#tong-quan" aria-label="Trang chủ"><img src="icons/icon-192.png?v=1.16.2" alt=""></a><div>
+    <div class="hdr-l"><a class="hdr-logo" href="#tong-quan" aria-label="Trang chủ"><img src="icons/icon-192.png?v=1.17.0" alt=""></a><div>
       <h1 id="title">Tổng quan</h1>
       <div class="sub" id="subtitle">Sổ cá nhân · Tài chính</div>
     </div></div>
@@ -1360,7 +1362,7 @@ body.ntf-on{overflow:hidden}
 <button class="fab" id="fab" aria-label="Thêm" data-act="fab">+</button>
 <button class="syncfab none" id="syncfab" data-act="sync-now" aria-label="Đồng bộ ngay" title="Đồng bộ ngay" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 21v-5h5"/><path d="M3 12A9 9 0 0 1 18.4 5.6L21 8"/><path d="M21 3v5h-5"/></svg><span class="bd" hidden></span></button>
 <nav class="tabs" id="tabs" aria-label="Điều hướng chính">
-  <a class="nv-brand" href="#tong-quan" aria-label="Sổ Cá Nhân"><img src="icons/icon-192.png?v=1.16.2" alt=""><span><b>Sổ Cá Nhân</b><small>Quản lý cá nhân</small></span></a>
+  <a class="nv-brand" href="#tong-quan" aria-label="Sổ Cá Nhân"><img src="icons/icon-192.png?v=1.17.0" alt=""><span><b>Sổ Cá Nhân</b><small>Quản lý cá nhân</small></span></a>
   <a href="#tong-quan" data-tab="home"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg></span>Trang chủ</a>
   <a href="#tai-chinh" data-tab="fin"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></span>Tài chính</a>
   <a href="#suc-khoe" data-tab="health"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></span>Sức khỏe</a>
@@ -1368,7 +1370,7 @@ body.ntf-on{overflow:hidden}
   <button type="button" class="nv-more" data-act="more" aria-label="Mục khác: Lịch, Kế hoạch, Mục tiêu, Thói quen, Tài khoản…"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>Khác</button>
 </nav>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
-<div class="lock" id="lock"><div class="lockbox"><div class="hd"><div class="logo"><img src="icons/icon-192.png?v=1.16.2" alt=""><span>🔒</span></div><div class="brand">SỔ CÁ NHÂN</div><h2>Đang mở…</h2></div></div></div>
+<div class="lock" id="lock"><div class="lockbox"><div class="hd"><div class="logo"><img src="icons/icon-192.png?v=1.17.0" alt=""><span>🔒</span></div><div class="brand">SỔ CÁ NHÂN</div><h2>Đang mở…</h2></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1767,6 +1769,13 @@ const got = new Set();
 let MODE = 'loading', NOTE = '';
 const UI = { tab: 'tong-quan', month: ymOf(today()), txFilter: 'all', txSearch: '', loanId: null, calMonth: ymOf(today()), calDay: today(), hMetric: 'weight', hRange: 90, planSeg: 'todo', showDone: false, learnSeg: 'path', openWeek: null, cardQ: '', cardDeck: '', noteQ: '', ctQ: '', ctGroup: '', per: { mode: 'month', anchor: today(), from: '', to: '' }, txCat: '', txAcc: '', asOf: '', open: {}, openAll: false, accId: null };
 const TABS = { 'ca-nhan': 'acct', 'lich-su-gd': 'fin', 'tong-quan': 'home', 'tong-ket': 'home', 'ngan-sach': 'fin', 'danh-ba': 'cal', 'su-kien': 'cal', 'nhac-nho': 'cal', 'uong-thuoc': 'cal', 'tieng-anh': 'learn', 'the-tu': 'learn', 'khoa-hoc': 'learn', 'doc-sach': 'learn', 'nhat-ky-hoc': 'learn', 'ngay-ky-niem': 'cal', 'ngay-le': 'cal', 'muc-tieu': 'plan', 'thoi-quen': 'plan', 'ghi-chep': 'plan', 'tai-chinh': 'fin', 'thu-chi': 'fin', 'vay-no': 'fin', 'tiet-kiem': 'fin', 'tai-khoan': 'fin', 'tai-san': 'fin', 'hoc-tap': 'learn', 'suc-khoe': 'health', 'lich': 'cal', 'ke-hoach': 'plan' };
+// ===== CHẾ ĐỘ APP: 'all' = web đầy đủ (Railway) · 'fin' = App 1 Tài chính (iOS). window.SCN_APP do bản đóng gói (ios-app/) gắn vào =====
+const APP_MODES = { fin: { groups: ['fin', 'acct'], home: 'tai-chinh', name: 'Sổ Tài Chính' } };
+const APP_MODE = APP_MODES[window.SCN_APP] ? window.SCN_APP : 'all', APP_CFG = APP_MODES[APP_MODE] || { home: 'tong-quan', name: 'Sổ Cá Nhân' };
+const APP_HOME = APP_CFG.home, APP_NAME = APP_CFG.name;
+if (APP_MODE !== 'all') { for (const k in TABS) if (!APP_CFG.groups.includes(TABS[k])) delete TABS[k]; document.documentElement.dataset.app = APP_MODE; }
+// Chạy trong app iOS (Capacitor): không dùng passkey (WebAuthn) mà dùng Face ID / Touch ID của hệ điều hành
+const NATIVE = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
 const EV_CATS = { work: ['Công việc', '💼'], meeting: ['Hẹn gặp', '🤝'], personal: ['Cá nhân', '🙂'], family: ['Gia đình', '👨‍👩‍👧'], party: ['Đám cưới / hỏi / tiệc', '💐'], anniv: ['Đám giỗ / tang lễ', '🕯️'], bill: ['Hóa đơn / đóng tiền', '💡'], vehicle: ['Xe cộ', '🚗'], doc: ['Giấy tờ / gia hạn', '🪪'], worship: ['Cúng lễ / tâm linh', '🙏'], health: ['Sức khỏe', '🩺'], sport: ['Thể thao', '🏃'], study: ['Học tập', '📚'], travel: ['Du lịch / công tác', '✈️'], other: ['Khác', '📌'] };
 const REPEATS = { none: 'Không lặp', daily: 'Hằng ngày', weekdays: 'Ngày làm việc (T2–T6)', weekly: 'Hằng tuần', monthly: 'Hằng tháng (dương lịch)', quarterly: 'Hằng quý (3 tháng)', halfyear: '6 tháng một lần', yearly: 'Hằng năm (dương lịch)', lunar_1_15: 'Mùng 1 & Rằm (âm lịch)', lunar_monthly: 'Hằng tháng (âm lịch)', lunar_yearly: 'Hằng năm (âm lịch)' };
 const AREAS = { finance: ['Tài chính', '💰'], health: ['Sức khỏe', '❤️'], study: ['Học tập', '📚'], career: ['Sự nghiệp', '🏗️'], family: ['Gia đình', '👨‍👩‍👧'], personal: ['Cá nhân', '🌱'] };
@@ -1785,7 +1794,7 @@ const accList = () => Object.entries(S.accounts).map(([id, a]) => ({ id, ...a })
 const accName = id => (S.accounts[id] && S.accounts[id].name) || '(đã xoá)';
 
 // ================= PWA: LƯU TRÊN MÁY (IndexedDB) + ĐỒNG BỘ + TRẠNG THÁI MẠNG =================
-const APP_VER = '1.16.2';
+const APP_VER = '1.17.0';
 const STANDALONE_HOST = /^https?:$/.test(location.protocol); // chạy độc lập qua web (Railway) – không phụ thuộc Claude
 const IDB = { db: null, pending: 0, cfg: { url: '', token: '', auto: true }, lastSync: 0, lastSyncAt: 0, syncing: false, syncErr: '', device: '' };
 function idbOpen() {
@@ -2075,7 +2084,7 @@ async function sysForm() {
     <div class="card" style="margin:0 0 12px" id="sys-live">${sysStatusHTML()}</div>
     ${MODE === 'idb' ? `<div class="f"><label>🔐 Tài khoản & bảo mật</label><div id="sys-acct" class="muted" style="font-size:12.5px">Đang kiểm tra…</div></div>` : ''}
     ${STANDALONE_HOST ? `<div class="f"><label>📲 Cài vào màn hình chính</label>${inst ? '<div class="banner">✓ Đang chạy như ứng dụng đã cài.</div>' : _installEvt ? '<button type="button" class="btn primary" id="sys-inst">Cài đặt ứng dụng</button>' : isIOS() ? '<div class="banner">iPhone/iPad: mở bằng <b>Safari</b> → bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên) → <b>Thêm vào MH chính</b> → <b>Thêm</b>.</div>' : '<div class="banner">Android/Chrome: bấm menu <b>⋮</b> → <b>Cài đặt ứng dụng</b> (hoặc <b>Thêm vào màn hình chính</b>).</div>'}</div>` : ''}
-    ${MODE === 'idb' ? `<div class="f"><label>🔄 Máy chủ đồng bộ (URL + mã SYNC_TOKEN)</label><input id="sys-url" placeholder="VD: https://sotaycanhan-production.up.railway.app" value="${esc(IDB.cfg.url || (STANDALONE_HOST ? location.origin : ''))}">${AUTH.L && AUTH.L.on ? `<div class="muted" style="font-size:12.5px;margin-top:6px">🔐 Đã đăng nhập tài khoản <b>${esc(AUTH.L.id || '')}</b> – không cần mã SYNC_TOKEN.</div>` : `<input id="sys-tok" placeholder="Mã truy cập (token)" value="${esc(IDB.cfg.token)}" style="margin-top:6px" type="password">`}<div class="actions" style="justify-content:flex-start;margin-top:8px"><button type="button" class="btn sm primary" id="sys-save">Lưu & đồng bộ</button><button type="button" class="btn sm" id="sys-sync">Đồng bộ ngay</button>${IDB.cfg.url ? '<button type="button" class="btn sm" id="sys-off">Tắt đồng bộ</button>' : ''}</div><div class="muted" style="font-size:12px;margin-top:4px">Không có máy chủ: app vẫn chạy đầy đủ, dữ liệu lưu trên máy này.</div></div>` : ''}
+    ${MODE === 'idb' ? `<div class="f"><label>🔄 Máy chủ đồng bộ (URL + mã SYNC_TOKEN)</label><input id="sys-url" placeholder="VD: https://sotaycanhan-production.up.railway.app" value="${esc(IDB.cfg.url || (STANDALONE_HOST ? location.origin : (window.SCN_SERVER || '')))}">${AUTH.L && AUTH.L.on ? `<div class="muted" style="font-size:12.5px;margin-top:6px">🔐 Đã đăng nhập tài khoản <b>${esc(AUTH.L.id || '')}</b> – không cần mã SYNC_TOKEN.</div>` : `<input id="sys-tok" placeholder="Mã truy cập (token)" value="${esc(IDB.cfg.token)}" style="margin-top:6px" type="password">`}<div class="actions" style="justify-content:flex-start;margin-top:8px"><button type="button" class="btn sm primary" id="sys-save">Lưu & đồng bộ</button><button type="button" class="btn sm" id="sys-sync">Đồng bộ ngay</button>${IDB.cfg.url ? '<button type="button" class="btn sm" id="sys-off">Tắt đồng bộ</button>' : ''}</div><div class="muted" style="font-size:12px;margin-top:4px">Không có máy chủ: app vẫn chạy đầy đủ, dữ liệu lưu trên máy này.</div></div>` : ''}
     ${MODE === 'idb' && IDB.cfg.url ? `<div class="f"><label>🔔 Thông báo đẩy (dữ liệu mới từ thiết bị khác · sao lưu hằng tuần)</label><div class="muted" id="sys-push" style="font-size:12.5px">Đang kiểm tra…</div><div class="actions" style="justify-content:flex-start;margin:6px 0 0;flex-wrap:wrap"><button type="button" class="btn sm primary" id="sys-pon" hidden>🔔 Bật thông báo</button><button type="button" class="btn sm" id="sys-ptest" hidden>Gửi thử</button><button type="button" class="btn sm" id="sys-poff" hidden>Tắt</button></div></div>
     <div class="f"><label>🗄️ Sao lưu hằng tuần lên GitHub</label><div class="muted" id="sys-bk" style="font-size:12.5px">Đang kiểm tra…</div><div class="actions" style="justify-content:flex-start;margin:6px 0 0"><button type="button" class="btn sm" id="sys-bkrun" hidden>🗄️ Sao lưu ngay</button></div></div>` : ''}
     <div class="f"><label>💾 Sao lưu & khôi phục</label><div class="actions" style="justify-content:flex-start;flex-wrap:wrap;margin:0">${MODE === 'idb' && IDB.cfg.url ? '<button type="button" class="btn sm" id="sys-srvexp">☁️ Tải bản sao máy chủ</button>' : ''}<button type="button" class="btn sm" id="sys-exp">📤 Tải tệp sao lưu (.json)</button><label class="btn sm" style="cursor:pointer">📥 Khôi phục từ tệp<input type="file" id="sys-imp" accept=".json,application/json" hidden></label></div><label class="check" style="margin-top:6px;font-size:12.5px"><input type="checkbox" id="sys-rep"> Thay thế toàn bộ dữ liệu hiện có (mặc định: gộp thêm)</label></div>
@@ -2174,8 +2183,19 @@ async function backupReminder() {
 const AUTH = { L: null, st: null, mode: '', msg: '', err: false, tries: 0, waitUntil: 0 };
 const authBase = () => (IDB.cfg.url || (STANDALONE_HOST ? location.origin : '')).replace(/\/+$/, '');
 const lsLock = v => { try { localStorage.setItem('scn-lock', v ? '1' : '0'); } catch (e) { } };
-const waSupported = () => !!(window.PublicKeyCredential && navigator.credentials && window.isSecureContext);
+const waSupported = () => !NATIVE && !!(window.PublicKeyCredential && navigator.credentials && window.isSecureContext);
 async function waPlatform() { try { return waSupported() && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); } catch (e) { return false; } }
+// ---- Face ID / Touch ID GỐC của iOS (app Capacitor, plugin BiometricAuthNative – LocalAuthentication). Dữ liệu khuôn mặt không rời chip bảo mật; app chỉ nhận đúng / sai ----
+const NBIO = { avail: null, type: 0 };
+const nbioPlug = () => NATIVE && window.Capacitor.Plugins ? window.Capacitor.Plugins.BiometricAuthNative : null;
+async function nbioCheck() {
+  if (!NATIVE) return false; if (NBIO.avail !== null) return NBIO.avail;
+  try { const p = nbioPlug(), r = p ? await p.checkBiometry() : null; NBIO.avail = !!(r && r.isAvailable); NBIO.type = r ? Number(r.biometryType) || 0 : 0; } catch (e) { NBIO.avail = false; }
+  return NBIO.avail;
+}
+const nbioName = () => NBIO.type === 1 ? 'Touch ID' : NBIO.type === 4 ? 'Optic ID' : 'Face ID';
+async function nbioAuth(reason) { const p = nbioPlug(); if (!p) throw new Error('Thiết bị không hỗ trợ ' + nbioName()); await p.internalAuthenticate({ reason: reason || 'Mở khoá ' + APP_NAME, cancelTitle: 'Huỷ', iosFallbackTitle: '', allowDeviceCredential: false }); return true; }
+const nbioErr = e => { const c = e && e.code; return c === 'userCancel' || c === 'appCancel' || c === 'systemCancel' ? 'Đã huỷ ' + nbioName() + '. Dùng mật khẩu hoặc thử lại.' : c === 'biometryLockout' ? nbioName() + ' tạm khoá do sai nhiều lần – mở khoá iPhone bằng mật mã rồi thử lại, hoặc dùng mật khẩu.' : c === 'biometryNotEnrolled' || c === 'biometryNotAvailable' ? 'iPhone chưa cài ' + nbioName() + '. Dùng mật khẩu.' : 'Không xác thực được bằng ' + nbioName() + '. Dùng mật khẩu.'; };
 const bufU = b => { const a = new Uint8Array(b); let s = ''; for (let i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
 function credJSON(c) {
   const r = c.response, o = { id: c.id, rawId: bufU(c.rawId), type: c.type, clientExtensionResults: c.getClientExtensionResults ? c.getClientExtensionResults() : {}, response: { clientDataJSON: bufU(r.clientDataJSON) } };
@@ -2215,7 +2235,7 @@ async function authExpired() {
   lockShow('login', AUTH.L.on ? 'Phiên đăng nhập trên máy này đã hết hạn hoặc bị thu hồi. Hãy đăng nhập lại.' : 'Hệ thống đã bật tài khoản chủ. Đăng nhập để tiếp tục đồng bộ.');
 }
 function lockShow(mode, msg, err) { try { if (NTF.open) notifClose(); } catch (e) { } AUTH.mode = mode; AUTH.msg = msg || ''; AUTH.err = !!err; document.documentElement.classList.add('locked'); try { closeModal(); } catch (e) { } lockRender(); }
-function lockHide() { document.documentElement.classList.remove('locked'); AUTH.mode = ''; const l = document.getElementById('lock'); if (l) l.querySelector('.lockbox').innerHTML = ''; }
+function lockHide() { document.documentElement.classList.remove('locked'); AUTH.mode = ''; AUTH.nbAuto = false; const l = document.getElementById('lock'); if (l) l.querySelector('.lockbox').innerHTML = ''; }
 // Biểu tượng nút sinh trắc (không chữ, như app ngân hàng) & nút hiện mật khẩu
 const BIO_ICON = {
   face: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V7a3 3 0 0 1 3-3h3M22 4h3a3 3 0 0 1 3 3v3M28 22v3a3 3 0 0 1-3 3h-3M10 28H7a3 3 0 0 1-3-3v-3"/><path d="M11 12v2M21 12v2M16 12v6h-1.5M12 21.5c2.2 1.8 5.8 1.8 8 0"/></svg>',
@@ -2245,9 +2265,10 @@ async function lockRender() {
   const name = (L.fullName || '').trim(), known = !!L.id; // máy còn nhớ ID → chào bằng Họ tên (lưu trên máy, máy chủ không công khai tên)
   const hr = new Date().getHours(), hello = hr < 11 ? 'Chào buổi sáng' : hr < 14 ? 'Chào buổi trưa' : hr < 18 ? 'Chào buổi chiều' : 'Chào buổi tối';
   const ini = (name ? name.split(' ').pop() : (L.id || '')).charAt(0).toUpperCase();
-  const isFace = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-  const bioIco = isFace ? BIO_ICON.face : BIO_ICON.finger, bioLbl = isFace ? 'Face ID / Touch ID (Passkey)' : 'Vân tay (Passkey)';
-  const top = `<div class="lk-top"><div class="lk-brand"><img src="icons/icon-192.png?v=${APP_VER}" alt=""><span>SỔ CÁ NHÂN</span></div>${prefUI(true)}</div>`;
+  if (NATIVE) await nbioCheck();
+  const isFace = NATIVE ? NBIO.type !== 1 : /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const bioIco = isFace ? BIO_ICON.face : BIO_ICON.finger, bioLbl = NATIVE ? nbioName() : isFace ? 'Face ID / Touch ID (Passkey)' : 'Vân tay (Passkey)';
+  const top = `<div class="lk-top"><div class="lk-brand"><img src="icons/icon-192.png?v=${APP_VER}" alt=""><span>${esc(APP_NAME.toUpperCase())}</span></div>${prefUI(true)}</div>`;
   const photo = profileAvatar(L.avatar);
   const avatar = (lock) => `<div class="lk-av ${photo || (ini && (mode !== 'login' || known)) ? '' : 'logo'}">${photo || (ini && (mode !== 'login' || known) ? `<span>${esc(ini)}</span>` : `<img src="icons/icon-192.png?v=${APP_VER}" alt="">`)}${lock ? '<i class="lk-lock">🔒</i>' : ''}</div>`;
   const greet = (mode !== 'login' || known)
@@ -2256,7 +2277,7 @@ async function lockRender() {
   const pwf = (id, ac, ph) => `<div class="f pwf"><span class="pwi" aria-hidden="true">🔒</span><input id="${id}" type="password" autocomplete="${ac}" placeholder="${ph}" aria-label="${ph}"><button type="button" class="eye" data-eye="${id}" aria-label="Hiện / ẩn mật khẩu" title="Hiện / ẩn mật khẩu">${EYE_ICON}</button></div>`;
   let h = '';
   if (mode === 'unlock') {
-    const hasBio = (L.creds || []).length && waSupported();
+    const hasBio = NATIVE ? !!(L.nbio && NBIO.avail) : (L.creds || []).length && waSupported();
     h = `${top}<div class="hd">${avatar(true)}${greet}</div>${msg}
       <form id="lk-form" autocomplete="on"><input type="text" name="username" autocomplete="username" value="${esc(L.id || '')}" hidden>
       ${pwf('lk-pw', 'current-password', 'Mật khẩu')}
@@ -2291,6 +2312,7 @@ async function lockRender() {
     try { if (mode === 'unlock') await unlockPw(q('lk-pw').value); else if (mode === 'reset') await authReset(q('lk-tok').value, q('lk-pw').value, q('lk-pw2').value); else await loginPw(q('lk-id').value, q('lk-pw').value); }
     finally { busy(btn, false); }
   };
+  if (NATIVE && mode === 'unlock' && q('lk-bio') && !AUTH.nbAuto) { AUTH.nbAuto = true; setTimeout(() => { if (AUTH.mode === 'unlock') unlockBio(); }, 350); return; } // app iOS: tự hỏi Face ID một lần mỗi lần khoá
   const f = q('lk-pw'); if (f && mode !== 'login') setTimeout(() => f.focus(), 50); else if (q('lk-id') && !q('lk-id').value) setTimeout(() => q('lk-id').focus(), 50);
 }
 function lockMsg(m, err) { AUTH.msg = m; AUTH.err = err !== false; lockRender(); }
@@ -2385,12 +2407,14 @@ async function localStepUp(reason) { // thao tác trên máy: có mạng → nh�
   if (!(AUTH.L && AUTH.L.on)) return true; // chưa bật tài khoản: không áp dụng
   if (Date.now() - _stepAt < STEP_LOCAL_MS) return true;
   if (navigator.onLine && IDB.cfg.token) return stepUp(reason);
+  if (NATIVE && AUTH.L.nbio && await nbioCheck()) { try { await nbioAuth(reason || 'Xác nhận thao tác'); _stepAt = Date.now(); return true; } catch (e) { } }
   const list = await bioAll();
   if (list.length && waSupported()) { try { const ch = crypto.getRandomValues(new Uint8Array(32)); const c = await navigator.credentials.get({ publicKey: { challenge: ch, rpId: location.hostname, allowCredentials: list.map(x => ({ type: 'public-key', id: b64u(x.id) })), userVerification: 'required', timeout: 60000 } }); if ((await bioVerifyLocal(list.find(x => x.id === c.id), c, ch)) === true) { _stepAt = Date.now(); return true; } } catch (e) { } }
   if (AUTH.L.pass) { const pw = prompt((reason || 'Thao tác nhạy cảm') + ' – nhập mật khẩu để xác nhận:'); if (pw && (await pwVerifier(pw, AUTH.L.pass.salt)).hash === AUTH.L.pass.hash) { _stepAt = Date.now(); return true; } toast('Xác thực không thành công.'); return false; }
   toast('Cần có mạng hoặc vân tay để xác nhận thao tác này.'); return false;
 }
 async function unlockBio() {
+  if (NATIVE) { try { if (!(await nbioCheck())) return lockMsg('iPhone chưa cài ' + nbioName() + '. Dùng mật khẩu.'); await nbioAuth('Mở khoá ' + APP_NAME); _stepAt = Date.now(); return unlocked(); } catch (e) { return lockMsg(nbioErr(e)); } }
   try {
     await credsRefresh();
     const list = await bioAll();
@@ -2453,11 +2477,17 @@ async function authSaved(r, pw, credId) {
   const a = r.account || {}, old = AUTH.L || {}, same = old.id === a.id;
   IDB.cfg = { ...IDB.cfg, url: authBase(), token: r.token }; await idbSet('meta', 'sync', IDB.cfg);
   AUTH.L = { on: true, need: false, id: a.id, phone: a.phone || '', fullName: a.fullName || '', avatar: a.avatar || '', lockMin: old.lockMin != null ? old.lockMin : 5,
-    pass: pw ? await pwVerifier(pw) : same ? old.pass : null, creds: [] };
+    pass: pw ? await pwVerifier(pw) : same ? old.pass : null, creds: [], nbio: same ? !!old.nbio : false };
   if (!same) { for (const x of await bioAll()) await bioDel(x.id); } // tài khoản khác → xoá khoá sinh trắc cũ trên máy
   await bioSyncMirror(); await saveL(); lsLock(true); AUTH.st = { ...(AUTH.st || {}), setup: true };
   RT.denied = false; rtStop(); unlocked(); syncNow(); periodicSyncSetup(); setTimeout(() => { pushRefresh(); }, 2000);
-  if (!AUTH.L.creds.length && await waPlatform()) setTimeout(offerPasskey, 600);
+  if (NATIVE) { if (!AUTH.L.nbio && await nbioCheck()) setTimeout(offerNbio, 600); }
+  else if (!AUTH.L.creds.length && await waPlatform()) setTimeout(offerPasskey, 600);
+}
+async function offerNbio() { if (await confirmDlg('Bật <b>mở khoá bằng ' + nbioName() + '</b> trên iPhone này? Lần sau chỉ cần nhìn vào máy để mở app.', '👆 Bật ngay')) nbioToggle(true); }
+async function nbioToggle(on) { // app iOS: bật / tắt Face ID mở khoá (chỉ lưu trên máy này)
+  if (on) { if (!(await nbioCheck())) return toast('iPhone chưa cài ' + nbioName() + '.'); try { await nbioAuth('Bật ' + nbioName() + ' cho ' + APP_NAME); } catch (e) { return toast(nbioErr(e)); } }
+  AUTH.L = { ...(AUTH.L || {}), nbio: !!on }; await saveL(); toast(on ? '✓ Đã bật ' + nbioName() + '.' : 'Đã tắt ' + nbioName() + '.');
 }
 async function offerPasskey() {
   if (!(await confirmDlg('Bật <b>mở khoá bằng vân tay / Face ID</b> trên máy này? Lần sau chỉ cần chạm vân tay để mở app.', '👆 Bật ngay'))) return;
@@ -2545,6 +2575,7 @@ async function acctLoad(force) {
       try { pushes = (await apiFetch('/push/list', { method: 'POST', body: '{}' })).devices || []; } catch (e) { }
     }
     const pm = (await idbGet('meta', 'push').catch(() => null)) || {};
+    if (NATIVE) await nbioCheck();
     UI.acct = { at: Date.now(), st, me, pushes, pm, plat: await waPlatform(), err: '' };
     if (me && AUTH.L && (AUTH.L.fullName || '') !== (me.fullName || '')) { AUTH.L.fullName = me.fullName || ''; saveL().catch(() => { }); } // họ tên đổi ở máy khác → cập nhật cho màn chào
   } catch (e) { UI.acct = { ...(UI.acct || {}), at: Date.now(), err: e.message }; }
@@ -2578,9 +2609,10 @@ function viewAccount() {
     <div class="kv2"><span class="l">Mật khẩu</span><button class="btn sm" data-act="ac-fold" data-k="pw" ${offline ? 'disabled' : ''}>🔑 Đổi mật khẩu</button></div>
     <div class="fold ${UI.acctOpen === 'pw' ? 'open' : ''}"><div class="f"><input id="ac-cur" type="password" autocomplete="current-password" placeholder="Mật khẩu hiện tại"></div><div class="f"><input id="ac-new" type="password" autocomplete="new-password" placeholder="Mật khẩu mới (≥ 8 ký tự)"></div><div class="f"><input id="ac-new2" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu mới"></div><label class="check" style="font-size:12.5px"><input type="checkbox" id="ac-lo" checked> Đăng xuất mọi máy khác</label><button class="btn sm primary" data-act="ac-pw" style="margin-top:6px">Đổi mật khẩu</button></div>
     <div class="kv2"><span class="l">Tự khoá app</span><select id="ac-lock" style="width:auto">${[[1, 'Sau 1 phút'], [5, 'Sau 5 phút'], [15, 'Sau 15 phút'], [30, 'Sau 30 phút'], [0, 'Chỉ khi mở app']].map(([k, l]) => `<option value="${k}" ${L.lockMin === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    ${NATIVE ? `<div class="kv2" style="align-items:flex-start"><span class="l">👆 ${nbioName()} mở khoá app<br><span class="muted" style="font-size:12px">${!NBIO.avail ? 'iPhone chưa cài ' + nbioName() : L.nbio ? '✓ Đang bật trên iPhone này' : 'Chưa bật'} · chỉ lưu trên máy, khuôn mặt / vân tay không rời iPhone</span></span>${NBIO.avail ? `<button class="btn sm ${L.nbio ? '' : 'primary'}" data-act="ac-nbio">${L.nbio ? 'Tắt' : 'Bật'}</button>` : ''}</div>` : `
     <div class="kv2" style="align-items:flex-start"><span class="l">👆 Vân tay / Face ID<br><span class="muted" style="font-size:12px">${hasLocal ? '✓ Máy này đã bật' : A.plat ? 'Máy này chưa bật' : 'Máy này không có cảm biến'}</span></span>${!hasLocal && A.plat && !offline ? '<button class="btn sm primary" data-act="ac-pk">Bật cho máy này</button>' : ''}</div>
     ${me ? `<div class="muted" style="font-size:12px;margin:2px 0 4px">CSDL sinh trắc riêng (${esc(me.bioDb || '')}) · ${me.bioPolicy === 'device-only' ? 'chỉ chấp nhận khoá gắn chặt thiết bị – không dùng passkey đồng bộ đám mây' : 'khoá gắn máy: mỗi khoá kèm mã bí mật chỉ có trên máy đã bật – khoá đồng bộ iCloud / Google sang máy khác không dùng được'} · không lưu thông tin cá nhân trong khoá</div><div class="muted" style="font-size:12px;margin:0 0 4px">🔑 Passkey (Face ID / Touch ID / vân tay) đăng ký <b>một lần trên mỗi máy</b>. Khi xác thực, iPhone có thể cho dùng <b>mật mã máy</b> thay sinh trắc – đây là cơ chế của iOS, app không phân biệt được. Luôn giữ mật khẩu để đăng nhập khi mất máy.</div>` : ''}
-    ${pks.map(p => `<div class="dev"><div class="ic">👆</div><div class="m"><b>${esc(p.name)}</b>${p.mine ? '<span class="tag ok">máy này</span>' : ''}<span class="tag">${p.deviceType === 'singleDevice' ? '🔒 chỉ trên thiết bị' : p.bound ? '🔗 gắn máy' : p.deviceType === 'multiDevice' ? '☁️ đồng bộ' : '❔ chưa rõ'}</span>${p.provider ? `<span class="tag">${esc(p.provider)}</span>` : ''}<div class="muted" style="font-size:12px">thêm ${dt(p.created)} · dùng gần nhất ${dt(p.used)}</div></div><div class="row" style="gap:6px;flex:none"><button class="btn sm" data-act="ac-pkren" data-id="${esc(p.cid || '')}" data-name="${esc(p.name)}" ${offline || !p.cid ? 'disabled' : ''}>✏️</button><button class="btn sm" data-act="ac-pkdel" data-id="${esc(p.id)}">Xoá</button></div></div>`).join('')}
+    ${pks.map(p => `<div class="dev"><div class="ic">👆</div><div class="m"><b>${esc(p.name)}</b>${p.mine ? '<span class="tag ok">máy này</span>' : ''}<span class="tag">${p.deviceType === 'singleDevice' ? '🔒 chỉ trên thiết bị' : p.bound ? '🔗 gắn máy' : p.deviceType === 'multiDevice' ? '☁️ đồng bộ' : '❔ chưa rõ'}</span>${p.provider ? `<span class="tag">${esc(p.provider)}</span>` : ''}<div class="muted" style="font-size:12px">thêm ${dt(p.created)} · dùng gần nhất ${dt(p.used)}</div></div><div class="row" style="gap:6px;flex:none"><button class="btn sm" data-act="ac-pkren" data-id="${esc(p.cid || '')}" data-name="${esc(p.name)}" ${offline || !p.cid ? 'disabled' : ''}>✏️</button><button class="btn sm" data-act="ac-pkdel" data-id="${esc(p.id)}">Xoá</button></div></div>`).join('')}`}
     <div class="kv2" style="margin-top:6px"><span class="l">Xác thực lại khi lưu / xoá giao dịch từ<br><span class="muted" style="font-size:12px">tham khảo QĐ 2345/QĐ-NHNN: ngân hàng yêu cầu sinh trắc cho giao dịch &gt; 10 triệu</span></span><select id="ac-bigtx" style="width:auto">${[[0, 'Không yêu cầu'], [5e6, '5 triệu'], [1e7, '10 triệu'], [2e7, '20 triệu'], [5e7, '50 triệu'], [1e8, '100 triệu']].map(([k, l]) => `<option value="${k}" ${(L.bigTx || 0) === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     <div class="muted" style="font-size:12px;margin-top:4px">Luôn xác thực lại khi: thêm / xoá vân tay, thu hồi thiết bị, tải / sao lưu toàn bộ dữ liệu, xoá dữ liệu tài chính${me && me.stepUpLeft ? ` · đang còn hiệu lực ${Math.ceil(me.stepUpLeft / 60)} phút` : ''}.</div>
     <div class="actions" style="justify-content:flex-start;margin-top:8px"><button class="btn sm" data-act="ac-lockn">🔒 Khoá ngay</button></div></div>`;
@@ -2673,6 +2705,7 @@ async function acctAct(act, el) {
       case 'ac-lockn': lockShow('unlock'); break;
       case 'ac-out': authLogout(false); break;
       case 'ac-pk': await addPasskey(); await acctLoad(true); break;
+      case 'ac-nbio': await nbioToggle(!(AUTH.L && AUTH.L.nbio)); render(); break;
       case 'ac-pkren': { const nm = (window.prompt('Tên gợi nhớ cho passkey (VD: iPhone của tôi):', el.dataset.name || '') || '').trim(); if (!nm) break; await apiFetch('/auth/bio/rename', { method: 'POST', body: JSON.stringify({ id: el.dataset.id, name: nm }) }); await done('✓ Đã đổi tên passkey.'); break; }
       case 'ac-pkdel': if (await confirmDlg('Xoá vân tay / Face ID này? Thiết bị đó sẽ không mở bằng vân tay được nữa.')) { await apiFetch('/auth/bio/delete', { method: 'POST', body: JSON.stringify({ id: el.dataset.id }) }); await credsRefresh(); await done('Đã xoá vân tay.'); } break;
       case 'ac-rv': if (await confirmDlg('Thu hồi thiết bị này? Máy đó bị đăng xuất, không đồng bộ và không nhận thông báo nữa.', 'Thu hồi')) { await apiFetch('/auth/revoke', { method: 'POST', body: JSON.stringify({ sid: el.dataset.id }) }); await done('Đã thu hồi thiết bị.'); } break;
@@ -2887,7 +2920,7 @@ function queueRender() { if (rq) return; rq = true; requestAnimationFrame(() => 
 function route() {
   const raw = (location.hash || '').replace('#', ''), h = raw.split('&')[0];
   if (/&nhan-anh/.test(raw)) { _sharePending = true; setTimeout(() => { if (typeof shareCheck === 'function') shareCheck(); }, 400); }
-  UI.tab = TABS[h] ? h : 'tong-quan'; document.documentElement.dataset.sec = TABS[UI.tab] || 'home'; // nền giao diện tối đổi theo mục
+  UI.tab = TABS[h] ? h : APP_HOME; document.documentElement.dataset.sec = TABS[UI.tab] || 'home'; // nền giao diện tối đổi theo mục
   if (UI.tab !== 'vay-no') UI.loanId = null;
   if (UI.tab !== 'tai-khoan') UI.accId = null;
 }
@@ -2909,8 +2942,8 @@ function render() {
   const nvm = document.querySelector('nav.tabs .nv-more'); if (nvm) nvm.classList.toggle('on', !NAV_MAIN.includes(nk));
   try { if (!NTF.ready) notifLoad(); else notifBadge(); if (NTF.open) notifRender(); } catch (e) { }
   const navA = document.querySelector(`nav.tabs a[data-tab=${grp}]`); if (navA && grp !== 'home') navA.setAttribute('href', '#' + UI.tab);
-  document.getElementById('title').textContent = UI.tab === 'tong-quan' ? 'Sổ Cá Nhân' : TITLES[UI.tab];
-  document.getElementById('subtitle').textContent = grp === 'fin' ? 'Sổ cá nhân · Tài chính' : grp === 'cal' ? 'Sổ cá nhân · Lịch' : grp === 'learn' ? 'Sổ cá nhân · Học tập' : grp === 'acct' ? 'Sổ cá nhân · Quản lý tài khoản' : UI.tab === 'tong-quan' ? 'Hệ thống quản lý cá nhân' : 'Sổ cá nhân';
+  document.getElementById('title').textContent = UI.tab === 'tong-quan' ? APP_NAME : TITLES[UI.tab];
+  document.getElementById('subtitle').textContent = APP_MODE !== 'all' ? APP_NAME : grp === 'fin' ? 'Sổ cá nhân · Tài chính' : grp === 'cal' ? 'Sổ cá nhân · Lịch' : grp === 'learn' ? 'Sổ cá nhân · Học tập' : grp === 'acct' ? 'Sổ cá nhân · Quản lý tài khoản' : UI.tab === 'tong-quan' ? 'Hệ thống quản lý cá nhân' : 'Sổ cá nhân';
   document.getElementById('note').innerHTML = NOTE ? `<div class="banner">${NOTE}</div>` : '';
   document.getElementById('fab').setAttribute('aria-label', { home: 'Thêm nhanh', fin: 'Thêm giao dịch', health: 'Ghi chỉ số sức khỏe', cal: 'Thêm sự kiện', learn: UI.learnSeg === 'cards' ? 'Thêm thẻ từ' : 'Ghi giờ học', plan: 'Thêm' }[grp]);
   const v = document.getElementById('view'), hr = document.getElementById('hdr-right');
@@ -2920,7 +2953,7 @@ function render() {
   const SUB = { fin: FIN_SUB, cal: [['lich', 'Lịch tháng'], ['nhac-nho', 'Nhắc nhở'], ['su-kien', 'Sự kiện'], ['uong-thuoc', 'Uống thuốc'], ['ngay-ky-niem', 'Ngày kỷ niệm'], ['ngay-le', 'Ngày lễ – Tết'], ['danh-ba', 'Danh bạ']], learn: [['hoc-tap', 'Tổng quan'], ['tieng-anh', 'Tiếng Anh'], ['the-tu', 'Thẻ từ'], ['khoa-hoc', 'Khóa học'], ['doc-sach', 'Đọc sách'], ['nhat-ky-hoc', 'Nhật ký học']], plan: [['ke-hoach', '✅ Việc cần làm'], ['thoi-quen', '🔁 Thói quen'], ['muc-tieu', '🎯 Mục tiêu'], ['ghi-chep', '📔 Ghi chép']] }[grp];
   document.getElementById('fab').style.display = UI.tab === 'tong-ket' || UI.tab === 'ca-nhan' ? 'none' : '';
   netUI();
-  if ((MODE === 'memory' || MODE === 'idb') && ['settings', 'events', 'meds', 'courses', 'books', 'study'].every(c => MODE === 'memory' || got.has(c)) && !(S.settings.samples2 && S.settings.samples2.done) && !_seeding) setTimeout(seedSamples2, 0);
+  if (APP_MODE === 'all' && (MODE === 'memory' || MODE === 'idb') && ['settings', 'events', 'meds', 'courses', 'books', 'study'].every(c => MODE === 'memory' || got.has(c)) && !(S.settings.samples2 && S.settings.samples2.done) && !_seeding) setTimeout(seedSamples2, 0);
   v.innerHTML = (SUB ? `<div class="subnav">${SUB.map(([h, l]) => `<a href="#${h}" class="${UI.tab === h ? 'on' : ''}">${l}</a>`).join('')}</div>` : '') + (grp === 'cal' || grp === 'learn' ? sampleBar() : '') + fn();
   if (UI.tab === 'suc-khoe') bindHChart();
   const sn = v.querySelector('.subnav'), sa = sn && sn.querySelector('a.on'); if (sa) sn.scrollLeft = sa.offsetLeft - (sn.clientWidth - sa.offsetWidth) / 2;
@@ -3631,12 +3664,30 @@ DB_IC.notes = '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 
 DB_IC.users = '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 3.1a4 4 0 0 1 0 7.8M22 21a7 7 0 0 0-5-6.7"/>';
 DB_IC.report = '<path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/>';
 DB_IC.user = '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>';
-const NAV_MAIN = ['tong-quan', 'tai-chinh', 'suc-khoe', 'hoc-tap'];
-const NAV_MORE = [['lich', 'cal', 'Lịch'], ['ke-hoach', 'plan', 'Kế hoạch'], ['muc-tieu', 'goal', 'Mục tiêu'], ['thoi-quen', 'habit', 'Thói quen'], ['ghi-chep', 'notes', 'Ghi chép'], ['danh-ba', 'users', 'Danh bạ'], ['tong-ket', 'report', 'Tổng kết tháng'], ['ca-nhan', 'user', 'Tài khoản']];
+DB_IC.wallet = '<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/>';
+DB_IC.txs = '<path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/>';
+DB_IC.hist = '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>';
+DB_IC.budget = '<path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>';
+DB_IC.loan = '<path d="M3 10h18M5 10v8m4-8v8m6-8v8m4-8v8M3 21h18M12 3 3 8h18z"/>';
+DB_IC.piggy = '<path d="M19 9c1 .8 2 2.2 2 4 0 2-1 3-2 4v3h-3l-1-1.5h-5L9 20H6v-3a6 6 0 0 1-3-5c0-4 4-7 8-7 2 0 3.3.4 4.5 1L18 4v3.5"/><circle cx="15.5" cy="10.5" r=".8"/>';
+DB_IC.asset = '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>';
+DB_IC.bank = '<path d="M3 21h18M4 10h16M12 3l9 5H3zM6 10v8M10 10v8M14 10v8M18 10v8"/>';
+const NAV_APP = { // các mục chính (thanh đáy điện thoại / thanh bên) theo từng app
+  fin: { main: [['tai-chinh', 'wallet', 'Báo cáo'], ['thu-chi', 'txs', 'Thu chi'], ['lich-su-gd', 'hist', 'Lịch sử'], ['ngan-sach', 'budget', 'Ngân sách']],
+    more: [['vay-no', 'loan', 'Vay nợ'], ['tiet-kiem', 'piggy', 'Tiết kiệm'], ['tai-san', 'asset', 'Tài sản'], ['tai-khoan', 'bank', 'Ví & ngân hàng'], ['ca-nhan', 'user', 'Tài khoản']] } };
+const NAV_MAIN = NAV_APP[APP_MODE] ? NAV_APP[APP_MODE].main.map(x => x[0]) : ['tong-quan', 'tai-chinh', 'suc-khoe', 'hoc-tap'];
+const NAV_MORE = NAV_APP[APP_MODE] ? NAV_APP[APP_MODE].more : [['lich', 'cal', 'Lịch'], ['ke-hoach', 'plan', 'Kế hoạch'], ['muc-tieu', 'goal', 'Mục tiêu'], ['thoi-quen', 'habit', 'Thói quen'], ['ghi-chep', 'notes', 'Ghi chép'], ['danh-ba', 'users', 'Danh bạ'], ['tong-ket', 'report', 'Tổng kết tháng'], ['ca-nhan', 'user', 'Tài khoản']];
 const NAV_DEF = { home: 'tong-quan', fin: 'tai-chinh', health: 'suc-khoe', learn: 'hoc-tap', cal: 'lich', plan: 'ke-hoach', acct: 'ca-nhan' };
 function navKey(tab) { return NAV_MAIN.includes(tab) || NAV_MORE.some(x => x[0] === tab) ? tab : NAV_DEF[TABS[tab]] || 'tong-quan'; } // trang con → mục cha (VD Nhắc nhở → Lịch)
 function navBuild() { // thêm các mục "Khác" vào thanh bên (chỉ hiện trên máy tính)
   const nav = document.getElementById('tabs'), more = nav && nav.querySelector('.nv-more'); if (!more || nav.querySelector('.nv-sep')) return;
+  if (NAV_APP[APP_MODE]) { // app riêng (VD App 1 Tài chính): thay 4 mục chính của web bằng mục của app
+    nav.querySelectorAll('a[data-tab]').forEach(a => a.remove());
+    more.insertAdjacentHTML('beforebegin', NAV_APP[APP_MODE].main.map(([h, k, l]) => `<a href="#${h}" data-nav="${h}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DB_IC[k]}</svg></span>${l}</a>`).join(''));
+    const br = nav.querySelector('.nv-brand'); if (br) { br.setAttribute('href', '#' + APP_HOME); br.setAttribute('aria-label', APP_NAME); const b = br.querySelector('b'), sm = br.querySelector('small'); if (b) b.textContent = APP_NAME; if (sm) sm.textContent = 'Quản lý tài chính'; }
+    const lg = document.querySelector('.hdr-logo'); if (lg) lg.setAttribute('href', '#' + APP_HOME);
+    more.setAttribute('aria-label', 'Mục khác: ' + NAV_MORE.map(x => x[2]).join(', '));
+  }
   more.insertAdjacentHTML('beforebegin', `<div class="nv-sep nv-d" aria-hidden="true">Khác</div>` + NAV_MORE.map(([h, k, l]) => `<a href="#${h}" data-nav="${h}" class="nv-d${h === 'ca-nhan' ? ' nv-acct' : ''}"><span class="ic">${dbIc(k)}</span>${l}</a>`).join(''));
   NAV_MAIN.forEach(h => { const a = nav.querySelector(`a[href="#${h}"][data-tab]`); if (a) a.dataset.nav = h; });
 }
@@ -5624,8 +5675,8 @@ function computeNetWorth() {
 }
 const isOpen = k => UI.openAll || (k in UI.open ? UI.open[k] : ['I', 'I1', 'I2'].includes(k));
 function finStartCard() {
-  return `<div class="card"><h2>Bắt đầu mục Tài chính</h2><p class="sub" style="margin-top:0">Nạp sẵn số liệu từ file <b>Sổ tay cá nhân</b> (tiền mặt, vàng, 4 tài khoản ngân hàng, 3 sổ tiết kiệm, đất, xe, 2 khoản vay, 2 khoản mượn, danh mục thu chi và ngân sách mẫu), hoặc tự tạo từ đầu.</p>
-    <div class="actions" style="justify-content:flex-start"><button class="btn primary" data-act="fin-import">📥 Nạp số liệu Sổ tay</button><button class="btn" data-act="acc-quick">Tự tạo từ đầu</button></div></div>`;
+  return `<div class="card"><h2>Bắt đầu mục Tài chính</h2><p class="sub" style="margin-top:0">${APP_MODE === 'all' ? 'Nạp sẵn số liệu từ file <b>Sổ tay cá nhân</b> (tiền mặt, vàng, 4 tài khoản ngân hàng, 3 sổ tiết kiệm, đất, xe, 2 khoản vay, 2 khoản mượn, danh mục thu chi và ngân sách mẫu), hoặc tự tạo từ đầu.' : 'Tạo ví tiền mặt và tài khoản ngân hàng để bắt đầu ghi thu chi. Đã có dữ liệu trên máy chủ? Vào 👤 Tài khoản → Kết nối máy chủ để đồng bộ về.'}</p>
+    <div class="actions" style="justify-content:flex-start">${APP_MODE === 'all' ? '<button class="btn primary" data-act="fin-import">📥 Nạp số liệu Sổ tay</button>' : ''}<button class="btn" data-act="acc-quick">Tự tạo từ đầu</button></div></div>`;
 }
 function reportCopyText() {
   const asOf = finAsOf(), T = finTree(asOf), out = ['BÁO CÁO TÀI CHÍNH – tính đến ' + fmtDate(asOf), ''];
@@ -6038,7 +6089,7 @@ function viewAccounts() {
   h += `<div class="actions" style="justify-content:flex-start;margin:4px 0 12px"><button class="btn primary" data-act="acc-new">+ Thêm tài khoản</button></div>`;
   h += `<div class="card"><h2>Danh mục thu chi & tài sản <button class="btn sm" data-act="cats-edit">Sửa</button></h2><div class="sub"><b>Thu:</b> ${incCats().map(esc).join(', ')}</div><div class="sub" style="margin-top:6px"><b>Chi:</b> ${expCats().map(esc).join(', ')}</div></div>`;
   h += `<div class="card"><h2>Dữ liệu tài chính</h2><p class="sub" style="margin-top:0">${MODE === 'idb' ? (IDB.cfg.url ? '✓ Dữ liệu lưu trên thiết bị (dùng được khi mất mạng) và đồng bộ qua máy chủ ' + esc(IDB.cfg.url.replace(/^https?:\/\//, '')) + '.' : '✓ Dữ liệu lưu trên thiết bị này. Chưa kết nối máy chủ đồng bộ: bấm nút trạng thái ở góc trên → Máy chủ đồng bộ.') : '⚠ Chế độ thử – dữ liệu sẽ mất khi đóng trang.'}</p>
-    <div class="actions" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn sm" data-act="sys-open">💾 Sao lưu / khôi phục</button><button class="btn sm" data-act="fin-import">📥 Nạp số liệu Sổ tay</button>${Object.values(S.txns).some(x => x.sample) ? '<button class="btn sm" data-act="fin-sample-del">Xoá giao dịch mẫu</button>' : ''}<button class="btn sm" data-act="backup">📋 Sao lưu (JSON)</button><button class="btn sm danger" data-act="fin-wipe">Xoá toàn bộ dữ liệu tài chính</button></div></div>`;
+    <div class="actions" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn sm" data-act="sys-open">💾 Sao lưu / khôi phục</button>${APP_MODE === 'all' ? '<button class="btn sm" data-act="fin-import">📥 Nạp số liệu Sổ tay</button>' : ''}${Object.values(S.txns).some(x => x.sample) ? '<button class="btn sm" data-act="fin-sample-del">Xoá giao dịch mẫu</button>' : ''}<button class="btn sm" data-act="backup">📋 Sao lưu (JSON)</button><button class="btn sm danger" data-act="fin-wipe">Xoá toàn bộ dữ liệu tài chính</button></div></div>`;
   return h;
 }
 function viewAccDetail(id) {
@@ -6470,7 +6521,7 @@ document.addEventListener('click', e => {
     case 'sys-open': sysForm(); break;
     case 'sw-update': if (_swWaiting) _swWaiting.postMessage('skip'); else location.reload(); break;
     case 'sync-now': syncFabClick(); break;
-    case 'ac-avatar': case 'ac-fold': case 'ac-login': case 'ac-setup': case 'ac-refresh': case 'ac-lockn': case 'ac-out': case 'ac-pk': case 'ac-pkren': case 'ac-pkdel': case 'ac-rv': case 'ac-rvall': case 'ac-pw': case 'ac-prof': case 'ac-pon': case 'ac-poff': case 'ac-ptest': acctAct(el.dataset.act, el); break;
+    case 'ac-avatar': case 'ac-fold': case 'ac-login': case 'ac-setup': case 'ac-refresh': case 'ac-lockn': case 'ac-out': case 'ac-pk': case 'ac-nbio': case 'ac-pkren': case 'ac-pkdel': case 'ac-rv': case 'ac-rvall': case 'ac-pw': case 'ac-prof': case 'ac-pon': case 'ac-poff': case 'ac-ptest': acctAct(el.dataset.act, el); break;
     case 'fab': { const g = TABS[UI.tab]; if (UI.tab === 'ngan-sach') budgetForm(); else if (UI.tab === 'danh-ba') contactForm(); else if (UI.tab === 'vay-no') loanForm(); else if (UI.tab === 'tiet-kiem') savForm(); else if (UI.tab === 'tai-khoan') { UI.accId ? txForm(null, { accountId: UI.accId }) : accForm(); } else if (g === 'fin' && UI.tab !== 'tai-san') txForm(); else if (g === 'health') healthForm(today()); else if (g === 'cal') { UI.tab === 'ngay-ky-niem' ? annivForm() : UI.tab === 'uong-thuoc' ? medForm() : eventForm(null, UI.tab === 'lich' ? UI.calDay : today()); } else if (g === 'learn') { ({ 'the-tu': () => cardForm(), 'khoa-hoc': () => courseForm(), 'doc-sach': () => bookForm(), 'tieng-anh': () => studyForm(null, 'en') }[UI.tab] || (() => studyForm()))(); } else if (UI.tab === 'tai-san') assetForm(); else if (g === 'plan') ({ 'muc-tieu': () => goalForm(), 'thoi-quen': () => habitForm(), 'ghi-chep': () => noteForm(), 'ke-hoach': () => todoForm() })[UI.tab](); else quickMenu(); break; }
     case 'go': location.hash = '#' + el.dataset.h; break;
     case 'todo-new': todoForm(); break;
