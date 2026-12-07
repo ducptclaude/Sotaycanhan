@@ -1,0 +1,43 @@
+✓ máy tính: ô ngang "Tổng quan" → /#tong-quan (all)
+✓ máy tính: ô ngang "Tài chính" → /taichinh#tai-chinh (fin)
+✓ máy tính: ô ngang "Sức khỏe" → /suckhoe#suc-khoe (life)
+✓ máy tính: ô ngang "Học tập" → /hoctap#hoc-tap (learn)
+✓ máy tính: ô ngang "Kế hoạch" → /suckhoe#ke-hoach (life)
+✓ máy tính: ô ngang "Mục tiêu" → /suckhoe#muc-tieu (life)
+✓ máy tính: thanh điều hướng "Sổ Cá NhânQuản lý cá nhân" → /#tong-quan
+✓ máy tính: thanh điều hướng "Trang chủ" → /#tong-quan
+✓ máy tính: thanh điều hướng "Tài chính" → /taichinh#tai-chinh
+✓ máy tính: thanh điều hướng "Sức khỏe" → /suckhoe#suc-khoe
+✓ máy tính: thanh điều hướng "Học tập" → /hoctap#hoc-tap
+✓ máy tính: thanh điều hướng "Lịch" → /suckhoe#lich
+✓ máy tính: thanh điều hướng "Kế hoạch" → /suckhoe#ke-hoach
+✓ máy tính: thanh điều hướng "Mục tiêu" → /suckhoe#muc-tieu
+✓ máy tính: thanh điều hướng "Thói quen" → /suckhoe#thoi-quen
+✓ máy tính: thanh điều hướng "Ghi chép" → /suckhoe#ghi-chep
+✓ máy tính: thanh điều hướng "Danh bạ" → /suckhoe#danh-ba
+✓ máy tính: thanh điều hướng "Tổng kết tháng" → /#tong-ket
+✓ máy tính: thanh điều hướng "Tài khoản" → /#ca-nhan
+✓ máy tính: tất cả 29 mục gõ thẳng /#mục về đúng sổ
+✓ máy tính: bấm Quay lại từ /taichinh → về Sổ tổng (không kẹt)
+✓ điện thoại: ô ngang "Tổng quan" → /#tong-quan (all)
+✓ điện thoại: ô ngang "Tài chính" → /taichinh#tai-chinh (fin)
+✓ điện thoại: ô ngang "Sức khỏe" → /suckhoe#suc-khoe (life)
+✓ điện thoại: ô ngang "Học tập" → /hoctap#hoc-tap (learn)
+✓ điện thoại: ô ngang "Kế hoạch" → /suckhoe#ke-hoach (life)
+✓ điện thoại: ô ngang "Mục tiêu" → /suckhoe#muc-tieu (life)
+✓ điện thoại: thanh điều hướng "Trang chủ" → /#tong-quan
+✓ điện thoại: thanh điều hướng "Tài chính" → /taichinh#tai-chinh
+✓ điện thoại: thanh điều hướng "Sức khỏe" → /suckhoe#suc-khoe
+✓ điện thoại: thanh điều hướng "Học tập" → /hoctap#hoc-tap
+✓ điện thoại: menu Khác "Lịch" → /suckhoe#lich
+✓ điện thoại: menu Khác "Kế hoạch" → /suckhoe#ke-hoach
+✓ điện thoại: menu Khác "Mục tiêu" → /suckhoe#muc-tieu
+✓ điện thoại: menu Khác "Thói quen" → /suckhoe#thoi-quen
+✓ điện thoại: menu Khác "Ghi chép" → /suckhoe#ghi-chep
+✓ điện thoại: menu Khác "Danh bạ" → /suckhoe#danh-ba
+✓ điện thoại: menu Khác "Tổng kết tháng" → /#tong-ket
+✓ điện thoại: menu Khác "Tài khoản" → /#ca-nhan
+✓ điện thoại: tất cả 29 mục gõ thẳng /#mục về đúng sổ
+✓ điện thoại: bấm Quay lại từ /taichinh → về Sổ tổng (không kẹt)
+✓ không lỗi JS 
+TẤT CẢ ĐẠT
