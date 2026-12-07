@@ -91,3 +91,22 @@ Bấm chuông trên thanh tiêu đề → mở **bảng Thông báo** như các 
 - **Số tiền dài** (hàng tỷ, số âm) không còn bị cắt / tràn: thẻ Tài chính co theo màn hình, số tự thu nhỏ nhẹ, vòng chi/thu xuống dòng khi hẹp; tên việc / mục tiêu dài hiện tối đa 2 dòng. Kiểm bằng dữ liệu số lớn ở 320 / 360 / 375 / 390 / 414 / 430 px × 3 phong cách: không chỗ nào bị cắt.
 - **Một danh sách mục chung**: thanh bên web = 4 mục chính + nhóm **Khác** (Lịch, Kế hoạch, Mục tiêu, Thói quen, Ghi chép, Danh bạ, Tổng kết tháng, Tài khoản); menu **Khác** trên điện thoại hiện đúng các mục đó, cùng thứ tự, cùng biểu tượng, sáng mục đang mở. Trang con (VD Nhắc nhở) sáng mục cha (Lịch).
 - **Chấm trạng thái** thay nút "Đã đồng bộ": 🟢 xanh = đã đồng bộ · 🟡 vàng = chưa đồng bộ / đang chờ / đang đồng bộ · 🔴 đỏ = ngoại tuyến. Bấm chấm → mở Ứng dụng & dữ liệu (xem chi tiết). Bỏ chấm nhỏ "đã đăng nhập" ở ảnh đại diện để không nhầm.
+
+## 10. Bản 1.16.3 – Bộ nhận diện HappyLucky (logo, favicon, PWA, App Icon iOS)
+
+Dùng **nguyên** bộ `HappyLucky_Assets`, không vẽ lại logo, không đổi màu hay tỷ lệ. Bộ gốc kèm README lưu ở `brand/HappyLucky/`. Máy chủ **không** phục vụ thư mục này.
+
+| Vị trí | Tệp |
+|---|---|
+| Favicon trình duyệt | `icons/favicon.ico` (16/32/48), `icons/favicon-16.png`, `icons/favicon-32.png`, `icons/favicon-48.png` |
+| iPhone/iPad "Thêm vào MH chính" | `icons/apple-touch-icon.png` 180×180, nền trắng |
+| PWA (manifest) | `icons/icon-192.png`, `icons/icon-512.png` (any) và `icons/maskable-192.png`, `icons/maskable-512.png` (maskable). Giữ nguyên tên, id, start_url, scope, màu chủ đạo |
+| Logo trong app | `assets/happylucky-logo-512.png` (nền trong suốt): thanh tiêu đề, thanh bên máy tính, màn đăng nhập, màn khoá. `object-fit: contain`, không cắt tròn, không bo góc, không đổi màu theo Sáng/Tối |
+| Logo lớn | `assets/logo.png` = bản master 2048 px |
+| Thông báo đẩy | Icon `icons/icon-192.png` (HappyLucky) |
+| App Icon iOS | `brand/HappyLucky/ios/AppIcon.appiconset/` (1024×1024 RGB, không alpha). `main` chưa có project iOS gốc, nên bộ này giữ sẵn để gắn vào `ios-app/ios/App/App/Assets.xcassets/AppIcon.appiconset` khi gộp App 1 (PR #33) |
+
+- **Tên app giữ là "Sổ Cá Nhân"**: yêu cầu chỉ đổi logo/icon. Muốn đổi tên hiển thị sang "HappyLucky" thì làm ở một bản riêng.
+- Service Worker đổi phiên bản (`scn-v1.16.3`) và các đường dẫn icon đổi `?v=1.16.3`, nên điện thoại nhận icon mới, không giữ icon cũ.
+- **Icon ngoài màn hình chính iPhone không tự đổi.** Muốn đổi thì xoá biểu tượng cũ, rồi mở Safari → Chia sẻ → Thêm vào MH chính.
+- Kiểm thử: 30/30 mục logo (tệp, manifest, thẻ head; điện thoại 390 và máy tính 1440; Sáng/Tối; 3 phong cách; không cuộn ngang; không lỗi JS). Hồi quy 13 bộ không lỗi. Ảnh ở `kiem-tra/v1.16.3/`.
