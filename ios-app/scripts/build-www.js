@@ -6,7 +6,7 @@
    Cần chạy "npm ci" ở thư mục gốc trước (để có node_modules/tesseract.js). */
 const fs = require('fs'), path = require('path');
 
-const APPS = { fin: { name: 'Sổ Tài Chính' } }; // App 2 (learn), App 3 (life): thêm khi triển khai
+const APPS = { fin: { name: 'Sổ Tài Chính' }, learn: { name: 'Sổ Học Tập' }, life: { name: 'Sổ Đời Sống' } }; // App 2 = learn, App 3 = life
 const app = process.argv[2] || process.env.SCN_APP || 'fin';
 if (!APPS[app]) { console.error('Chế độ app không hợp lệ: ' + app + ' (hỗ trợ: ' + Object.keys(APPS).join(', ') + ')'); process.exit(1); }
 const server = process.env.SCN_SERVER || 'https://sotaycanhan-production.up.railway.app';

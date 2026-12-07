@@ -1770,7 +1770,9 @@ let MODE = 'loading', NOTE = '';
 const UI = { tab: 'tong-quan', month: ymOf(today()), txFilter: 'all', txSearch: '', loanId: null, calMonth: ymOf(today()), calDay: today(), hMetric: 'weight', hRange: 90, planSeg: 'todo', showDone: false, learnSeg: 'path', openWeek: null, cardQ: '', cardDeck: '', noteQ: '', ctQ: '', ctGroup: '', per: { mode: 'month', anchor: today(), from: '', to: '' }, txCat: '', txAcc: '', asOf: '', open: {}, openAll: false, accId: null };
 const TABS = { 'ca-nhan': 'acct', 'lich-su-gd': 'fin', 'tong-quan': 'home', 'tong-ket': 'home', 'ngan-sach': 'fin', 'danh-ba': 'cal', 'su-kien': 'cal', 'nhac-nho': 'cal', 'uong-thuoc': 'cal', 'tieng-anh': 'learn', 'the-tu': 'learn', 'khoa-hoc': 'learn', 'doc-sach': 'learn', 'nhat-ky-hoc': 'learn', 'ngay-ky-niem': 'cal', 'ngay-le': 'cal', 'muc-tieu': 'plan', 'thoi-quen': 'plan', 'ghi-chep': 'plan', 'tai-chinh': 'fin', 'thu-chi': 'fin', 'vay-no': 'fin', 'tiet-kiem': 'fin', 'tai-khoan': 'fin', 'tai-san': 'fin', 'hoc-tap': 'learn', 'suc-khoe': 'health', 'lich': 'cal', 'ke-hoach': 'plan' };
 // ===== CHẾ ĐỘ APP: 'all' = web đầy đủ (Railway) · 'fin' = App 1 Tài chính (iOS). window.SCN_APP do bản đóng gói (ios-app/) gắn vào =====
-const APP_MODES = { fin: { groups: ['fin', 'acct'], home: 'tai-chinh', name: 'Sổ Tài Chính' } };
+const APP_MODES = { fin: { groups: ['fin', 'acct'], home: 'tai-chinh', name: 'Sổ Tài Chính' },
+  learn: { groups: ['learn', 'acct'], home: 'hoc-tap', name: 'Sổ Học Tập' }, // App 2 (chuẩn bị – chưa đóng gói iOS)
+  life: { groups: ['cal', 'plan', 'health', 'acct'], home: 'lich', name: 'Sổ Đời Sống' } }; // App 3 (chuẩn bị – chưa đóng gói iOS)
 const APP_MODE = APP_MODES[window.SCN_APP] ? window.SCN_APP : 'all', APP_CFG = APP_MODES[APP_MODE] || { home: 'tong-quan', name: 'Sổ Cá Nhân' };
 const APP_HOME = APP_CFG.home, APP_NAME = APP_CFG.name;
 if (APP_MODE !== 'all') { for (const k in TABS) if (!APP_CFG.groups.includes(TABS[k])) delete TABS[k]; document.documentElement.dataset.app = APP_MODE; }
@@ -3674,7 +3676,11 @@ DB_IC.asset = '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2
 DB_IC.bank = '<path d="M3 21h18M4 10h16M12 3l9 5H3zM6 10v8M10 10v8M14 10v8M18 10v8"/>';
 const NAV_APP = { // các mục chính (thanh đáy điện thoại / thanh bên) theo từng app
   fin: { main: [['tai-chinh', 'wallet', 'Báo cáo'], ['thu-chi', 'txs', 'Thu chi'], ['lich-su-gd', 'hist', 'Lịch sử'], ['ngan-sach', 'budget', 'Ngân sách']],
-    more: [['vay-no', 'loan', 'Vay nợ'], ['tiet-kiem', 'piggy', 'Tiết kiệm'], ['tai-san', 'asset', 'Tài sản'], ['tai-khoan', 'bank', 'Ví & ngân hàng'], ['ca-nhan', 'user', 'Tài khoản']] } };
+    more: [['vay-no', 'loan', 'Vay nợ'], ['tiet-kiem', 'piggy', 'Tiết kiệm'], ['tai-san', 'asset', 'Tài sản'], ['tai-khoan', 'bank', 'Ví & ngân hàng'], ['ca-nhan', 'user', 'Tài khoản']] },
+  learn: { main: [['hoc-tap', 'learn', 'Tổng quan'], ['tieng-anh', 'notes', 'Tiếng Anh'], ['the-tu', 'cards', 'Thẻ từ'], ['khoa-hoc', 'goal', 'Khóa học']],
+    more: [['doc-sach', 'learn', 'Đọc sách'], ['nhat-ky-hoc', 'clock', 'Nhật ký học'], ['ca-nhan', 'user', 'Tài khoản']] },
+  life: { main: [['lich', 'cal', 'Lịch'], ['nhac-nho', 'bell', 'Nhắc nhở'], ['ke-hoach', 'plan', 'Kế hoạch'], ['suc-khoe', 'health', 'Sức khỏe']],
+    more: [['su-kien', 'cal', 'Sự kiện'], ['uong-thuoc', 'clock', 'Uống thuốc'], ['ngay-ky-niem', 'fire', 'Ngày kỷ niệm'], ['ngay-le', 'cal', 'Ngày lễ – Tết'], ['muc-tieu', 'goal', 'Mục tiêu'], ['thoi-quen', 'habit', 'Thói quen'], ['ghi-chep', 'notes', 'Ghi chép'], ['danh-ba', 'users', 'Danh bạ'], ['ca-nhan', 'user', 'Tài khoản']] } };
 const NAV_MAIN = NAV_APP[APP_MODE] ? NAV_APP[APP_MODE].main.map(x => x[0]) : ['tong-quan', 'tai-chinh', 'suc-khoe', 'hoc-tap'];
 const NAV_MORE = NAV_APP[APP_MODE] ? NAV_APP[APP_MODE].more : [['lich', 'cal', 'Lịch'], ['ke-hoach', 'plan', 'Kế hoạch'], ['muc-tieu', 'goal', 'Mục tiêu'], ['thoi-quen', 'habit', 'Thói quen'], ['ghi-chep', 'notes', 'Ghi chép'], ['danh-ba', 'users', 'Danh bạ'], ['tong-ket', 'report', 'Tổng kết tháng'], ['ca-nhan', 'user', 'Tài khoản']];
 const NAV_DEF = { home: 'tong-quan', fin: 'tai-chinh', health: 'suc-khoe', learn: 'hoc-tap', cal: 'lich', plan: 'ke-hoach', acct: 'ca-nhan' };
@@ -3684,7 +3690,7 @@ function navBuild() { // thêm các mục "Khác" vào thanh bên (chỉ hiện 
   if (NAV_APP[APP_MODE]) { // app riêng (VD App 1 Tài chính): thay 4 mục chính của web bằng mục của app
     nav.querySelectorAll('a[data-tab]').forEach(a => a.remove());
     more.insertAdjacentHTML('beforebegin', NAV_APP[APP_MODE].main.map(([h, k, l]) => `<a href="#${h}" data-nav="${h}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DB_IC[k]}</svg></span>${l}</a>`).join(''));
-    const br = nav.querySelector('.nv-brand'); if (br) { br.setAttribute('href', '#' + APP_HOME); br.setAttribute('aria-label', APP_NAME); const b = br.querySelector('b'), sm = br.querySelector('small'); if (b) b.textContent = APP_NAME; if (sm) sm.textContent = 'Quản lý tài chính'; }
+    const br = nav.querySelector('.nv-brand'); if (br) { br.setAttribute('href', '#' + APP_HOME); br.setAttribute('aria-label', APP_NAME); const b = br.querySelector('b'), sm = br.querySelector('small'); if (b) b.textContent = APP_NAME; if (sm) sm.textContent = { fin: 'Quản lý tài chính', learn: 'Học tập mỗi ngày', life: 'Nhắc nhở · đời sống · nhật ký' }[APP_MODE] || ''; }
     const lg = document.querySelector('.hdr-logo'); if (lg) lg.setAttribute('href', '#' + APP_HOME);
     more.setAttribute('aria-label', 'Mục khác: ' + NAV_MORE.map(x => x[2]).join(', '));
   }
