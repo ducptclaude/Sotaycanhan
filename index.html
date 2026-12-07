@@ -6,14 +6,14 @@
 <title>Sổ Cá Nhân</title>
 <meta name="description" content="Sổ cá nhân: tài chính, lịch âm dương, sức khỏe, học tập, kế hoạch – dùng được cả khi không có mạng.">
 <meta name="theme-color" content="#eaf1f7">
-<script>/* phong cách, chế độ sáng/tối & ngôn ngữ đã chọn – áp dụng trước khi vẽ trang (không nháy sai màu) */try{var D=document.documentElement,_t=localStorage.getItem('scn-theme')||'auto';if(_t==='binance'){_t='dark';localStorage.setItem('scn-theme','dark')}var _u=localStorage.getItem('scn-ui');if(_u!=='premium'&&_u!=='digital')_u='analytics';var _d=_t==='dark'||(_t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);D.dataset.theme=_d?'dark':'light';D.dataset.skin=_d?'navy':'';D.dataset.ui=_u;var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.content=_d?'#07131c':_u==='premium'?'#f5f8fa':'#eaf1f7';if(localStorage.getItem('scn-lang')==='en'){D.lang='en';D.classList.add('i18n-wait');setTimeout(function(){D.classList.remove('i18n-wait')},3000)}}catch(e){}</script>
+<script>/* phong cách, chế độ sáng/tối & ngôn ngữ đã chọn – áp dụng trước khi vẽ trang (không nháy sai màu) */try{var D=document.documentElement,_t=localStorage.getItem('scn-theme')||'auto';if(_t==='binance'){_t='dark';localStorage.setItem('scn-theme','dark')}var _u=localStorage.getItem('scn-ui');if(_u!=='premium'&&_u!=='digital')_u='analytics';var _d=_t==='dark'||(_t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);D.dataset.theme=_d?'dark':'light';D.dataset.skin=_d?'navy':'';D.dataset.ui=_u;D.dataset.lkbg=localStorage.getItem('scn-lkbg')==='lua'?'lua':'fintech';var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.content=_d?'#07131c':_u==='premium'?'#f5f8fa':'#eaf1f7';if(localStorage.getItem('scn-lang')==='en'){D.lang='en';D.classList.add('i18n-wait');setTimeout(function(){D.classList.remove('i18n-wait')},3000)}}catch(e){}</script>
 <script>/* 3 đường dẫn = 3 app trên web: /taichinh · /hoctap · /suckhoe (dùng chung tài khoản & dữ liệu với Sổ tổng "/") */(function(){var m={taichinh:'fin',hoctap:'learn',suckhoe:'life'},p=location.pathname.replace(/^\/+|\/+$/g,'').toLowerCase();if(!window.SCN_APP&&m[p]){window.SCN_APP=m[p];window.SCN_PATH='/'+p;}})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <script>if(window.SCN_PATH){document.querySelector('link[rel="manifest"]').href=window.SCN_PATH+'.webmanifest';document.title={fin:'Sổ Tài Chính',learn:'Sổ Học Tập',life:'Sổ Sức Khỏe & Đời Sống'}[window.SCN_APP];}</script>
-<link rel="icon" href="icons/favicon.ico?v=1.19.2" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=1.19.2">
-<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=1.19.2">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=1.19.2">
+<link rel="icon" href="icons/favicon.ico?v=1.19.3" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=1.19.3">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=1.19.3">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=1.19.3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1362,12 +1362,69 @@ button.acctbtn{padding:0;font:inherit;cursor:pointer;color:inherit}
 .acctbtn.st-sync:after{animation:ntpulse 1s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.acctbtn.st-sync:after{animation:none}}
 .acctbtn.pic .profile-avatar{border-radius:50%}
+/* ===== v1.19.3 · Màn đăng nhập Emerald / Gold – kính mờ, 2 hình nền đổi nhanh: fintech (mặc định) · lụa vàng ===== */
+.lock{--lk-glass:rgba(255,255,255,.14);--lk-in:rgba(12,28,24,.55);--lk-gold:#F5B82E;--lk-gold2:#FFD166;--lk-mint:#A7F3D0;
+  --lk-cta:linear-gradient(135deg,#00A86B 0%,#00875A 100%);--lk-cta-h:linear-gradient(135deg,#10B981 0%,#00A86B 100%);--lk-cta-sh:0 10px 24px rgba(0,168,107,.38);
+  background:#022C22 url(assets/dang-nhap-fintech-dt.webp) center top/cover no-repeat;padding:max(23vh,calc(29vw + 52px),calc(env(safe-area-inset-top) + 150px)) 20px calc(28px + env(safe-area-inset-bottom))}
+html[data-lkbg="lua"] .lock{background-image:url(assets/dang-nhap-lua-dt.webp);padding-top:max(16vh,calc(env(safe-area-inset-top) + 28px));
+  --lk-cta:linear-gradient(90deg,#00A86B 0%,#7AC943 50%,#F5B82E 100%);--lk-cta-h:linear-gradient(90deg,#10B981 0%,#8FD44F 50%,#FFD166 100%);--lk-cta-sh:0 10px 24px rgba(245,184,46,.30)}
+:root[data-theme="dark"] .lock{--lk-glass:rgba(15,42,34,.58);--lk-in:rgba(6,18,15,.62)}
+.lock::before{background:linear-gradient(180deg,rgba(2,44,34,.08) 0%,rgba(2,44,34,0) 35%,rgba(2,44,34,.08) 75%,rgba(2,44,34,.35) 100%)}
+:root[data-theme="dark"] .lock::before{background:rgba(1,22,16,.38)}
+.lock::after{content:attr(data-title);position:absolute;left:0;right:0;top:max(16.2vh,29vw);text-align:center;font-size:22px;font-weight:800;letter-spacing:.08em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45);pointer-events:none}
+html[data-lkbg="lua"] .lock::after{display:none}
+.lockbox{width:min(380px,100%);padding:28px 22px 22px;border-radius:28px;background:var(--lk-glass);border:1px solid rgba(255,255,255,.24);
+  box-shadow:0 24px 48px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%)}
+.lockbox .lk-top{margin:-6px -4px 16px}
+.lockbox .lk-brand{color:#fff;font-size:13px;font-weight:700;letter-spacing:.06em;gap:8px}.lockbox .lk-brand img{width:24px;height:24px}
+html:not([data-lkbg="lua"]) .lockbox .lk-brand{visibility:hidden}
+.lockbox .lk-tools{display:flex;align-items:center;gap:6px;margin-left:auto}
+.lockbox .pref-mini{margin:0;gap:6px}
+.lockbox .pref-mini button,.lockbox .lk-bgq{height:28px;border:1px solid rgba(255,255,255,.22);background:rgba(2,44,34,.45);color:#fff;border-radius:999px;padding:0 10px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.lockbox .lk-bgq{width:28px;padding:0;justify-content:center;color:var(--lk-gold2)}.lockbox .lk-bgq svg{width:15px;height:15px}
+.lockbox .pref-mini button:hover,.lockbox .lk-bgq:hover{background:rgba(2,44,34,.7);border-color:rgba(255,255,255,.38)}
+.lockbox .hd{margin-bottom:16px}
+.lockbox .lk-av{width:68px;height:68px;margin:0 auto 10px;background:#1E3A3A;border:1.5px solid rgba(255,255,255,.3);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.lockbox .lk-av span{font-size:26px;font-weight:700}
+.lockbox .lk-av.logo{background:transparent;border:0;box-shadow:none}.lockbox .lk-av.logo img{width:68px;height:68px}
+.lockbox .lk-av .lk-lock{right:-3px;bottom:-3px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#FFD166,#F5B82E);color:#4a3200;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px rgba(2,44,34,.55),0 3px 8px rgba(0,0,0,.35);filter:none}
+.lockbox .lk-av .lk-lock svg{width:13px;height:13px}
+.lockbox .lk-hi{font-size:13px;color:rgba(255,255,255,.85)}.lockbox .lk-hi.up{font-size:13px;letter-spacing:.1em}
+.lockbox .lk-name{font-size:18px;font-weight:700;margin-top:3px}
+.lockbox .f{margin-bottom:12px}
+.lockbox input,.lockbox .f input{height:48px;background:var(--lk-in)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:12px!important;padding:0 14px!important;font-size:15px}
+.lockbox .pwf input,.lockbox .idf input{padding-left:42px!important}.lockbox .pwf input{padding-right:46px!important}
+#lock .lockbox input:focus,#lock .lockbox input:focus-visible{outline:none!important;border-color:var(--lk-gold)!important;box-shadow:0 0 0 3px rgba(245,184,46,.22)!important}
+.lockbox .pwi{left:14px;opacity:1;color:var(--lk-gold);display:flex;font-size:15px}.lockbox .pwi svg{width:17px;height:17px}
+.lockbox .eye{color:rgba(255,255,255,.75)}
+#lock .lockbox .btn.primary,#lock .lockbox .lk-go{min-height:48px;border-radius:12px;background:var(--lk-cta)!important;border:0!important;color:#fff!important;font-weight:700;font-size:16px;box-shadow:var(--lk-cta-sh);text-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s,box-shadow .15s,filter .15s}
+#lock .lockbox .btn.primary:hover,#lock .lockbox .lk-go:hover{background:var(--lk-cta-h)!important;transform:translateY(-1px);box-shadow:0 14px 28px rgba(0,0,0,.28)}
+.lockbox .btn.primary:active{transform:translateY(0)}
+.lockbox .lk-bio{width:48px;min-height:48px;border-radius:12px;border:1px solid rgba(245,184,46,.6);background:rgba(2,44,34,.45);color:var(--lk-gold2)}
+.lockbox .lk-bio svg{width:26px;height:26px}
+.lockbox .links{margin-top:16px;font-size:13px}.lockbox .links a{color:var(--lk-mint)}.lockbox .links a:hover{color:#fff;text-decoration:underline}
+.lockbox .lk-bioln{display:block;width:100%;margin-top:12px;padding:8px 0 0;border:0;border-top:1px solid rgba(255,255,255,.14);background:none;color:rgba(255,255,255,.88);font:inherit;font-size:13px;cursor:pointer;text-align:center}
+.lockbox .lk-bioln:hover{color:#fff;text-decoration:underline}
+.lockbox .msg{border-radius:12px}
+@media (min-width:760px) and (min-aspect-ratio:1/1){
+  .lock{background-image:url(assets/dang-nhap-fintech-web.webp);background-position:left center;align-items:center;justify-content:flex-start;padding:32px 0 32px 6vw}
+  html[data-lkbg="lua"] .lock{background-image:url(assets/dang-nhap-lua-web.webp);padding:32px 0 32px 6vw}
+  .lock::before{background:linear-gradient(90deg,rgba(2,30,24,.45) 0%,rgba(2,30,24,.18) 38%,transparent 60%)}
+  :root[data-theme="dark"] .lock::before{background:linear-gradient(90deg,rgba(1,18,14,.6) 0%,rgba(1,18,14,.35) 45%,rgba(1,18,14,.2) 100%)}
+  .lock::after{display:none}
+  html:not([data-lkbg="lua"]) .lockbox .lk-brand{visibility:visible}
+  .lockbox{width:min(400px,30vw);min-width:360px;padding:32px 28px 26px;border-radius:24px}
+  .lockbox .lk-bioln{display:none}
+}
+@media (max-width:759px),(max-aspect-ratio:1/1){.lockbox{padding:28px 22px 20px}.lockbox .hd{margin-bottom:14px}}
+@media (max-height:700px){html[data-lkbg="lua"] .lock{padding-top:max(5vh,calc(env(safe-area-inset-top) + 14px))}}
+@media (prefers-reduced-transparency:reduce){.lockbox{background:rgba(6,40,31,.92);backdrop-filter:none;-webkit-backdrop-filter:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="hdr-l"><a class="hdr-logo" href="#tong-quan" aria-label="Trang chủ"><img src="assets/happylucky-logo-512.png?v=1.19.2" alt=""></a><div>
+    <div class="hdr-l"><a class="hdr-logo" href="#tong-quan" aria-label="Trang chủ"><img src="assets/happylucky-logo-512.png?v=1.19.3" alt=""></a><div>
       <h1 id="title">Tổng quan</h1>
       <div class="sub" id="subtitle">Sổ cá nhân · Tài chính</div>
     </div></div>
@@ -1380,7 +1437,7 @@ button.acctbtn{padding:0;font:inherit;cursor:pointer;color:inherit}
 <button class="fab" id="fab" aria-label="Thêm" data-act="fab">+</button>
 <button class="syncfab none" id="syncfab" data-act="sync-now" aria-label="Đồng bộ ngay" title="Đồng bộ ngay" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 21v-5h5"/><path d="M3 12A9 9 0 0 1 18.4 5.6L21 8"/><path d="M21 3v5h-5"/></svg><span class="bd" hidden></span></button>
 <nav class="tabs" id="tabs" aria-label="Điều hướng chính">
-  <a class="nv-brand" href="#tong-quan" aria-label="Sổ Cá Nhân"><img src="assets/happylucky-logo-512.png?v=1.19.2" alt=""><span><b>Sổ Cá Nhân</b><small>Quản lý cá nhân</small></span></a>
+  <a class="nv-brand" href="#tong-quan" aria-label="Sổ Cá Nhân"><img src="assets/happylucky-logo-512.png?v=1.19.3" alt=""><span><b>Sổ Cá Nhân</b><small>Quản lý cá nhân</small></span></a>
   <a href="#tong-quan" data-tab="home"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg></span>Trang chủ</a>
   <a href="#tai-chinh" data-tab="fin"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></span>Tài chính</a>
   <a href="#suc-khoe" data-tab="health"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></span>Sức khỏe</a>
@@ -1388,7 +1445,7 @@ button.acctbtn{padding:0;font:inherit;cursor:pointer;color:inherit}
   <button type="button" class="nv-more" data-act="more" aria-label="Mục khác: Lịch, Kế hoạch, Mục tiêu, Thói quen, Tài khoản…"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>Khác</button>
 </nav>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
-<div class="lock" id="lock"><div class="lockbox"><div class="hd"><div class="logo"><img src="assets/happylucky-logo-512.png?v=1.19.2" alt=""><span>🔒</span></div><div class="brand">SỔ CÁ NHÂN</div><h2>Đang mở…</h2></div></div></div>
+<div class="lock" id="lock"><div class="lockbox"><div class="hd"><div class="logo"><img src="assets/happylucky-logo-512.png?v=1.19.3" alt=""><span>🔒</span></div><div class="brand">SỔ CÁ NHÂN</div><h2>Đang mở…</h2></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1814,7 +1871,7 @@ const accList = () => Object.entries(S.accounts).map(([id, a]) => ({ id, ...a })
 const accName = id => (S.accounts[id] && S.accounts[id].name) || '(đã xoá)';
 
 // ================= PWA: LƯU TRÊN MÁY (IndexedDB) + ĐỒNG BỘ + TRẠNG THÁI MẠNG =================
-const APP_VER = '1.19.2';
+const APP_VER = '1.19.3';
 const STANDALONE_HOST = /^https?:$/.test(location.protocol); // chạy độc lập qua web (Railway) – không phụ thuộc Claude
 const IDB = { db: null, pending: 0, cfg: { url: '', token: '', auto: true }, lastSync: 0, lastSyncAt: 0, syncing: false, syncErr: '', device: '' };
 function idbOpen() {
@@ -2275,6 +2332,17 @@ const BIO_ICON = {
   face: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V7a3 3 0 0 1 3-3h3M22 4h3a3 3 0 0 1 3 3v3M28 22v3a3 3 0 0 1-3 3h-3M10 28H7a3 3 0 0 1-3-3v-3"/><path d="M11 12v2M21 12v2M16 12v6h-1.5M12 21.5c2.2 1.8 5.8 1.8 8 0"/></svg>',
   finger: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M8.5 7.5A10.5 10.5 0 0 1 26 14.5"/><path d="M5.5 12a11 11 0 0 1 1.3-2.6M26.5 18.5v1.5"/><path d="M10 26c1.3-2.3 2-5 2-8a4 4 0 0 1 8 0c0 1.5-.1 3-.4 4.4"/><path d="M14.5 28c1.3-2.9 1.9-6.2 1.9-10M18.6 26.6c.5-1.2.9-2.5 1.1-3.8"/><path d="M6.5 22.5c.9-1.4 1.5-3 1.5-4.5a8 8 0 0 1 14.3-4.9M23.5 21c.3-1 .5-2 .5-3"/></svg>',
 };
+const LK_ICO = { // biểu tượng nét mảnh (màu vàng) cho màn đăng nhập – thay emoji
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>',
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  key: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>',
+  ticket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>',
+  card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M15 10h3M15 14h3"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg>',
+  img: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>'
+};
+function lkBg() { return document.documentElement.dataset.lkbg === 'lua' ? 'lua' : 'fintech'; }
+function lkBgSet(v) { v = v === 'lua' ? 'lua' : 'fintech'; document.documentElement.dataset.lkbg = v; try { localStorage.setItem('scn-lkbg', v); } catch (e) { } } // tuỳ chọn giao diện, không nhạy cảm
 const EYE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 function hdrAvatar(ab) { // nút tài khoản trên thanh tiêu đề: ảnh đại diện → chữ cái đầu tên → 👤
   ab = ab || document.getElementById('acctbtn'); if (!ab) return;
@@ -2302,13 +2370,14 @@ async function lockRender() {
   if (NATIVE) await nbioCheck();
   const isFace = NATIVE ? NBIO.type !== 1 : /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   const bioIco = isFace ? BIO_ICON.face : BIO_ICON.finger, bioLbl = NATIVE ? nbioName() : isFace ? 'Face ID / Touch ID (Passkey)' : 'Vân tay (Passkey)';
-  const top = `<div class="lk-top"><div class="lk-brand"><img src="assets/happylucky-logo-512.png?v=${APP_VER}" alt=""><span>${esc(APP_NAME.toUpperCase())}</span></div>${prefUI(true)}</div>`;
+  const top = `<div class="lk-top"><div class="lk-brand"><img src="assets/happylucky-logo-512.png?v=${APP_VER}" alt=""><span>${esc(APP_NAME.toUpperCase())}</span></div><div class="lk-tools"><button type="button" class="lk-bgq" id="lk-bgq" title="Đổi hình nền" aria-label="Đổi hình nền">${LK_ICO.img}</button>${prefUI(true)}</div></div>`;
+  const lockEl = document.getElementById('lock'); if (lockEl) lockEl.dataset.title = APP_NAME.toUpperCase(); // tiêu đề dưới logo nền (mẫu fintech, điện thoại)
   const photo = profileAvatar(L.avatar);
-  const avatar = (lock) => `<div class="lk-av ${photo || (ini && (mode !== 'login' || known)) ? '' : 'logo'}">${photo || (ini && (mode !== 'login' || known) ? `<span>${esc(ini)}</span>` : `<img src="assets/happylucky-logo-512.png?v=${APP_VER}" alt="">`)}${lock ? '<i class="lk-lock">🔒</i>' : ''}</div>`;
+  const avatar = (lock) => `<div class="lk-av ${photo || (ini && (mode !== 'login' || known)) ? '' : 'logo'}">${photo || (ini && (mode !== 'login' || known) ? `<span>${esc(ini)}</span>` : `<img src="assets/happylucky-logo-512.png?v=${APP_VER}" alt="">`)}${lock ? `<i class="lk-lock" aria-hidden="true">${LK_ICO.lock}</i>` : ''}</div>`;
   const greet = (mode !== 'login' || known)
     ? `<div class="lk-hi">${hello},</div><div class="lk-name noi18n">${esc(name || L.id || 'bạn')}</div>`
     : `<div class="lk-hi up">Kính chào Quý khách</div>`;
-  const pwf = (id, ac, ph) => `<div class="f pwf"><span class="pwi" aria-hidden="true">🔒</span><input id="${id}" type="password" autocomplete="${ac}" placeholder="${ph}" aria-label="${ph}"><button type="button" class="eye" data-eye="${id}" aria-label="Hiện / ẩn mật khẩu" title="Hiện / ẩn mật khẩu">${EYE_ICON}</button></div>`;
+  const pwf = (id, ac, ph) => `<div class="f pwf"><span class="pwi" aria-hidden="true">${LK_ICO.lock}</span><input id="${id}" type="password" autocomplete="${ac}" placeholder="${ph}" aria-label="${ph}"><button type="button" class="eye" data-eye="${id}" aria-label="Hiện / ẩn mật khẩu" title="Hiện / ẩn mật khẩu">${EYE_ICON}</button></div>`;
   let h = '';
   if (mode === 'unlock') {
     const hasBio = NATIVE ? !!(L.nbio && NBIO.avail) : (L.creds || []).length && waSupported();
@@ -2316,21 +2385,21 @@ async function lockRender() {
       <form id="lk-form" autocomplete="on"><input type="text" name="username" autocomplete="username" value="${esc(L.id || '')}" hidden>
       ${pwf('lk-pw', 'current-password', 'Mật khẩu')}
       <div class="lk-row"><button class="btn primary lk-go" type="submit">Đăng nhập</button>${hasBio ? `<button type="button" class="lk-bio" id="lk-bio" aria-label="Mở khoá bằng ${bioLbl}" title="${bioLbl}">${bioIco}</button>` : ''}</div></form>
-      <div class="links"><a id="lk-reset">Quên mật khẩu?</a><a id="lk-out">Đăng xuất</a>${!navigator.onLine ? '<span class="muted">📴 Ngoại tuyến</span>' : ''}</div>`;
+      <div class="links"><a id="lk-reset">Quên mật khẩu?</a><a id="lk-out">Đăng xuất</a>${!navigator.onLine ? '<span class="muted">📴 Ngoại tuyến</span>' : ''}</div>${hasBio ? `<button type="button" class="lk-bioln" data-bio="unlock">Mở khoá bằng ${bioLbl}</button>` : ''}`;
   } else if (mode === 'reset') {
     h = `${top}<div class="hd">${avatar(false)}<div class="lk-hi up">Đặt lại mật khẩu</div></div>${msg}
-      <form id="lk-form"><div class="f idf"><span class="pwi" aria-hidden="true">👤</span><input id="lk-id" name="username" autocomplete="username" placeholder="ID hoặc số điện thoại" aria-label="ID hoặc số điện thoại" value="${esc(kId || AUTH.idTyped || L.id || '')}" autocapitalize="none" spellcheck="false"></div>
-      <div class="f pwf"><span class="pwi" aria-hidden="true">🔑</span><input id="lk-tok" type="password" autocomplete="off" value="${esc(kTok)}" placeholder="Mã khôi phục (24 ký tự)" aria-label="Mã khôi phục"><button type="button" class="eye" data-eye="lk-tok" aria-label="Hiện / ẩn mật khẩu" title="Hiện / ẩn mật khẩu">${EYE_ICON}</button></div>
+      <form id="lk-form"><div class="f idf"><span class="pwi" aria-hidden="true">${LK_ICO.user}</span><input id="lk-id" name="username" autocomplete="username" placeholder="ID hoặc số điện thoại" aria-label="ID hoặc số điện thoại" value="${esc(kId || AUTH.idTyped || L.id || '')}" autocapitalize="none" spellcheck="false"></div>
+      <div class="f pwf"><span class="pwi" aria-hidden="true">${LK_ICO.key}</span><input id="lk-tok" type="password" autocomplete="off" value="${esc(kTok)}" placeholder="Mã khôi phục (24 ký tự)" aria-label="Mã khôi phục"><button type="button" class="eye" data-eye="lk-tok" aria-label="Hiện / ẩn mật khẩu" title="Hiện / ẩn mật khẩu">${EYE_ICON}</button></div>
       ${pwf('lk-pw', 'new-password', 'Mật khẩu mới (tối thiểu 8 ký tự)')}
       ${pwf('lk-pw2', 'new-password', 'Nhập lại mật khẩu mới')}
       <button class="btn primary lk-go" style="width:100%" type="submit">Đặt lại & đăng nhập</button></form>
       <div class="links"><a id="lk-back">‹ Quay lại đăng nhập</a></div><p class="muted" style="font-size:12px;margin:6px 0 0">Mã khôi phục được cấp khi tạo tài khoản (xem lại / tạo mới trong trang Tài khoản). Mất mã: nhờ quản trị viên đặt lại mật khẩu. Đặt lại mật khẩu sẽ đăng xuất mọi thiết bị.</p>`;
   } else if (mode === 'register') { // thành viên gia đình: tạo tài khoản riêng bằng mã mời của quản trị viên
     h = `${top}<div class="hd">${avatar(false)}<div class="lk-hi up">Tạo tài khoản bằng mã mời</div></div>${msg}
-      <form id="lk-form" autocomplete="on"><div class="f idf"><span class="pwi" aria-hidden="true">🎟️</span><input id="lk-inv" autocomplete="off" placeholder="Mã mời (VD MOI-ABCDE-FGHJK)" aria-label="Mã mời" value="${esc(kInv)}" autocapitalize="characters" spellcheck="false"></div>
-      <div class="f idf"><span class="pwi" aria-hidden="true">👤</span><input id="lk-rid" name="username" autocomplete="username" placeholder="ID đăng nhập (VD: lan.nguyen)" aria-label="ID đăng nhập" value="${esc(kRid)}" autocapitalize="none" spellcheck="false"></div>
-      <div class="f idf"><span class="pwi" aria-hidden="true">🪪</span><input id="lk-fn" autocomplete="name" placeholder="Họ tên (không bắt buộc)" aria-label="Họ tên" value="${esc(kFn)}" maxlength="40"></div>
-      <div class="f idf"><span class="pwi" aria-hidden="true">📱</span><input id="lk-ph" inputmode="tel" autocomplete="tel" placeholder="Số điện thoại (không bắt buộc)" aria-label="Số điện thoại" value="${esc(kPh)}"></div>
+      <form id="lk-form" autocomplete="on"><div class="f idf"><span class="pwi" aria-hidden="true">${LK_ICO.ticket}</span><input id="lk-inv" autocomplete="off" placeholder="Mã mời (VD MOI-ABCDE-FGHJK)" aria-label="Mã mời" value="${esc(kInv)}" autocapitalize="characters" spellcheck="false"></div>
+      <div class="f idf"><span class="pwi" aria-hidden="true">${LK_ICO.user}</span><input id="lk-rid" name="username" autocomplete="username" placeholder="ID đăng nhập (VD: lan.nguyen)" aria-label="ID đăng nhập" value="${esc(kRid)}" autocapitalize="none" spellcheck="false"></div>
+      <div class="f idf"><span class="pwi" aria-hidden="true">${LK_ICO.card}</span><input id="lk-fn" autocomplete="name" placeholder="Họ tên (không bắt buộc)" aria-label="Họ tên" value="${esc(kFn)}" maxlength="40"></div>
+      <div class="f idf"><span class="pwi" aria-hidden="true">${LK_ICO.phone}</span><input id="lk-ph" inputmode="tel" autocomplete="tel" placeholder="Số điện thoại (không bắt buộc)" aria-label="Số điện thoại" value="${esc(kPh)}"></div>
       ${pwf('lk-pw', 'new-password', 'Mật khẩu (tối thiểu 8 ký tự)')}
       ${pwf('lk-pw2', 'new-password', 'Nhập lại mật khẩu')}
       <button class="btn primary lk-go" style="width:100%" type="submit">Tạo tài khoản</button></form>
@@ -2338,10 +2407,10 @@ async function lockRender() {
   } else {
     const hasBio = st.passkeys && waSupported();
     h = `${top}<div class="hd">${avatar(false)}${greet}</div>${msg}
-      <form id="lk-form" autocomplete="on"><div class="f idf"><span class="pwi" aria-hidden="true">👤</span><input id="lk-id" name="username" autocomplete="username" placeholder="ID hoặc số điện thoại" aria-label="ID hoặc số điện thoại" value="${esc(kId || AUTH.idTyped || L.id || '')}" autocapitalize="none" spellcheck="false"></div>
+      <form id="lk-form" autocomplete="on"><div class="f idf"><span class="pwi" aria-hidden="true">${LK_ICO.user}</span><input id="lk-id" name="username" autocomplete="username" placeholder="ID hoặc số điện thoại" aria-label="ID hoặc số điện thoại" value="${esc(kId || AUTH.idTyped || L.id || '')}" autocapitalize="none" spellcheck="false"></div>
       ${pwf('lk-pw', 'current-password', 'Mật khẩu')}
       <div class="lk-row"><button class="btn primary lk-go" type="submit">Đăng nhập</button>${hasBio ? `<button type="button" class="lk-bio" id="lk-pk" aria-label="Đăng nhập bằng ${bioLbl}" title="${bioLbl}">${bioIco}</button>` : ''}</div></form>
-      <div class="links"><a id="lk-reset">Quên mật khẩu?</a>${st.setup && !L.on ? '<a id="lk-reg">Có mã mời? Tạo tài khoản</a>' : ''}${L.on ? '<a id="lk-out">Đăng xuất</a>' : ''}</div>`;
+      <div class="links"><a id="lk-reset">Quên mật khẩu?</a>${st.setup && !L.on ? '<a id="lk-reg">Có mã mời? Tạo tài khoản</a>' : ''}${L.on ? '<a id="lk-out">Đăng xuất</a>' : ''}</div>${hasBio ? `<button type="button" class="lk-bioln" data-bio="login">Đăng nhập bằng ${bioLbl}</button>` : ''}`;
   }
   box.innerHTML = h; // bỏ dòng chân trang (phiên bản xem trong ⚙️ Ứng dụng & dữ liệu)
   box.querySelectorAll('[data-eye]').forEach(b => b.onclick = () => { const i = box.querySelector('#' + b.dataset.eye); i.type = i.type === 'password' ? 'text' : 'password'; b.classList.toggle('on', i.type === 'text'); i.focus(); });
@@ -2349,6 +2418,8 @@ async function lockRender() {
   if (q('lk-id')) q('lk-id').addEventListener('input', e => { AUTH.idTyped = e.target.value; });
   if (q('lk-bio')) q('lk-bio').onclick = () => unlockBio();
   if (q('lk-pk')) q('lk-pk').onclick = () => loginPasskey(q('lk-pk'));
+  box.querySelectorAll('.lk-bioln').forEach(b => b.onclick = () => b.dataset.bio === 'unlock' ? unlockBio() : loginPasskey(q('lk-pk') || b));
+  if (q('lk-bgq')) q('lk-bgq').onclick = () => lkBgSet(lkBg() === 'lua' ? 'fintech' : 'lua');
   if (q('lk-reset')) q('lk-reset').onclick = async () => { await authStatus(); lockShow('reset'); }; // hỏi lại máy chủ (không dùng trạng thái cũ)
   if (q('lk-back')) q('lk-back').onclick = () => lockShow('login');
   if (q('lk-reg')) q('lk-reg').onclick = () => lockShow('register');
