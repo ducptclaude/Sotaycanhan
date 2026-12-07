@@ -1600,13 +1600,14 @@ function prefUI(compact) {
   const seg = (k, opts, cur) => `<div class="seg pref-seg" data-pref="${k}">${opts.map(([v, lb]) => `<button type="button" data-v="${v}" class="${cur === v ? 'on' : ''}">${lb}</button>`).join('')}</div>`;
   if (compact) return `<div class="pref-mini noi18n"><button type="button" data-pref-q="theme" title="Sáng / Tối">${document.documentElement.dataset.theme === 'dark' ? '☀️' : '🌙'}</button><button type="button" data-pref-q="lang" title="English / Tiếng Việt">${l === 'en' ? FLAG.vi + ' VI' : FLAG.en + ' EN'}</button></div>`;
   return `<div class="pref-box"><div class="kv2 pref-ui"><span class="l">🖼️ Phong cách</span><div class="uipick" role="radiogroup" aria-label="Phong cách giao diện">${Object.entries(UI_PRESETS).map(([k, [n, , d]]) => `<button type="button" role="radio" aria-checked="${u === k}" data-ui="${k}" class="${u === k ? 'on' : ''}"><span class="uiprev p-${k}" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b class="noi18n">${n}</b><small>${d}</small></button>`).join('')}</div></div>
+    <div class="kv2"><span class="l">🔐 Nền đăng nhập</span>${seg('lkbg', [['fintech', 'Fintech'], ['lua', 'Lụa vàng']], lkBg())}</div>
     <div class="kv2"><span class="l">🎨 Chế độ</span>${seg('theme', [['light', '☀️ Sáng'], ['dark', '🌙 Tối'], ['auto', '🖥️ Theo máy']], t === 'binance' ? 'dark' : t)}</div>
     <div class="kv2"><span class="l">🌐 Ngôn ngữ</span><div class="seg pref-seg noi18n" data-pref="lang">${[['vi', FLAG.vi + ' Tiếng Việt'], ['en', FLAG.en + ' English']].map(([v, lb]) => `<button type="button" data-v="${v}" class="${l === v ? 'on' : ''}">${lb}</button>`).join('')}</div></div></div>`;
 }
 function prefUIRefresh() { document.querySelectorAll('.pref-box').forEach(b => { b.outerHTML = prefUI(); }); document.querySelectorAll('.pref-mini').forEach(b => { b.outerHTML = prefUI(true); }); }
 document.addEventListener('click', e => {
   const up = e.target.closest('.uipick button'); if (up) { uiSet(up.dataset.ui); return; }
-  const b = e.target.closest('.pref-seg button'); if (b) { const k = b.closest('.pref-seg').dataset.pref; if (k === 'theme') themeSet(b.dataset.v); else langSet(b.dataset.v); return; }
+  const b = e.target.closest('.pref-seg button'); if (b) { const k = b.closest('.pref-seg').dataset.pref; if (k === 'theme') themeSet(b.dataset.v); else if (k === 'lkbg') { lkBgSet(b.dataset.v); prefUIRefresh(); } else langSet(b.dataset.v); return; }
   const q = e.target.closest('[data-pref-q]'); if (q) { if (q.dataset.prefQ === 'theme') themeSet(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); else langSet(I18N.lang === 'en' ? 'vi' : 'en'); }
 });
 function fmt(n) { n = Math.round(Number(n) || 0); return n.toLocaleString('vi-VN') + ' ₫'; }
@@ -2375,7 +2376,7 @@ async function lockRender() {
   if (NATIVE) await nbioCheck();
   const isFace = NATIVE ? NBIO.type !== 1 : /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   const bioIco = isFace ? BIO_ICON.face : BIO_ICON.finger, bioLbl = NATIVE ? nbioName() : isFace ? 'Face ID / Touch ID (Passkey)' : 'Vân tay (Passkey)';
-  const top = `<div class="lk-top"><div class="lk-brand"><img src="assets/happylucky-logo-512.png?v=${APP_VER}" alt=""><span>${esc(APP_NAME.toUpperCase())}</span></div><div class="lk-tools"><button type="button" class="lk-bgq" id="lk-bgq" title="Đổi hình nền" aria-label="Đổi hình nền">${LK_ICO.img}</button>${prefUI(true)}</div></div>`;
+  const top = `<div class="lk-top"><div class="lk-brand"><img src="assets/happylucky-logo-512.png?v=${APP_VER}" alt=""><span>${esc(APP_NAME.toUpperCase())}</span></div><div class="lk-tools">${prefUI(true)}</div></div>`;
   const lockEl = document.getElementById('lock'); if (lockEl) lockEl.dataset.title = APP_NAME.toUpperCase(); // tiêu đề dưới logo nền (mẫu fintech, điện thoại)
   const photo = profileAvatar(L.avatar);
   const avatar = (lock) => `<div class="lk-av ${photo || (ini && (mode !== 'login' || known)) ? '' : 'logo'}">${photo || (ini && (mode !== 'login' || known) ? `<span>${esc(ini)}</span>` : `<img src="assets/happylucky-logo-512.png?v=${APP_VER}" alt="">`)}${lock ? `<i class="lk-lock" aria-hidden="true">${LK_ICO.lock}</i>` : ''}</div>`;
@@ -2424,7 +2425,6 @@ async function lockRender() {
   if (q('lk-bio')) q('lk-bio').onclick = () => unlockBio();
   if (q('lk-pk')) q('lk-pk').onclick = () => loginPasskey(q('lk-pk'));
   box.querySelectorAll('.lk-bioln').forEach(b => b.onclick = () => b.dataset.bio === 'unlock' ? unlockBio() : loginPasskey(q('lk-pk') || b));
-  if (q('lk-bgq')) q('lk-bgq').onclick = () => lkBgSet(lkBg() === 'lua' ? 'fintech' : 'lua');
   if (q('lk-reset')) q('lk-reset').onclick = async () => { await authStatus(); lockShow('reset'); }; // hỏi lại máy chủ (không dùng trạng thái cũ)
   if (q('lk-back')) q('lk-back').onclick = () => lockShow('login');
   if (q('lk-reg')) q('lk-reg').onclick = () => lockShow('register');

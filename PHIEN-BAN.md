@@ -6,6 +6,7 @@ Mỗi phiên bản là một **nhánh cố định** `phien-ban/vX.Y.Z` trên Gi
 
 | Phiên bản | Ngày | Commit | Nội dung | Tải về |
 |---|---|---|---|---|
+| **v1.19.3** | 2026-12-07 | _(sau khi gộp)_ | Màn đăng nhập / khoá mới: thẻ kính mờ, 2 hình nền (Fintech · Lụa vàng) chọn trong ⚙️ Ứng dụng & dữ liệu › Phong cách › Nền đăng nhập; Sáng tông teal, Tối navy → teal → blue neon; ảnh nền 2× nét hơn, đã xoá dấu ✦, giữ màu logo HappyLucky gốc; biểu tượng nét thay emoji; dòng "Mở khoá bằng Face ID" trên điện thoại | [code](https://github.com/ducptclaude/Sotaycanhan/tree/phien-ban/v1.19.3) |
 | **v1.19.2** | 2026-12-07 | _(sau khi gộp)_ | Nút "Về Sổ tổng" ở 3 sổ; giữ đăng nhập khi chuyển sổ (trong thời gian tự khoá); tên sổ và các mục không bị mất chữ | |
 | **v1.19.1** | 2026-12-07 | _(sau khi gộp)_ | Sổ tổng: bấm Tài chính / Sức khỏe / Học tập ở thanh bên mở sổ riêng /taichinh · /suckhoe · /hoctap | |
 | **v1.19.0** | 2026-12-07 | _(sau khi gộp)_ | 3 sổ trên web theo đường dẫn /taichinh · /hoctap · /suckhoe, dùng chung dữ liệu với Sổ tổng; manifest riêng từng sổ | [code](https://github.com/ducptclaude/Sotaycanhan/tree/claude/chia-3-duong-dan) |
@@ -46,31 +47,20 @@ Mỗi phiên bản là một **nhánh cố định** `phien-ban/vX.Y.Z` trên Gi
 | **v1.2.0** | 2026-11-23 | `fe59f14` | Máy chủ gộp app + đồng bộ cho Railway | [code](https://github.com/ducptclaude/Sotaycanhan/tree/phien-ban/v1.2.0) · [.zip](https://github.com/ducptclaude/Sotaycanhan/archive/refs/heads/phien-ban/v1.2.0.zip) |
 | **v1.1.0** | 2026-11-23 | `62955c0` | Đồng bộ qua máy chủ bằng Service Worker | [code](https://github.com/ducptclaude/Sotaycanhan/tree/phien-ban/v1.1.0) · [.zip](https://github.com/ducptclaude/Sotaycanhan/archive/refs/heads/phien-ban/v1.1.0.zip) |
 
-*1.9.0 và 1.10.0 được gộp vào `main` cùng 1.11.0; 1.13.5 cùng 1.14.0; 1.14.3 cùng 1.15.0; ảnh đại diện (PR #28) cùng 1.16.0; 1.1.0 là bản đầu tiên. Bản đang chạy trên Railway: **v1.16.4**.*
+*1.9.0 và 1.10.0 được gộp vào `main` cùng 1.11.0; 1.13.5 cùng 1.14.0; 1.14.3 cùng 1.15.0; ảnh đại diện (PR #28) cùng 1.16.0; 1.1.0 là bản đầu tiên. Bản đang chạy trên Railway: **v1.19.3**.*
 
-## Điểm sao lưu – khôi phục hiện tại (cập nhật 2026-12-07)
+## Điểm sao lưu – khôi phục hiện tại (cập nhật 2026-12-07, bản 1.19.3)
 
 | Loại | Điểm khôi phục | Chi tiết |
 |---|---|---|
-| **Code đang chạy** | **v1.16.4** | `main` sau khi gộp bản 1.16.4 (nút ảnh đại diện + chấm trạng thái) – nhánh `phien-ban/v1.16.4`. `/health` báo `"ver":"1.16.4"` |
-| **Code bản trước** | v1.16.3 | Nhánh `phien-ban/v1.16.3` – logo HappyLucky, chấm trạng thái còn tách riêng; quay lại bằng Railway › Redeploy hoặc nhánh này |
+| **Code đang chạy** | **v1.19.3** | `main` sau khi gộp bản 1.19.3 (màn đăng nhập kính mờ, nền theo Sáng/Tối) – nhánh `phien-ban/v1.19.3`. `/health` báo `"ver":"1.19.3"` |
+| **Code bản trước** | v1.19.2 | Nhánh `phien-ban/v1.19.2` (`8184a48`) – màn đăng nhập nền xanh navy cũ; quay lại bằng Railway › Redeploy hoặc nhánh này. Bản này **không đổi dữ liệu**, quay lại an toàn |
 | **Dữ liệu (GitHub)** | 2026-W49 #3 – 06/12/2026 20:13 | Nhánh `sao-luu-du-lieu`, 62 mục, SHA-256 `f3e4a1fc61d8…`. Chuỗi băm 3 bản: **toàn vẹn** (`node server/kiem-tra-sao-luu.js`) |
 | Dữ liệu bản trước | 2026-W48 #2 – 29/11/2026 20:13 | 101 mục, SHA-256 `b0e7081dfc47…` |
 
 **Lưu ý số mục:** bản 06/12 có 62 mục, ít hơn bản 29/11 (101 mục). Nếu tuần qua bạn **không** chủ động xoá dữ liệu thì **đừng** để bản sao lưu tuần sau ghi đè lên làm điểm mới nhất trước khi kiểm tra. Cách kiểm tra: giải mã cả 2 bản (lệnh 2 ở HUONG-DAN.md §4e) và so sánh. Các bản cũ không bị xoá, nên bản 29/11 vẫn khôi phục được.
 
-**Đang chờ, chưa triển khai** (chưa vào `main`, không phải điểm khôi phục):
-
-| PR | Nội dung |
-|---|---|
-| [ducptclaude/Sotaycanhan#33](https://github.com/ducptclaude/Sotaycanhan/pull/33) | v1.17.0: App 1 Sổ Tài Chính (iOS). Nhánh `phien-ban/v1.17.0` đã có nhưng **chưa chạy trên Railway** |
-| [ducptclaude/Sotaycanhan#34](https://github.com/ducptclaude/Sotaycanhan/pull/34) | Chuẩn bị App 2 & App 3 |
-| [ducptclaude/Sotaycanhan#35](https://github.com/ducptclaude/Sotaycanhan/pull/35) | v1.18.0: Nhiều tài khoản gia đình, **thay đổi cách lưu dữ liệu** |
-
-**Trước khi gộp bản đổi dữ liệu (1.18.0):**
-1. App → nút trạng thái → **🗄️ Sao lưu ngay**, để có điểm khôi phục dữ liệu mới nhất trên GitHub.
-2. Bấm **☁️ Tải bản sao máy chủ**, để giữ thêm một tệp `.json` trên máy.
-3. Ghi lại điểm code `phien-ban/v1.16.2` (hoặc bản cuối cùng đã chạy ổn).
+**Đang chờ:** không có PR nào đang chờ. Các PR #33, #34, #35 đã đóng; nội dung của chúng đã vào `main` qua các bản 1.17 – 1.19.
 
 ## Cách rollback
 
