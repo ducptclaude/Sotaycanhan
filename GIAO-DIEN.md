@@ -110,3 +110,14 @@ Dùng **nguyên** bộ `HappyLucky_Assets`, không vẽ lại logo, không đổ
 - Service Worker đổi phiên bản (`scn-v1.16.3`) và các đường dẫn icon đổi `?v=1.16.3`, nên điện thoại nhận icon mới, không giữ icon cũ.
 - **Icon ngoài màn hình chính iPhone không tự đổi.** Muốn đổi thì xoá biểu tượng cũ, rồi mở Safari → Chia sẻ → Thêm vào MH chính.
 - Kiểm thử: 30/30 mục logo (tệp, manifest, thẻ head; điện thoại 390 và máy tính 1440; Sáng/Tối; 3 phong cách; không cuộn ngang; không lỗi JS). Hồi quy 13 bộ không lỗi. Ảnh ở `kiem-tra/v1.16.3/`.
+
+## 11. Bản 1.16.4 – Gộp ảnh đại diện và chấm trạng thái
+
+- Trên thanh tiêu đề chỉ còn **1 nút**: ảnh đại diện (hoặc chữ cái đầu tên) có **chấm trạng thái ở góc dưới phải**.
+  - 🟢 Xanh: đã đồng bộ.
+  - 🟡 Vàng: chưa đồng bộ, đang chờ hoặc đang đồng bộ.
+  - 🔴 Đỏ: ngoại tuyến.
+- Bấm vào nút → mở **⚙️ Ứng dụng & dữ liệu**: trạng thái đồng bộ chi tiết, tài khoản và bảo mật, nút **👤 Mở trang Tài khoản**.
+- Chấm riêng của bản 1.16.2 được ẩn. Chấm này chỉ hiện lại khi app chưa đăng nhập và chạy ở chế độ tạm (khi đó không có ảnh đại diện).
+- Trình đọc màn hình đọc được: "Tài khoản · Trạng thái: Đã đồng bộ · 09:48".
+- Kiểm thử: 12/12 (390, 1440 Tối, 320 px; xanh, vàng, đỏ; bấm mở; không cuộn ngang). Hồi quy không lỗi. Ảnh: `kiem-tra/v1.16.4/`.
