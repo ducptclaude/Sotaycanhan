@@ -1362,15 +1362,16 @@ button.acctbtn{padding:0;font:inherit;cursor:pointer;color:inherit}
 .acctbtn.st-sync:after{animation:ntpulse 1s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.acctbtn.st-sync:after{animation:none}}
 .acctbtn.pic .profile-avatar{border-radius:50%}
-/* ===== v1.19.3 · Màn đăng nhập Emerald / Gold – kính mờ, 2 hình nền đổi nhanh: fintech (mặc định) · lụa vàng ===== */
-.lock{--lk-glass:rgba(255,255,255,.14);--lk-in:rgba(12,28,24,.55);--lk-gold:#F5B82E;--lk-gold2:#FFD166;--lk-mint:#A7F3D0;
-  --lk-cta:linear-gradient(135deg,#00A86B 0%,#00875A 100%);--lk-cta-h:linear-gradient(135deg,#10B981 0%,#00A86B 100%);--lk-cta-sh:0 10px 24px rgba(0,168,107,.38);
+/* ===== v1.19.3 · Màn đăng nhập kính mờ – Sáng: teal · Tối: navy → teal → blue neon, 2 hình nền đổi nhanh: fintech (mặc định) · lụa vàng ===== */
+.lock{--lk-glass:rgba(255,255,255,.14);--lk-in:rgba(12,28,24,.55);--lk-acc:#5EEAD4;--lk-acc-rgb:94,234,212;--lk-link:#99F6E4;
+  --lk-cta:#0D9488;--lk-cta-h:#0F766E;--lk-cta-sh:0 10px 24px rgba(13,148,136,.40);--lk-badge:linear-gradient(135deg,#2DD4BF,#0D9488);--lk-badge-ink:#fff;
   background:#022C22 url(assets/dang-nhap-fintech-dt.webp) center top/cover no-repeat;padding:max(23vh,calc(29vw + 52px),calc(env(safe-area-inset-top) + 150px)) 20px calc(28px + env(safe-area-inset-bottom))}
-html[data-lkbg="lua"] .lock{background-image:url(assets/dang-nhap-lua-dt.webp);padding-top:max(16vh,calc(env(safe-area-inset-top) + 28px));
-  --lk-cta:linear-gradient(90deg,#00A86B 0%,#7AC943 50%,#F5B82E 100%);--lk-cta-h:linear-gradient(90deg,#10B981 0%,#8FD44F 50%,#FFD166 100%);--lk-cta-sh:0 10px 24px rgba(245,184,46,.30)}
-:root[data-theme="dark"] .lock{--lk-glass:rgba(15,42,34,.58);--lk-in:rgba(6,18,15,.62)}
+html[data-lkbg="lua"] .lock{background-image:url(assets/dang-nhap-lua-dt.webp);padding-top:max(16vh,calc(env(safe-area-inset-top) + 28px))}
+:root[data-theme="dark"] .lock{--lk-glass:rgba(10,22,48,.55);--lk-in:rgba(6,14,32,.62);--lk-acc:#22D3EE;--lk-acc-rgb:34,211,238;--lk-link:#7DD3FC;
+  --lk-cta:linear-gradient(90deg,#0B1F4D 0%,#0E7490 45%,#14B8A6 70%,#3B82F6 100%);--lk-cta-h:linear-gradient(90deg,#102a63 0%,#0891B2 45%,#2DD4BF 70%,#60A5FA 100%);
+  --lk-cta-sh:0 0 0 1px rgba(34,211,238,.45),0 0 18px rgba(34,211,238,.45),0 10px 26px rgba(59,130,246,.35);--lk-badge:linear-gradient(135deg,#22D3EE,#3B82F6);--lk-badge-ink:#04122e}
 .lock::before{background:linear-gradient(180deg,rgba(2,44,34,.08) 0%,rgba(2,44,34,0) 35%,rgba(2,44,34,.08) 75%,rgba(2,44,34,.35) 100%)}
-:root[data-theme="dark"] .lock::before{background:rgba(1,22,16,.38)}
+:root[data-theme="dark"] .lock::before{background:linear-gradient(180deg,rgba(4,12,36,.45),rgba(4,16,40,.30) 50%,rgba(4,12,36,.55))}
 .lock::after{content:attr(data-title);position:absolute;left:0;right:0;top:max(16.2vh,29vw);text-align:center;font-size:22px;font-weight:800;letter-spacing:.08em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45);pointer-events:none}
 html[data-lkbg="lua"] .lock::after{display:none}
 .lockbox{width:min(380px,100%);padding:28px 22px 22px;border-radius:28px;background:var(--lk-glass);border:1px solid rgba(255,255,255,.24);
@@ -1381,28 +1382,28 @@ html:not([data-lkbg="lua"]) .lockbox .lk-brand{visibility:hidden}
 .lockbox .lk-tools{display:flex;align-items:center;gap:6px;margin-left:auto}
 .lockbox .pref-mini{margin:0;gap:6px}
 .lockbox .pref-mini button,.lockbox .lk-bgq{height:28px;border:1px solid rgba(255,255,255,.22);background:rgba(2,44,34,.45);color:#fff;border-radius:999px;padding:0 10px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
-.lockbox .lk-bgq{width:28px;padding:0;justify-content:center;color:var(--lk-gold2)}.lockbox .lk-bgq svg{width:15px;height:15px}
+.lockbox .lk-bgq{width:28px;padding:0;justify-content:center;color:var(--lk-acc)}.lockbox .lk-bgq svg{width:15px;height:15px}
 .lockbox .pref-mini button:hover,.lockbox .lk-bgq:hover{background:rgba(2,44,34,.7);border-color:rgba(255,255,255,.38)}
 .lockbox .hd{margin-bottom:16px}
 .lockbox .lk-av{width:68px;height:68px;margin:0 auto 10px;background:#1E3A3A;border:1.5px solid rgba(255,255,255,.3);box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .lockbox .lk-av span{font-size:26px;font-weight:700}
 .lockbox .lk-av.logo{background:transparent;border:0;box-shadow:none}.lockbox .lk-av.logo img{width:68px;height:68px}
-.lockbox .lk-av .lk-lock{right:-3px;bottom:-3px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#FFD166,#F5B82E);color:#4a3200;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px rgba(2,44,34,.55),0 3px 8px rgba(0,0,0,.35);filter:none}
+.lockbox .lk-av .lk-lock{right:-3px;bottom:-3px;width:24px;height:24px;border-radius:50%;background:var(--lk-badge);color:var(--lk-badge-ink);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px rgba(2,44,34,.55),0 3px 8px rgba(0,0,0,.35);filter:none}
 .lockbox .lk-av .lk-lock svg{width:13px;height:13px}
 .lockbox .lk-hi{font-size:13px;color:rgba(255,255,255,.85)}.lockbox .lk-hi.up{font-size:13px;letter-spacing:.1em}
 .lockbox .lk-name{font-size:18px;font-weight:700;margin-top:3px}
 .lockbox .f{margin-bottom:12px}
 .lockbox input,.lockbox .f input{height:48px;background:var(--lk-in)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:12px!important;padding:0 14px!important;font-size:15px}
 .lockbox .pwf input,.lockbox .idf input{padding-left:42px!important}.lockbox .pwf input{padding-right:46px!important}
-#lock .lockbox input:focus,#lock .lockbox input:focus-visible{outline:none!important;border-color:var(--lk-gold)!important;box-shadow:0 0 0 3px rgba(245,184,46,.22)!important}
-.lockbox .pwi{left:14px;opacity:1;color:var(--lk-gold);display:flex;font-size:15px}.lockbox .pwi svg{width:17px;height:17px}
+#lock .lockbox input:focus,#lock .lockbox input:focus-visible{outline:none!important;border-color:var(--lk-acc)!important;box-shadow:0 0 0 3px rgba(var(--lk-acc-rgb),.25)!important}
+.lockbox .pwi{left:14px;opacity:1;color:var(--lk-acc);display:flex;font-size:15px}.lockbox .pwi svg{width:17px;height:17px}
 .lockbox .eye{color:rgba(255,255,255,.75)}
 #lock .lockbox .btn.primary,#lock .lockbox .lk-go{min-height:48px;border-radius:12px;background:var(--lk-cta)!important;border:0!important;color:#fff!important;font-weight:700;font-size:16px;box-shadow:var(--lk-cta-sh);text-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s,box-shadow .15s,filter .15s}
 #lock .lockbox .btn.primary:hover,#lock .lockbox .lk-go:hover{background:var(--lk-cta-h)!important;transform:translateY(-1px);box-shadow:0 14px 28px rgba(0,0,0,.28)}
 .lockbox .btn.primary:active{transform:translateY(0)}
-.lockbox .lk-bio{width:48px;min-height:48px;border-radius:12px;border:1px solid rgba(245,184,46,.6);background:rgba(2,44,34,.45);color:var(--lk-gold2)}
+.lockbox .lk-bio{width:48px;min-height:48px;border-radius:12px;border:1px solid rgba(var(--lk-acc-rgb),.6);background:rgba(2,30,40,.45);color:var(--lk-acc)}
 .lockbox .lk-bio svg{width:26px;height:26px}
-.lockbox .links{margin-top:16px;font-size:13px}.lockbox .links a{color:var(--lk-mint)}.lockbox .links a:hover{color:#fff;text-decoration:underline}
+.lockbox .links{margin-top:16px;font-size:13px}.lockbox .links a{color:var(--lk-link)}.lockbox .links a:hover{color:#fff;text-decoration:underline}
 .lockbox .lk-bioln{display:block;width:100%;margin-top:12px;padding:8px 0 0;border:0;border-top:1px solid rgba(255,255,255,.14);background:none;color:rgba(255,255,255,.88);font:inherit;font-size:13px;cursor:pointer;text-align:center}
 .lockbox .lk-bioln:hover{color:#fff;text-decoration:underline}
 .lockbox .msg{border-radius:12px}
@@ -1410,7 +1411,7 @@ html:not([data-lkbg="lua"]) .lockbox .lk-brand{visibility:hidden}
   .lock{background-image:url(assets/dang-nhap-fintech-web.webp);background-position:left center;align-items:center;justify-content:flex-start;padding:32px 0 32px 6vw}
   html[data-lkbg="lua"] .lock{background-image:url(assets/dang-nhap-lua-web.webp);padding:32px 0 32px 6vw}
   .lock::before{background:linear-gradient(90deg,rgba(2,30,24,.45) 0%,rgba(2,30,24,.18) 38%,transparent 60%)}
-  :root[data-theme="dark"] .lock::before{background:linear-gradient(90deg,rgba(1,18,14,.6) 0%,rgba(1,18,14,.35) 45%,rgba(1,18,14,.2) 100%)}
+  :root[data-theme="dark"] .lock::before{background:linear-gradient(90deg,rgba(4,12,36,.68) 0%,rgba(4,14,40,.40) 45%,rgba(4,14,40,.22) 100%)}
   .lock::after{display:none}
   html:not([data-lkbg="lua"]) .lockbox .lk-brand{visibility:visible}
   .lockbox{width:min(400px,30vw);min-width:360px;padding:32px 28px 26px;border-radius:24px}
