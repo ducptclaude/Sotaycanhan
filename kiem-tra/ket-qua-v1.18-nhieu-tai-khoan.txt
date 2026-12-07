@@ -1,0 +1,50 @@
+✓ bản cũ: tạo tài khoản chủ
+✓ bản cũ: ghi 1 giao dịch
+✓ chuyển đổi: phiên cũ vẫn dùng được, chủ = quản trị viên
+✓ chuyển đổi: dữ liệu chủ giữ nguyên, không bị reset
+✓ chuyển đổi: khoá auth cũ vẫn giữ
+✓ đăng ký với mã mời sai → bị chặn
+✓ quản trị: tạo mã mời MOI-DJEBH-ZB6VC
+✓ thành viên đăng ký bằng mã mời (chữ thường vẫn nhận) + nhận mã khôi phục
+✓ mã mời chỉ dùng 1 lần
+✓ thành viên: chỉ thấy dữ liệu của mình (không thấy giao dịch của chủ)
+✓ SSE: thiết bị của mẹ nhận báo thay đổi
+✓ SSE: thiết bị của chủ KHÔNG nhận thay đổi của mẹ
+✓ chủ: dữ liệu không bị mẹ ghi đè (cùng id a1)
+✓ xuất dữ liệu: chỉ của chính mình
+✓ thành viên không xem được sao lưu toàn hệ thống
+✓ thành viên không vào được trang quản trị
+✓ quản trị: thấy 2 thành viên + dung lượng (không thấy nội dung)
+✓ quản trị: không lộ nội dung dữ liệu thành viên
+✓ push/list theo tài khoản: 200
+✓ quản trị: khoá tài khoản mẹ
+✓ tài khoản bị khoá: phiên bị ngắt
+✓ tài khoản bị khoá: không đăng nhập được (403)
+✓ quên mật khẩu: đặt lại bằng mã khôi phục + cấp mã mới
+✓ mã khôi phục dùng 1 lần
+✓ SYNC_TOKEN không đặt lại được mật khẩu của thành viên
+  (phiên vừa đăng nhập còn hiệu lực xác thực → xoá luôn)
+✓ xoá thành viên: cần xác thực lại nếu phiên cũ
+✓ quản trị xác thực lại
+✓ xoá uid không tồn tại → 404
+✓ phiên của tài khoản đã xoá không dùng được
+✓ kho dữ liệu của tài khoản đã xoá bị xoá khỏi đĩa
+✓ dữ liệu chủ còn nguyên sau khi xoá thành viên
+
+TẤT CẢ ĐẠT
+✓ màn đăng nhập có "Có mã mời? Tạo tài khoản"
+✓ hiện mã khôi phục: SRSZ-4RBN-WBUF-NHHN-JEXW-H28N
+✓ nút Tiếp tục bị khoá tới khi tick "đã lưu"
+✓ đăng ký xong → vào app
+✓ thành viên KHÔNG thấy giao dịch của chủ
+✓ máy lưu uid + vai trò thành viên
+✓ thành viên không thấy mục quản trị gia đình
+✓ thành viên có nút "Xoá tài khoản của tôi"
+✓ chủ thấy dữ liệu của mình
+✓ chủ thấy mục "Thành viên gia đình (2)"
+✓ đổi tài khoản: hỏi xác nhận xoá dữ liệu của anhtu khỏi máy
+✓ đổi tài khoản: dữ liệu chủ đã được dọn khỏi máy
+✓ dữ liệu chủ trên máy chủ vẫn nguyên (51 mục)
+✓ không lỗi JS
+
+TẤT CẢ ĐẠT

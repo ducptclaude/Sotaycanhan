@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#eaf1f7">
 <script>/* phong cách, chế độ sáng/tối & ngôn ngữ đã chọn – áp dụng trước khi vẽ trang (không nháy sai màu) */try{var D=document.documentElement,_t=localStorage.getItem('scn-theme')||'auto';if(_t==='binance'){_t='dark';localStorage.setItem('scn-theme','dark')}var _u=localStorage.getItem('scn-ui');if(_u!=='premium'&&_u!=='digital')_u='analytics';var _d=_t==='dark'||(_t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);D.dataset.theme=_d?'dark':'light';D.dataset.skin=_d?'navy':'';D.dataset.ui=_u;var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.content=_d?'#07131c':_u==='premium'?'#f5f8fa':'#eaf1f7';if(localStorage.getItem('scn-lang')==='en'){D.lang='en';D.classList.add('i18n-wait');setTimeout(function(){D.classList.remove('i18n-wait')},3000)}}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=1.17.0">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=1.17.0">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=1.18.0">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=1.18.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1349,7 +1349,7 @@ html[data-app] #hdrbell{display:none}
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="hdr-l"><a class="hdr-logo" href="#tong-quan" aria-label="Trang chủ"><img src="icons/icon-192.png?v=1.17.0" alt=""></a><div>
+    <div class="hdr-l"><a class="hdr-logo" href="#tong-quan" aria-label="Trang chủ"><img src="icons/icon-192.png?v=1.18.0" alt=""></a><div>
       <h1 id="title">Tổng quan</h1>
       <div class="sub" id="subtitle">Sổ cá nhân · Tài chính</div>
     </div></div>
@@ -1362,7 +1362,7 @@ html[data-app] #hdrbell{display:none}
 <button class="fab" id="fab" aria-label="Thêm" data-act="fab">+</button>
 <button class="syncfab none" id="syncfab" data-act="sync-now" aria-label="Đồng bộ ngay" title="Đồng bộ ngay" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 21v-5h5"/><path d="M3 12A9 9 0 0 1 18.4 5.6L21 8"/><path d="M21 3v5h-5"/></svg><span class="bd" hidden></span></button>
 <nav class="tabs" id="tabs" aria-label="Điều hướng chính">
-  <a class="nv-brand" href="#tong-quan" aria-label="Sổ Cá Nhân"><img src="icons/icon-192.png?v=1.17.0" alt=""><span><b>Sổ Cá Nhân</b><small>Quản lý cá nhân</small></span></a>
+  <a class="nv-brand" href="#tong-quan" aria-label="Sổ Cá Nhân"><img src="icons/icon-192.png?v=1.18.0" alt=""><span><b>Sổ Cá Nhân</b><small>Quản lý cá nhân</small></span></a>
   <a href="#tong-quan" data-tab="home"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg></span>Trang chủ</a>
   <a href="#tai-chinh" data-tab="fin"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></span>Tài chính</a>
   <a href="#suc-khoe" data-tab="health"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></span>Sức khỏe</a>
@@ -1370,7 +1370,7 @@ html[data-app] #hdrbell{display:none}
   <button type="button" class="nv-more" data-act="more" aria-label="Mục khác: Lịch, Kế hoạch, Mục tiêu, Thói quen, Tài khoản…"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>Khác</button>
 </nav>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
-<div class="lock" id="lock"><div class="lockbox"><div class="hd"><div class="logo"><img src="icons/icon-192.png?v=1.17.0" alt=""><span>🔒</span></div><div class="brand">SỔ CÁ NHÂN</div><h2>Đang mở…</h2></div></div></div>
+<div class="lock" id="lock"><div class="lockbox"><div class="hd"><div class="logo"><img src="icons/icon-192.png?v=1.18.0" alt=""><span>🔒</span></div><div class="brand">SỔ CÁ NHÂN</div><h2>Đang mở…</h2></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1794,7 +1794,7 @@ const accList = () => Object.entries(S.accounts).map(([id, a]) => ({ id, ...a })
 const accName = id => (S.accounts[id] && S.accounts[id].name) || '(đã xoá)';
 
 // ================= PWA: LƯU TRÊN MÁY (IndexedDB) + ĐỒNG BỘ + TRẠNG THÁI MẠNG =================
-const APP_VER = '1.17.0';
+const APP_VER = '1.18.0';
 const STANDALONE_HOST = /^https?:$/.test(location.protocol); // chạy độc lập qua web (Railway) – không phụ thuộc Claude
 const IDB = { db: null, pending: 0, cfg: { url: '', token: '', auto: true }, lastSync: 0, lastSyncAt: 0, syncing: false, syncErr: '', device: '' };
 function idbOpen() {
@@ -2256,7 +2256,7 @@ function profileAvatar(avatar) {
 async function lockRender() {
   const box = document.querySelector('#lock .lockbox'); if (!box) return;
   const keep = id => ((box.querySelector('#' + id) || {}).value || ''); // giữ nội dung đã gõ khi vẽ lại (VD sau khi báo sai mật khẩu)
-  const kId = keep('lk-id'), kTok = keep('lk-tok');
+  const kId = keep('lk-id'), kTok = keep('lk-tok'), kInv = keep('lk-inv'), kRid = keep('lk-rid'), kFn = keep('lk-fn'), kPh = keep('lk-ph');
   const L = AUTH.L || {}, mode = AUTH.mode === 'login' && !navigator.onLine && L.on && (L.pass || (L.creds || []).length) ? 'unlock' : AUTH.mode;
   const st = AUTH.st || {}, plat = await waPlatform();
   const msg = AUTH.msg ? `<div class="msg ${AUTH.err ? 'err' : ''}">${esc(AUTH.msg)}</div>` : '';
@@ -2285,18 +2285,29 @@ async function lockRender() {
       <div class="links"><a id="lk-reset">Quên mật khẩu?</a><a id="lk-out">Đăng xuất</a>${!navigator.onLine ? '<span class="muted">📴 Ngoại tuyến</span>' : ''}</div>`;
   } else if (mode === 'reset') {
     h = `${top}<div class="hd">${avatar(false)}<div class="lk-hi up">Đặt lại mật khẩu</div></div>${msg}
-      <form id="lk-form"><div class="f pwf"><span class="pwi" aria-hidden="true">🔑</span><input id="lk-tok" type="password" autocomplete="off" value="${esc(kTok)}" placeholder="Mã khôi phục" aria-label="Mã khôi phục"><button type="button" class="eye" data-eye="lk-tok" aria-label="Hiện / ẩn mật khẩu" title="Hiện / ẩn mật khẩu">${EYE_ICON}</button></div>
+      <form id="lk-form"><div class="f idf"><span class="pwi" aria-hidden="true">👤</span><input id="lk-id" name="username" autocomplete="username" placeholder="ID hoặc số điện thoại" aria-label="ID hoặc số điện thoại" value="${esc(kId || AUTH.idTyped || L.id || '')}" autocapitalize="none" spellcheck="false"></div>
+      <div class="f pwf"><span class="pwi" aria-hidden="true">🔑</span><input id="lk-tok" type="password" autocomplete="off" value="${esc(kTok)}" placeholder="Mã khôi phục (24 ký tự)" aria-label="Mã khôi phục"><button type="button" class="eye" data-eye="lk-tok" aria-label="Hiện / ẩn mật khẩu" title="Hiện / ẩn mật khẩu">${EYE_ICON}</button></div>
       ${pwf('lk-pw', 'new-password', 'Mật khẩu mới (tối thiểu 8 ký tự)')}
       ${pwf('lk-pw2', 'new-password', 'Nhập lại mật khẩu mới')}
       <button class="btn primary lk-go" style="width:100%" type="submit">Đặt lại & đăng nhập</button></form>
-      <div class="links"><a id="lk-back">‹ Quay lại đăng nhập</a></div><p class="muted" style="font-size:12px;margin:6px 0 0">Đặt lại mật khẩu sẽ đăng xuất mọi thiết bị.</p>`;
+      <div class="links"><a id="lk-back">‹ Quay lại đăng nhập</a></div><p class="muted" style="font-size:12px;margin:6px 0 0">Mã khôi phục được cấp khi tạo tài khoản (xem lại / tạo mới trong trang Tài khoản). Mất mã: nhờ quản trị viên đặt lại mật khẩu. Đặt lại mật khẩu sẽ đăng xuất mọi thiết bị.</p>`;
+  } else if (mode === 'register') { // thành viên gia đình: tạo tài khoản riêng bằng mã mời của quản trị viên
+    h = `${top}<div class="hd">${avatar(false)}<div class="lk-hi up">Tạo tài khoản bằng mã mời</div></div>${msg}
+      <form id="lk-form" autocomplete="on"><div class="f idf"><span class="pwi" aria-hidden="true">🎟️</span><input id="lk-inv" autocomplete="off" placeholder="Mã mời (VD MOI-ABCDE-FGHJK)" aria-label="Mã mời" value="${esc(kInv)}" autocapitalize="characters" spellcheck="false"></div>
+      <div class="f idf"><span class="pwi" aria-hidden="true">👤</span><input id="lk-rid" name="username" autocomplete="username" placeholder="ID đăng nhập (VD: lan.nguyen)" aria-label="ID đăng nhập" value="${esc(kRid)}" autocapitalize="none" spellcheck="false"></div>
+      <div class="f idf"><span class="pwi" aria-hidden="true">🪪</span><input id="lk-fn" autocomplete="name" placeholder="Họ tên (không bắt buộc)" aria-label="Họ tên" value="${esc(kFn)}" maxlength="40"></div>
+      <div class="f idf"><span class="pwi" aria-hidden="true">📱</span><input id="lk-ph" inputmode="tel" autocomplete="tel" placeholder="Số điện thoại (không bắt buộc)" aria-label="Số điện thoại" value="${esc(kPh)}"></div>
+      ${pwf('lk-pw', 'new-password', 'Mật khẩu (tối thiểu 8 ký tự)')}
+      ${pwf('lk-pw2', 'new-password', 'Nhập lại mật khẩu')}
+      <button class="btn primary lk-go" style="width:100%" type="submit">Tạo tài khoản</button></form>
+      <div class="links"><a id="lk-back">‹ Quay lại đăng nhập</a></div><p class="muted" style="font-size:12px;margin:6px 0 0">Dữ liệu của bạn lưu <b>riêng</b> trong tài khoản này – người khác trong gia đình (kể cả quản trị viên) không xem được.</p>`;
   } else {
     const hasBio = st.passkeys && waSupported();
     h = `${top}<div class="hd">${avatar(false)}${greet}</div>${msg}
       <form id="lk-form" autocomplete="on"><div class="f idf"><span class="pwi" aria-hidden="true">👤</span><input id="lk-id" name="username" autocomplete="username" placeholder="ID hoặc số điện thoại" aria-label="ID hoặc số điện thoại" value="${esc(kId || AUTH.idTyped || L.id || '')}" autocapitalize="none" spellcheck="false"></div>
       ${pwf('lk-pw', 'current-password', 'Mật khẩu')}
       <div class="lk-row"><button class="btn primary lk-go" type="submit">Đăng nhập</button>${hasBio ? `<button type="button" class="lk-bio" id="lk-pk" aria-label="Đăng nhập bằng ${bioLbl}" title="${bioLbl}">${bioIco}</button>` : ''}</div></form>
-      <div class="links"><a id="lk-reset">Quên mật khẩu?</a>${L.on ? '<a id="lk-out">Đăng xuất</a>' : ''}</div>`;
+      <div class="links"><a id="lk-reset">Quên mật khẩu?</a>${st.setup && !L.on ? '<a id="lk-reg">Có mã mời? Tạo tài khoản</a>' : ''}${L.on ? '<a id="lk-out">Đăng xuất</a>' : ''}</div>`;
   }
   box.innerHTML = h; // bỏ dòng chân trang (phiên bản xem trong ⚙️ Ứng dụng & dữ liệu)
   box.querySelectorAll('[data-eye]').forEach(b => b.onclick = () => { const i = box.querySelector('#' + b.dataset.eye); i.type = i.type === 'password' ? 'text' : 'password'; b.classList.toggle('on', i.type === 'text'); i.focus(); });
@@ -2306,10 +2317,11 @@ async function lockRender() {
   if (q('lk-pk')) q('lk-pk').onclick = () => loginPasskey(q('lk-pk'));
   if (q('lk-reset')) q('lk-reset').onclick = async () => { await authStatus(); lockShow('reset'); }; // hỏi lại máy chủ (không dùng trạng thái cũ)
   if (q('lk-back')) q('lk-back').onclick = () => lockShow('login');
+  if (q('lk-reg')) q('lk-reg').onclick = () => lockShow('register');
   if (q('lk-out')) q('lk-out').onclick = () => authLogout(true);
   q('lk-form').onsubmit = async e => {
     e.preventDefault(); const btn = e.target.querySelector('button[type=submit]'); busy(btn, true);
-    try { if (mode === 'unlock') await unlockPw(q('lk-pw').value); else if (mode === 'reset') await authReset(q('lk-tok').value, q('lk-pw').value, q('lk-pw2').value); else await loginPw(q('lk-id').value, q('lk-pw').value); }
+    try { if (mode === 'unlock') await unlockPw(q('lk-pw').value); else if (mode === 'reset') await authReset(q('lk-id').value, q('lk-tok').value, q('lk-pw').value, q('lk-pw2').value); else if (mode === 'register') await authRegister({ invite: q('lk-inv').value, id: q('lk-rid').value, fullName: q('lk-fn').value, phone: q('lk-ph').value }, q('lk-pw').value, q('lk-pw2').value); else await loginPw(q('lk-id').value, q('lk-pw').value); }
     finally { busy(btn, false); }
   };
   if (NATIVE && mode === 'unlock' && q('lk-bio') && !AUTH.nbAuto) { AUTH.nbAuto = true; setTimeout(() => { if (AUTH.mode === 'unlock') unlockBio(); }, 350); return; } // app iOS: tự hỏi Face ID một lần mỗi lần khoá
@@ -2467,22 +2479,74 @@ async function loginPasskey(btn) {
   } catch (e) { lockMsg(e && e.name === 'NotAllowedError' ? 'Không xác thực được – vân tay không khớp, đã huỷ, hoặc máy này chưa bật vân tay cho tài khoản (hãy đăng nhập bằng mật khẩu rồi bật).' : e instanceof TypeError ? 'Không kết nối được máy chủ.' : (e.message || 'Đăng nhập không thành công')); }
   finally { if (btn) btn.disabled = false; }
 }
-async function authReset(tok, pw, pw2) {
+async function authReset(login, tok, pw, pw2) {
+  if (!String(login || '').trim()) return lockMsg('Nhập ID hoặc số điện thoại của tài khoản cần đặt lại.');
   if (String(pw).length < 8) return lockMsg('Mật khẩu mới tối thiểu 8 ký tự.'); if (pw !== pw2) return lockMsg('Hai lần nhập mật khẩu không khớp.');
-  try { const r = await authPost('/auth/reset', { recovery: String(tok || '').trim(), password: pw, device: IDB.device, name: devName() }); await authSaved(r, pw, null); toast('✓ Đã đặt lại mật khẩu – các thiết bị khác cần đăng nhập lại.'); }
-  catch (e) { lockMsg(e instanceof TypeError ? 'Không kết nối được máy chủ.' : e.message); }
+  try {
+    const r = await authPost('/auth/reset', { login: String(login).trim(), recovery: String(tok || '').trim(), password: pw, device: IDB.device, name: devName() });
+    if (r.recovery) await showRecovery(r.recovery, 'Mã khôi phục cũ đã dùng – đây là mã MỚI');
+    if (await authSaved(r, pw, null)) toast('✓ Đã đặt lại mật khẩu – các thiết bị khác cần đăng nhập lại.');
+  } catch (e) { lockMsg(e instanceof TypeError ? 'Không kết nối được máy chủ.' : e.message); }
+}
+async function authRegister(f, pw, pw2) {
+  if (!String(f.invite || '').trim()) return lockMsg('Nhập mã mời do quản trị viên gửi.');
+  if (String(pw).length < 8) return lockMsg('Mật khẩu tối thiểu 8 ký tự.'); if (pw !== pw2) return lockMsg('Hai lần nhập mật khẩu không khớp.');
+  try {
+    const r = await authPost('/auth/register', { ...f, password: pw, device: IDB.device, name: devName() });
+    await showRecovery(r.recovery, 'Tài khoản đã tạo');
+    if (await authSaved(r, pw, null)) toast('✓ Đã tạo tài khoản ' + r.account.id);
+  } catch (e) { lockMsg(e instanceof TypeError ? 'Không kết nối được máy chủ.' : e.message); }
+}
+// Hiện mã khôi phục (chỉ hiện 1 lần – máy chủ chỉ giữ bản băm). Lớp riêng nổi trên màn khoá, không đóng khi bấm ra ngoài.
+function showRecovery(code, title) {
+  if (!code) return Promise.resolve();
+  return new Promise(res => {
+    const o = document.createElement('div'); o.className = 'cfo'; o.style.zIndex = 300;
+    o.innerHTML = `<div class="cfo-b" role="dialog" aria-modal="true" style="max-width:420px"><h3 style="margin:0 0 6px">🔑 ${esc(title || 'Mã khôi phục')}</h3>
+      <p style="margin:0 0 8px">Đây là <b>mã khôi phục</b> – dùng khi quên mật khẩu (màn đăng nhập → Quên mật khẩu?). Mã <b>chỉ hiện một lần</b>, hãy chụp màn hình hoặc chép vào nơi an toàn.</p>
+      <div class="noi18n" style="font:600 17px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.5px;text-align:center;padding:10px;border:1px dashed var(--line,#ccc);border-radius:10px;user-select:all;word-break:break-word">${esc(code)}</div>
+      <label class="check" style="margin:10px 0 0;font-size:13px"><input type="checkbox" data-ok> Tôi đã lưu mã khôi phục</label>
+      <div class="actions"><button class="btn" data-c>📋 Chép mã</button><button class="btn primary" data-y disabled>Tiếp tục</button></div></div>`;
+    const y = o.querySelector('[data-y]');
+    o.querySelector('[data-ok]').onchange = e => { y.disabled = !e.target.checked; };
+    o.querySelector('[data-c]').onclick = async () => { try { await navigator.clipboard.writeText(code); toast('Đã chép mã khôi phục.'); } catch (e) { toast('Không chép được – hãy chụp màn hình.'); } };
+    y.onclick = () => { o.remove(); res(); };
+    document.body.appendChild(o);
+  });
 }
 // Lưu phiên đăng nhập mới cho máy này
 async function authSaved(r, pw, credId) {
-  const a = r.account || {}, old = AUTH.L || {}, same = old.id === a.id;
+  const a = r.account || {}, old = AUTH.L || {};
+  // Máy đang chứa dữ liệu của NGƯỜI KHÁC (đổi tài khoản) → phải dọn trước khi đồng bộ, nếu không dữ liệu người cũ bị đẩy lên tài khoản mới.
+  // Máy bản cũ (chưa có uid): so theo ID; máy chưa đăng nhập bao giờ nhưng từng đồng bộ bằng SYNC_TOKEN = dữ liệu của chủ.
+  const lastSync = Number(await idbGet('meta', 'lastSync').catch(() => 0)) || 0;
+  const other = old.uid ? old.uid !== a.uid : old.id ? old.id !== a.id : (lastSync > 0 && a.role !== 'admin');
+  if (other && (await idbCount('docs').catch(() => 0) || await idbCount('outbox').catch(() => 0))) {
+    const pend = await idbCount('outbox').catch(() => 0);
+    const ok = await confirmOver(`Máy này đang lưu dữ liệu của ${old.id ? 'tài khoản <b>' + esc(old.id) + '</b>' : 'tài khoản chủ'}. Đăng nhập <b>${esc(a.id || '')}</b> sẽ <b>xoá dữ liệu đó khỏi máy này</b> (dữ liệu trên máy chủ vẫn còn)${pend ? `.<br><br>⚠️ Còn <b>${pend}</b> thay đổi CHƯA đồng bộ sẽ bị mất – nên huỷ, đăng nhập lại tài khoản cũ để đồng bộ trước` : ''}.`, 'Xoá & đăng nhập', 'Huỷ');
+    if (!ok) { try { await fetch(authBase() + '/auth/logout', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + r.token }, body: '{}' }); } catch (e) { } lockMsg('Đã huỷ đăng nhập – dữ liệu trên máy giữ nguyên.', false); return false; }
+  }
+  if (other) await localWipe();
+  const same = !other && (old.uid ? old.uid === a.uid : old.id === a.id);
   IDB.cfg = { ...IDB.cfg, url: authBase(), token: r.token }; await idbSet('meta', 'sync', IDB.cfg);
-  AUTH.L = { on: true, need: false, id: a.id, phone: a.phone || '', fullName: a.fullName || '', avatar: a.avatar || '', lockMin: old.lockMin != null ? old.lockMin : 5,
+  AUTH.L = { on: true, need: false, uid: a.uid || '', role: a.role || '', id: a.id, phone: a.phone || '', fullName: a.fullName || '', avatar: a.avatar || '', lockMin: old.lockMin != null ? old.lockMin : 5,
     pass: pw ? await pwVerifier(pw) : same ? old.pass : null, creds: [], nbio: same ? !!old.nbio : false };
   if (!same) { for (const x of await bioAll()) await bioDel(x.id); } // tài khoản khác → xoá khoá sinh trắc cũ trên máy
   await bioSyncMirror(); await saveL(); lsLock(true); AUTH.st = { ...(AUTH.st || {}), setup: true };
   RT.denied = false; rtStop(); unlocked(); syncNow(); periodicSyncSetup(); setTimeout(() => { pushRefresh(); }, 2000);
   if (NATIVE) { if (!AUTH.L.nbio && await nbioCheck()) setTimeout(offerNbio, 600); }
   else if (!AUTH.L.creds.length && await waPlatform()) setTimeout(offerPasskey, 600);
+  return true;
+}
+// Xoá dữ liệu cục bộ của tài khoản trước (dữ liệu, hàng chờ đồng bộ, tệp, thông báo, khoá sinh trắc) – không tải lại trang
+async function localWipe() {
+  rtStop(); NTF.list = []; NTF.seen = {};
+  await idbSet('meta', 'notifs', []).catch(() => { }); await idbSet('meta', 'notifSeen', {}).catch(() => { });
+  for (const x of await bioAll()) await bioDel(x.id);
+  await idbReq(['docs', 'outbox', 'files'], 'readwrite', t => { ['docs', 'outbox', 'files'].forEach(n => t.objectStore(n).clear()); });
+  await idbSet('meta', 'lastSync', 0); await idbSet('meta', 'epoch', '');
+  IDB.lastSync = 0; IDB.pending = 0; Object.keys(DOC_TS).forEach(k => delete DOC_TS[k]);
+  await idbReloadState(); // dữ liệu đang hiển thị = rỗng
 }
 async function offerNbio() { if (await confirmDlg('Bật <b>mở khoá bằng ' + nbioName() + '</b> trên iPhone này? Lần sau chỉ cần nhìn vào máy để mở app.', '👆 Bật ngay')) nbioToggle(true); }
 async function nbioToggle(on) { // app iOS: bật / tắt Face ID mở khoá (chỉ lưu trên máy này)
@@ -2520,7 +2584,7 @@ async function authLogout(fromLock) {
   if (!wipe) return;
   try { if (navigator.onLine) await authPost('/auth/logout', {}, true); } catch (e) { }
   rtStop(); IDB.cfg = { ...IDB.cfg, token: '' }; await idbSet('meta', 'sync', IDB.cfg);
-  AUTH.L = { on: false, id: AUTH.L && AUTH.L.id, fullName: wipe.w ? '' : (AUTH.L && AUTH.L.fullName) || '', avatar: wipe.w ? '' : (AUTH.L && AUTH.L.avatar) || '', lockMin: AUTH.L && AUTH.L.lockMin }; await saveL(); lsLock(false); // giữ Họ tên để màn đăng nhập chào đúng người
+  AUTH.L = { on: false, id: AUTH.L && AUTH.L.id, uid: wipe.w ? '' : (AUTH.L && AUTH.L.uid) || '', fullName: wipe.w ? '' : (AUTH.L && AUTH.L.fullName) || '', avatar: wipe.w ? '' : (AUTH.L && AUTH.L.avatar) || '', lockMin: AUTH.L && AUTH.L.lockMin }; await saveL(); lsLock(false); // giữ Họ tên để màn đăng nhập chào đúng người
   try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); await idbSet('meta', 'push', { on: false }); } catch (e) { }
   if (wipe.w) { NTF.list = []; NTF.seen = {}; await idbSet('meta', 'notifs', []).catch(() => { }); await idbSet('meta', 'notifSeen', {}).catch(() => { }); for (const x of await bioAll()) await bioDel(x.id); await idbReq(['docs', 'outbox', 'files'], 'readwrite', t => { ['docs', 'outbox', 'files'].forEach(n => t.objectStore(n).clear()); }); await idbSet('meta', 'lastSync', 0); await idbSet('meta', 'epoch', ''); location.reload(); return; }
   toast('Đã đăng xuất khỏi máy này.'); lockShow('login');
@@ -2555,7 +2619,7 @@ function setupForm() {
     sh.querySelector('#su-ok').onclick = async e => {
       if (v('su-pw').length < 8) return toast('Mật khẩu tối thiểu 8 ký tự.'); if (v('su-pw') !== v('su-pw2')) return toast('Hai lần nhập mật khẩu không khớp.');
       e.target.disabled = true; const pw = v('su-pw'); // đọc trước khi đóng biểu mẫu
-      try { const r = await authPost('/auth/setup', { syncToken: v('su-tok') || IDB.cfg.token, id: v('su-id'), phone: v('su-ph'), fullName: v('su-fn'), password: pw, device: IDB.device, name: devName() }); closeModal(); toast('✓ Đã tạo tài khoản ' + r.account.id); await authSaved(r, pw, null); }
+      try { const r = await authPost('/auth/setup', { syncToken: v('su-tok') || IDB.cfg.token, id: v('su-id'), phone: v('su-ph'), fullName: v('su-fn'), password: pw, device: IDB.device, name: devName() }); closeModal(); await showRecovery(r.recovery, 'Đã tạo tài khoản chủ'); toast('✓ Đã tạo tài khoản ' + r.account.id); await authSaved(r, pw, null); }
       catch (er) { toast(er instanceof TypeError ? 'Không kết nối được máy chủ.' : er.message); e.target.disabled = false; }
     };
   });
@@ -2569,14 +2633,16 @@ async function acctLoad(force) {
   _acctBusy = true;
   try {
     const st = authBase() ? await authStatus() : null;
-    let me = null, pushes = [];
+    let me = null, pushes = [], fam = null;
     if (AUTH.L && AUTH.L.on && IDB.cfg.token && navigator.onLine) {
       try { me = await apiFetch('/auth/me'); AUTH.L = { ...AUTH.L, id: me.id, phone: me.phone, avatar: me.avatar || '' }; saveL(); } catch (e) { }
       try { pushes = (await apiFetch('/push/list', { method: 'POST', body: '{}' })).devices || []; } catch (e) { }
+      if (me && me.role === 'admin') { try { fam = await apiFetch('/auth/admin/users', { method: 'POST', body: '{}' }); } catch (e) { } }
+      if (me) { AUTH.L.uid = me.uid || AUTH.L.uid; AUTH.L.role = me.role || ''; }
     }
     const pm = (await idbGet('meta', 'push').catch(() => null)) || {};
     if (NATIVE) await nbioCheck();
-    UI.acct = { at: Date.now(), st, me, pushes, pm, plat: await waPlatform(), err: '' };
+    UI.acct = { at: Date.now(), st, me, pushes, fam, pm, plat: await waPlatform(), err: '' };
     if (me && AUTH.L && (AUTH.L.fullName || '') !== (me.fullName || '')) { AUTH.L.fullName = me.fullName || ''; saveL().catch(() => { }); } // họ tên đổi ở máy khác → cập nhật cho màn chào
   } catch (e) { UI.acct = { ...(UI.acct || {}), at: Date.now(), err: e.message }; }
   finally { _acctBusy = false; }
@@ -2608,6 +2674,7 @@ function viewAccount() {
   h += `<div class="sechd"><span>🔐 Đăng nhập & bảo mật</span></div><div class="card">
     <div class="kv2"><span class="l">Mật khẩu</span><button class="btn sm" data-act="ac-fold" data-k="pw" ${offline ? 'disabled' : ''}>🔑 Đổi mật khẩu</button></div>
     <div class="fold ${UI.acctOpen === 'pw' ? 'open' : ''}"><div class="f"><input id="ac-cur" type="password" autocomplete="current-password" placeholder="Mật khẩu hiện tại"></div><div class="f"><input id="ac-new" type="password" autocomplete="new-password" placeholder="Mật khẩu mới (≥ 8 ký tự)"></div><div class="f"><input id="ac-new2" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu mới"></div><label class="check" style="font-size:12.5px"><input type="checkbox" id="ac-lo" checked> Đăng xuất mọi máy khác</label><button class="btn sm primary" data-act="ac-pw" style="margin-top:6px">Đổi mật khẩu</button></div>
+    <div class="kv2"><span class="l">Mã khôi phục<br><span class="muted" style="font-size:12px">${me ? (me.recovery ? 'đã tạo ' + dt(me.recoveryAt) + ' · dùng khi quên mật khẩu' : '⚠️ chưa có – nên tạo để tự lấy lại mật khẩu') : '—'}</span></span><button class="btn sm ${me && !me.recovery ? 'primary' : ''}" data-act="ac-rec" ${offline ? 'disabled' : ''}>${me && me.recovery ? 'Tạo mã mới' : 'Tạo mã'}</button></div>
     <div class="kv2"><span class="l">Tự khoá app</span><select id="ac-lock" style="width:auto">${[[1, 'Sau 1 phút'], [5, 'Sau 5 phút'], [15, 'Sau 15 phút'], [30, 'Sau 30 phút'], [0, 'Chỉ khi mở app']].map(([k, l]) => `<option value="${k}" ${L.lockMin === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     ${NATIVE ? `<div class="kv2" style="align-items:flex-start"><span class="l">👆 ${nbioName()} mở khoá app<br><span class="muted" style="font-size:12px">${!NBIO.avail ? 'iPhone chưa cài ' + nbioName() : L.nbio ? '✓ Đang bật trên iPhone này' : 'Chưa bật'} · chỉ lưu trên máy, khuôn mặt / vân tay không rời iPhone</span></span>${NBIO.avail ? `<button class="btn sm ${L.nbio ? '' : 'primary'}" data-act="ac-nbio">${L.nbio ? 'Tắt' : 'Bật'}</button>` : ''}</div>` : `
     <div class="kv2" style="align-items:flex-start"><span class="l">👆 Vân tay / Face ID<br><span class="muted" style="font-size:12px">${hasLocal ? '✓ Máy này đã bật' : A.plat ? 'Máy này chưa bật' : 'Máy này không có cảm biến'}</span></span>${!hasLocal && A.plat && !offline ? '<button class="btn sm primary" data-act="ac-pk">Bật cho máy này</button>' : ''}</div>
@@ -2631,8 +2698,58 @@ function viewAccount() {
     return `<div class="dev"><div class="ic">${icon(x.name)}</div><div class="m"><b>${esc(x.name || 'Thiết bị')}</b>${x.current ? '<span class="tag ok">máy này</span>' : ''}${ps ? '<span class="tag">🔔 thông báo</span>' : ''}<div class="muted" style="font-size:12px">đăng nhập qua ${via[x.via] || x.via} · ${dt(x.created)}<br>hoạt động gần nhất ${dt(x.seen)}</div></div>${x.current ? '' : `<button class="btn sm danger" data-act="ac-rv" data-id="${esc(x.sid)}">Thu hồi</button>`}</div>`; }).join('') || `<div class="muted">${offline ? 'Cần có mạng để xem danh sách.' : 'Chưa có.'}</div>`}
     ${ses.length > 1 ? '<div class="actions" style="justify-content:flex-start;margin-top:8px"><button class="btn sm danger" data-act="ac-rvall">Đăng xuất mọi máy khác</button></div>' : ''}
     <div class="muted" style="font-size:12px;margin-top:8px">Thu hồi máy bị mất: máy đó bị đăng xuất, không đồng bộ và không nhận thông báo nữa.</div></div>`;
-  h += `<div class="actions" style="justify-content:space-between;margin-top:14px"><button class="btn" data-act="ac-refresh">↻ Làm mới</button><button class="btn danger" data-act="ac-out">Đăng xuất khỏi máy này</button></div></div>`;
-  return h;
+  if (A.fam) h += viewFamily(A.fam, dt);
+  h += `<div class="actions" style="justify-content:space-between;margin-top:14px"><button class="btn" data-act="ac-refresh">↻ Làm mới</button><button class="btn danger" data-act="ac-out">Đăng xuất khỏi máy này</button></div>`;
+  if (me && me.role !== 'admin') h += `<div class="actions" style="justify-content:flex-end;margin-top:6px"><button class="btn sm danger" data-act="ac-delme">🗑️ Xoá tài khoản của tôi</button></div>`;
+  return h + '</div>';
+}
+// Quản trị viên: thành viên gia đình (chỉ thấy tên, thiết bị, DUNG LƯỢNG – không thấy nội dung dữ liệu của người khác)
+function viewFamily(F, dt) {
+  const kb = b => b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round((b || 0) / 1024)) + ' KB';
+  const rows = (F.members || []).map(m => { const self = m.uid === F.me;
+    return `<div class="dev"><div class="ic">${m.role === 'admin' ? '👑' : '👤'}</div><div class="m"><b>${esc(m.fullName || m.id)}</b> <span class="muted">@${esc(m.id)}</span>${self ? '<span class="tag ok">bạn</span>' : ''}${m.role === 'admin' ? '<span class="tag">quản trị</span>' : ''}${m.locked ? '<span class="tag" style="color:#c0392b">🔒 đang khoá</span>' : ''}${m.live ? '<span class="tag ok">● đang mở</span>' : ''}
+      <div class="muted" style="font-size:12px">${(m.docs || 0).toLocaleString('vi-VN')} mục · ${kb(m.bytes)} · ${m.devices} thiết bị · hoạt động ${dt(m.seen)}${m.recovery ? '' : ' · chưa có mã khôi phục'}</div></div>
+      ${self ? '' : `<div class="row" style="gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end"><button class="btn sm" data-act="fm-lock" data-id="${esc(m.uid)}" data-on="${m.locked ? 0 : 1}">${m.locked ? 'Mở khoá' : 'Khoá'}</button><button class="btn sm" data-act="fm-pw" data-id="${esc(m.uid)}" data-name="${esc(m.id)}">Đặt lại MK</button><button class="btn sm danger" data-act="fm-del" data-id="${esc(m.uid)}" data-name="${esc(m.id)}">Xoá</button></div>`}</div>`; }).join('');
+  const inv = (F.invites || []).map(v => `<div class="dev"><div class="ic">🎟️</div><div class="m"><b>…${esc(v.hint)}</b>${v.note ? ' · ' + esc(v.note) : ''}<div class="muted" style="font-size:12px">tạo ${dt(v.created)} · hết hạn ${dt(v.exp)}</div></div><button class="btn sm" data-act="fm-inv-rv" data-id="${esc(v.id)}">Thu hồi</button></div>`).join('');
+  return `<div class="sechd"><span>👨‍👩‍👧 Thành viên gia đình (${(F.members || []).length})</span></div><div class="card">${rows}
+    ${inv ? `<div class="muted" style="font-size:12.5px;margin:10px 0 2px">Mã mời chưa dùng</div>${inv}` : ''}
+    <div class="actions" style="justify-content:flex-start;margin-top:8px"><button class="btn sm primary" data-act="fm-inv">➕ Tạo mã mời</button></div>
+    <div class="muted" style="font-size:12px;margin-top:8px">Mỗi người có kho dữ liệu <b>riêng</b> trên máy chủ này; quản trị viên chỉ thấy số mục & dung lượng, <b>không xem được</b> giao dịch của người khác. Người được mời: mở app → màn đăng nhập → <b>Có mã mời? Tạo tài khoản</b>. Mã dùng 1 lần, hết hạn sau 7 ngày.</div></div>`;
+}
+async function famAct(act, el) {
+  const id = el.dataset.id, nm = el.dataset.name || '';
+  if (act === 'fm-inv') {
+    const note = window.prompt('Ghi chú cho mã mời (VD: Mẹ, Em Lan) – không bắt buộc:', ''); if (note === null) return;
+    const r = await apiFetch('/auth/admin/invite', { method: 'POST', body: JSON.stringify({ note, days: 7 }) });
+    const url = location.origin && /^https?:/.test(location.origin) ? location.origin : authBase(), txt = `Mời bạn dùng ${APP_NAME}.\nMở ${url} → Có mã mời? Tạo tài khoản\nMã mời: ${r.code} (dùng 1 lần, hết hạn sau ${r.days} ngày)`;
+    openModal(`<h3>🎟️ Mã mời<button class="iconbtn" data-x>✕</button></h3><p class="sub" style="margin-top:0">Gửi mã này cho người thân (Zalo / tin nhắn). Mã <b>chỉ hiện một lần</b>.</p>
+      <div class="noi18n" style="font:600 20px/1.5 ui-monospace,Menlo,monospace;text-align:center;padding:12px;border:1px dashed var(--line,#ccc);border-radius:10px;user-select:all">${esc(r.code)}</div>
+      <div class="actions"><button class="btn" id="iv-copy">📋 Chép lời mời</button>${navigator.share ? '<button class="btn" id="iv-share">📤 Chia sẻ</button>' : ''}<button class="btn primary" data-x>Xong</button></div>`, sh => {
+      sh.querySelectorAll('[data-x]').forEach(b => b.onclick = closeModal);
+      sh.querySelector('#iv-copy').onclick = async () => { try { await navigator.clipboard.writeText(txt); toast('Đã chép lời mời.'); } catch (e) { toast('Không chép được – hãy ghi lại mã.'); } };
+      const s = sh.querySelector('#iv-share'); if (s) s.onclick = () => navigator.share({ text: txt }).catch(() => { });
+    });
+  } else if (act === 'fm-inv-rv') { await apiFetch('/auth/admin/invite-revoke', { method: 'POST', body: JSON.stringify({ id }) }); toast('Đã thu hồi mã mời.'); }
+  else if (act === 'fm-lock') { const on = el.dataset.on === '1'; if (on && !(await confirmDlg('Khoá tài khoản này? Mọi thiết bị của người đó bị đăng xuất ngay và không đăng nhập được cho tới khi mở khoá. Dữ liệu giữ nguyên.', 'Khoá'))) return; await apiFetch('/auth/admin/lock', { method: 'POST', body: JSON.stringify({ uid: id, locked: on }) }); toast(on ? 'Đã khoá tài khoản.' : 'Đã mở khoá tài khoản.'); }
+  else if (act === 'fm-pw') {
+    const pw = window.prompt('Mật khẩu tạm mới cho "' + nm + '" (≥ 8 ký tự). Gửi riêng cho người đó và nhắc đổi lại:', ''); if (pw === null) return;
+    if (pw.length < 8) return toast('Mật khẩu tối thiểu 8 ký tự.');
+    await apiFetch('/auth/admin/reset-password', { method: 'POST', body: JSON.stringify({ uid: id, password: pw }) }); toast('✓ Đã đặt lại mật khẩu – thiết bị của "' + nm + '" bị đăng xuất.');
+  } else if (act === 'fm-del') {
+    if (!(await confirmDlg('XOÁ HẲN tài khoản <b>' + esc(nm) + '</b> và <b>toàn bộ dữ liệu</b> của người đó trên máy chủ? Không khôi phục được (trừ bản sao lưu tuần).', 'Xoá vĩnh viễn'))) return;
+    if ((window.prompt('Gõ lại ID "' + nm + '" để xác nhận xoá:', '') || '').trim() !== nm) return toast('ID không khớp – đã huỷ.');
+    await apiFetch('/auth/admin/delete', { method: 'POST', body: JSON.stringify({ uid: id }) }); toast('Đã xoá tài khoản ' + nm + '.');
+  }
+  await acctLoad(true);
+}
+async function deleteMyAccount() {
+  if (!(await confirmDlg('XOÁ HẲN tài khoản của bạn và <b>toàn bộ dữ liệu trên máy chủ</b>? Không khôi phục được. Nên tải tệp sao lưu (⚙️ → Sao lưu) trước.', 'Tiếp tục'))) return;
+  const pw = window.prompt('Nhập mật khẩu để xác nhận xoá tài khoản:', ''); if (!pw) return;
+  await apiFetch('/auth/account/delete', { method: 'POST', noAuthCheck: true, body: JSON.stringify({ password: pw }) });
+  rtStop(); await localWipe(); IDB.cfg = { ...IDB.cfg, token: '' }; await idbSet('meta', 'sync', IDB.cfg);
+  AUTH.L = { on: false, lockMin: AUTH.L && AUTH.L.lockMin }; await saveL(); lsLock(false);
+  try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); await idbSet('meta', 'push', { on: false }); } catch (e) { }
+  toast('Đã xoá tài khoản.'); location.reload();
 }
 function editProfileAvatar() {
   const original = AUTH.L.avatar || '';
@@ -2693,6 +2810,7 @@ function editProfileAvatar() {
     };
   });
 }
+const me0 = () => UI.acct && UI.acct.me;
 async function acctAct(act, el) {
   const v = id => (document.getElementById(id) || {}).value || '', done = async m => { if (m) toast(m); UI.acctOpen = ''; await acctLoad(true); };
   try {
@@ -2718,6 +2836,9 @@ async function acctAct(act, el) {
       case 'ac-pon': await pushEnable(); await acctLoad(true); break;
       case 'ac-poff': await pushDisable(); await acctLoad(true); break;
       case 'ac-ptest': await pushTest(); break;
+      case 'ac-rec': { if (me0() && me0().recovery && !(await confirmDlg('Tạo mã khôi phục mới? Mã cũ sẽ hết hiệu lực.', 'Tạo mã mới'))) break; const r = await apiFetch('/auth/recovery', { method: 'POST', body: '{}' }); await showRecovery(r.recovery, 'Mã khôi phục mới'); await done(''); break; }
+      case 'ac-delme': await deleteMyAccount(); break;
+      case 'fm-inv': case 'fm-inv-rv': case 'fm-lock': case 'fm-pw': case 'fm-del': await famAct(act, el); break;
       case 'ac-pref': await apiFetch('/push/prefs', { method: 'POST', body: JSON.stringify({ device: IDB.device, prefs: { [el.dataset.k]: el.checked } }) }); toast(el.checked ? 'Đã bật loại thông báo này.' : 'Đã tắt loại thông báo này.'); await acctLoad(true); break;
     }
   } catch (e) { toast(e.message || 'Lỗi'); }
@@ -6521,7 +6642,7 @@ document.addEventListener('click', e => {
     case 'sys-open': sysForm(); break;
     case 'sw-update': if (_swWaiting) _swWaiting.postMessage('skip'); else location.reload(); break;
     case 'sync-now': syncFabClick(); break;
-    case 'ac-avatar': case 'ac-fold': case 'ac-login': case 'ac-setup': case 'ac-refresh': case 'ac-lockn': case 'ac-out': case 'ac-pk': case 'ac-nbio': case 'ac-pkren': case 'ac-pkdel': case 'ac-rv': case 'ac-rvall': case 'ac-pw': case 'ac-prof': case 'ac-pon': case 'ac-poff': case 'ac-ptest': acctAct(el.dataset.act, el); break;
+    case 'ac-avatar': case 'ac-fold': case 'ac-login': case 'ac-setup': case 'ac-refresh': case 'ac-lockn': case 'ac-out': case 'ac-pk': case 'ac-nbio': case 'ac-pkren': case 'ac-pkdel': case 'ac-rv': case 'ac-rvall': case 'ac-pw': case 'ac-prof': case 'ac-pon': case 'ac-poff': case 'ac-ptest': case 'ac-rec': case 'ac-delme': case 'fm-inv': case 'fm-inv-rv': case 'fm-lock': case 'fm-pw': case 'fm-del': acctAct(el.dataset.act, el); break;
     case 'fab': { const g = TABS[UI.tab]; if (UI.tab === 'ngan-sach') budgetForm(); else if (UI.tab === 'danh-ba') contactForm(); else if (UI.tab === 'vay-no') loanForm(); else if (UI.tab === 'tiet-kiem') savForm(); else if (UI.tab === 'tai-khoan') { UI.accId ? txForm(null, { accountId: UI.accId }) : accForm(); } else if (g === 'fin' && UI.tab !== 'tai-san') txForm(); else if (g === 'health') healthForm(today()); else if (g === 'cal') { UI.tab === 'ngay-ky-niem' ? annivForm() : UI.tab === 'uong-thuoc' ? medForm() : eventForm(null, UI.tab === 'lich' ? UI.calDay : today()); } else if (g === 'learn') { ({ 'the-tu': () => cardForm(), 'khoa-hoc': () => courseForm(), 'doc-sach': () => bookForm(), 'tieng-anh': () => studyForm(null, 'en') }[UI.tab] || (() => studyForm()))(); } else if (UI.tab === 'tai-san') assetForm(); else if (g === 'plan') ({ 'muc-tieu': () => goalForm(), 'thoi-quen': () => habitForm(), 'ghi-chep': () => noteForm(), 'ke-hoach': () => todoForm() })[UI.tab](); else quickMenu(); break; }
     case 'go': location.hash = '#' + el.dataset.h; break;
     case 'todo-new': todoForm(); break;

@@ -4,13 +4,14 @@
      node server/kiem-tra-sao-luu.js --khoa-tep "<tệp chứa mã>"   → kiểm tra + giải mã thử từng bản, so SHA-256
      node server/kiem-tra-sao-luu.js --khoa-tep "<tệp>" --xuat 12 → giải mã bản số 12 ra tệp .json (khôi phục được trong app)
      node server/kiem-tra-sao-luu.js --khoa-tep "<tệp>" --xuat moi-nhat
+     (Bản 1.18+ nhiều tài khoản: --xuat tách mỗi người 1 tệp; thêm --nguoi <ID> để chỉ xuất 1 người)
    Tuỳ chọn: --thu-muc <thư mục nhánh đã clone> (đọc tại máy thay vì GitHub) · --repo owner/ten · --nhanh ten-nhanh
    Mã: SYNC_TOKEN (hoặc BACKUP_KEY nếu máy chủ có đặt) – lấy từ tệp (--khoa-tep) hoặc biến môi trường SAO_LUU_KHOA. */
 const fs = require('fs'), path = require('path');
 const { decrypt, sha256 } = require('./backup');
 const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
 const repo = arg('--repo') || 'ducptclaude/Sotaycanhan', branch = arg('--nhanh') || 'sao-luu-du-lieu', dir = arg('--thu-muc');
-const keyFile = arg('--khoa-tep'), exp = arg('--xuat');
+const keyFile = arg('--khoa-tep'), exp = arg('--xuat'), who = arg('--nguoi');
 const secret = keyFile ? fs.readFileSync(keyFile, 'utf8').trim() : (process.env.SAO_LUU_KHOA || '');
 
 async function read(p) {
@@ -40,8 +41,19 @@ async function read(p) {
     if (!e) throw new Error('Không có bản sao số ' + exp);
     const plain = decrypt(JSON.parse(await read(e.tep)), secret);
     if (sha256(plain) !== e.sha256) throw new Error('SHA-256 không khớp – không xuất');
-    const out = `so-ca-nhan-sao-luu-${e.tuan}-${e.stt}.json`; fs.writeFileSync(out, JSON.stringify(JSON.parse(plain), null, 1));
-    console.log(`Đã giải mã bản #${e.stt} → ${path.resolve(out)} (mở app → Khôi phục từ tệp)`);
+    const snap = JSON.parse(plain), base = `so-ca-nhan-sao-luu-${e.tuan}-${e.stt}`;
+    if (!snap.multi) { const out = base + '.json'; fs.writeFileSync(out, JSON.stringify(snap, null, 1)); console.log(`Đã giải mã bản #${e.stt} → ${path.resolve(out)} (mở app → Khôi phục từ tệp)`); }
+    else { // nhiều tài khoản: mỗi người 1 tệp (khôi phục trong app của CHÍNH người đó)
+      const ppl = snap.nguoi || {}; let n = 0;
+      for (const [k, sn] of Object.entries(snap.users || {})) {
+        const p = ppl[k] || {}, id = p.id || (k === 'sync-db' ? 'chu' : k.replace(/^sync-db:/, ''));
+        if (who && id.toLowerCase() !== String(who).toLowerCase()) continue;
+        const out = base + '-' + id.replace(/[^\w.-]+/g, '_') + '.json'; fs.writeFileSync(out, JSON.stringify(sn, null, 1)); n++;
+        console.log(`Đã giải mã bản #${e.stt} · ${p.fullName || id} (${sn.count} mục) → ${path.resolve(out)}`);
+      }
+      if (!n) throw new Error(who ? 'Không có người có ID "' + who + '" trong bản sao này' : 'Bản sao không có dữ liệu người dùng');
+      console.log('Mở app bằng tài khoản tương ứng → Khôi phục từ tệp.');
+    }
   }
   process.exit(ok ? 0 : 2);
 })().catch(e => { console.error('Lỗi:', e.message); process.exit(1); });

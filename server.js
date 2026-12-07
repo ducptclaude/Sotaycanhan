@@ -105,11 +105,14 @@ const server = http.createServer((req, res) => {
   const bio = await openBioDB(store); // CSDL sinh trắc riêng (bảng scn_sinh_trac / tệp sinh-trac.json), tự tạo nếu chưa có
   const challenges = await openChallengeStore(store); // challenge WebAuthn: Postgres scn_challenge (dùng 1 lần, 5 phút) / bộ nhớ khi chạy thử
   auth = createAuth({ store, bio, challenges });
-  sync = createSync({ store, token: process.env.SYNC_TOKEN || '', allowOrigin: process.env.ALLOW_ORIGIN || '', onChange: c => push && push.onChange(c), check: h => auth.check(h) });
-  auth.setOnRevoke((mode, device) => { sync.dropStreams(mode, device); if (mode !== 'all' && push) push.removeDevices(mode, device); });
+  // Mỗi tài khoản (uid) một kho dữ liệu riêng: chủ = 'sync-db' (dữ liệu cũ giữ nguyên), thành viên = 'sync-db:<uid>'
+  sync = createSync({ store, token: process.env.SYNC_TOKEN || '', allowOrigin: process.env.ALLOW_ORIGIN || '', onChange: c => push && push.onChange(c), check: h => auth.check(h), dataKeyOf: uid => auth.dataKeyOf(uid) });
+  auth.setOnRevoke((mode, device, uid) => { sync.dropStreams(mode, device, uid); if (mode !== 'all' && push) push.removeDevices(mode, device, uid); });
+  auth.setHooks({ usage: uid => sync.usage(uid), onDeleteUser: uid => { sync.removeUser(uid); if (push) push.removeDevices('user', '', uid); } });
   const domain = process.env.RAILWAY_PUBLIC_DOMAIN || '';
-  push = createPush({ store, sync, isLive: d => sync.isLive(d), subject: process.env.PUSH_SUBJECT || (domain ? 'https://' + domain : 'mailto:so-ca-nhan@example.com') });
-  backup = createBackup({ store, sync, push });
+  push = createPush({ store, sync, isLive: d => sync.isLive(d), ownerUid: () => auth.ownerUid() || '_', subject: process.env.PUSH_SUBJECT || (domain ? 'https://' + domain : 'mailto:so-ca-nhan@example.com') });
+  const isAdmin = uid => uid === '_' || auth.roleOf(uid) === 'admin';
+  backup = createBackup({ store, sync, push, uids: () => auth.uids(), isAdmin, people: () => auth.people() });
   const _h = sync.handle; // /health: thêm nơi lưu trữ để kiểm tra từ xa
   sync.handle = (req, res) => {
     if (req.method === 'GET' && req.url.split('?')[0] === '/health') {
