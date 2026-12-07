@@ -10,8 +10,10 @@
 <script>/* 3 đường dẫn = 3 app trên web: /taichinh · /hoctap · /suckhoe (dùng chung tài khoản & dữ liệu với Sổ tổng "/") */(function(){var m={taichinh:'fin',hoctap:'learn',suckhoe:'life'},p=location.pathname.replace(/^\/+|\/+$/g,'').toLowerCase();if(!window.SCN_APP&&m[p]){window.SCN_APP=m[p];window.SCN_PATH='/'+p;}})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <script>if(window.SCN_PATH){document.querySelector('link[rel="manifest"]').href=window.SCN_PATH+'.webmanifest';document.title={fin:'Sổ Tài Chính',learn:'Sổ Học Tập',life:'Sổ Sức Khỏe & Đời Sống'}[window.SCN_APP];}</script>
+<link rel="icon" href="icons/favicon.ico?v=1.19.0" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=1.19.0">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=1.19.0">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=1.19.0">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=1.19.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1346,16 +1348,28 @@ body.ntf-on{overflow:hidden}
 /* ==== HẾT GIAO DIỆN 1.16 ==== */
 /* App riêng (VD App 1 Tài chính trên iOS): ẩn chuông thông báo tổng hợp của các mục khác */
 html[data-app="fin"] #hdrbell,html[data-app="learn"] #hdrbell{display:none} /* App Sức khỏe & Đời sống giữ chuông (nhắc nhở, uống thuốc) */
+/* --- 1.16.3: logo HappyLucky = PNG nền trong suốt, giữ tỷ lệ 1:1, không cắt tròn/bo góc, không đổi màu theo Sáng/Tối --- */
+.hdr-logo img,nav.tabs .nv-brand img,.lockbox .lk-brand img,.lockbox .lk-av.logo img,.lockbox .logo img{object-fit:contain;border-radius:0!important;box-shadow:none!important;background:none!important;filter:none}
+/* --- 1.16.4: ảnh đại diện + chấm trạng thái gộp 1 nút (xanh = đã đồng bộ · vàng = chưa đồng bộ · đỏ = ngoại tuyến) --- */
+#netpill[hidden]{display:none!important}
+button.acctbtn{padding:0;font:inherit;cursor:pointer;color:inherit}
+:root .acctbtn.st{overflow:visible}
+:root .acctbtn.st:after,:root[data-ui] .acctbtn.st:after{content:'';display:block;position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 2.5px var(--card,#fff);z-index:1}
+:root .acctbtn.st-off:after,:root[data-ui] .acctbtn.st-off:after{background:#dc2626}
+:root .acctbtn.st:is(.st-wait,.st-err,.st-sync):after,:root[data-ui] .acctbtn.st:is(.st-wait,.st-err,.st-sync):after{background:#eab308}
+.acctbtn.st-sync:after{animation:ntpulse 1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.acctbtn.st-sync:after{animation:none}}
+.acctbtn.pic .profile-avatar{border-radius:50%}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="hdr-l"><a class="hdr-logo" href="#tong-quan" aria-label="Trang chủ"><img src="icons/icon-192.png?v=1.19.0" alt=""></a><div>
+    <div class="hdr-l"><a class="hdr-logo" href="#tong-quan" aria-label="Trang chủ"><img src="assets/happylucky-logo-512.png?v=1.19.0" alt=""></a><div>
       <h1 id="title">Tổng quan</h1>
       <div class="sub" id="subtitle">Sổ cá nhân · Tài chính</div>
     </div></div>
-    <div class="hdr-r"><div id="hdr-right"></div><button type="button" class="hdrbell" id="hdrbell" data-act="notif-open" aria-haspopup="dialog" aria-expanded="false" aria-label="Thông báo" title="Thông báo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span class="bd" hidden></span></button><a class="acctbtn" id="acctbtn" href="#ca-nhan" aria-label="Tài khoản" title="Tài khoản">👤</a><button class="netpill dot" id="netpill" data-act="sys-open" aria-label="Trạng thái kết nối và dữ liệu"><i aria-hidden="true"></i></button></div>
+    <div class="hdr-r"><div id="hdr-right"></div><button type="button" class="hdrbell" id="hdrbell" data-act="notif-open" aria-haspopup="dialog" aria-expanded="false" aria-label="Thông báo" title="Thông báo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span class="bd" hidden></span></button><button type="button" class="acctbtn" id="acctbtn" data-act="sys-open" aria-label="Tài khoản & trạng thái" title="Tài khoản & trạng thái">👤</button><button class="netpill dot" id="netpill" data-act="sys-open" aria-label="Trạng thái kết nối và dữ liệu"><i aria-hidden="true"></i></button></div>
   </header>
   <div id="offbar"></div>
   <div id="note"></div>
@@ -1364,7 +1378,7 @@ html[data-app="fin"] #hdrbell,html[data-app="learn"] #hdrbell{display:none} /* A
 <button class="fab" id="fab" aria-label="Thêm" data-act="fab">+</button>
 <button class="syncfab none" id="syncfab" data-act="sync-now" aria-label="Đồng bộ ngay" title="Đồng bộ ngay" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 21v-5h5"/><path d="M3 12A9 9 0 0 1 18.4 5.6L21 8"/><path d="M21 3v5h-5"/></svg><span class="bd" hidden></span></button>
 <nav class="tabs" id="tabs" aria-label="Điều hướng chính">
-  <a class="nv-brand" href="#tong-quan" aria-label="Sổ Cá Nhân"><img src="icons/icon-192.png?v=1.19.0" alt=""><span><b>Sổ Cá Nhân</b><small>Quản lý cá nhân</small></span></a>
+  <a class="nv-brand" href="#tong-quan" aria-label="Sổ Cá Nhân"><img src="assets/happylucky-logo-512.png?v=1.19.0" alt=""><span><b>Sổ Cá Nhân</b><small>Quản lý cá nhân</small></span></a>
   <a href="#tong-quan" data-tab="home"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg></span>Trang chủ</a>
   <a href="#tai-chinh" data-tab="fin"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></span>Tài chính</a>
   <a href="#suc-khoe" data-tab="health"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></span>Sức khỏe</a>
@@ -1372,7 +1386,7 @@ html[data-app="fin"] #hdrbell,html[data-app="learn"] #hdrbell{display:none} /* A
   <button type="button" class="nv-more" data-act="more" aria-label="Mục khác: Lịch, Kế hoạch, Mục tiêu, Thói quen, Tài khoản…"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>Khác</button>
 </nav>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
-<div class="lock" id="lock"><div class="lockbox"><div class="hd"><div class="logo"><img src="icons/icon-192.png?v=1.19.0" alt=""><span>🔒</span></div><div class="brand">SỔ CÁ NHÂN</div><h2>Đang mở…</h2></div></div></div>
+<div class="lock" id="lock"><div class="lockbox"><div class="hd"><div class="logo"><img src="assets/happylucky-logo-512.png?v=1.19.0" alt=""><span>🔒</span></div><div class="brand">SỔ CÁ NHÂN</div><h2>Đang mở…</h2></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -2002,7 +2016,11 @@ function netUI() {
   const bar = document.getElementById('offbar'); if (bar) { bar.className = isOnline() ? '' : 'show'; bar.innerHTML = isOnline() ? '' : `📴 Mất kết nối Internet – bạn vẫn xem, nhập và sửa dữ liệu bình thường. ${MODE === 'idb' ? 'Mọi thay đổi đã lưu trên máy' + (IDB.cfg.url ? ' và sẽ tự đồng bộ khi có mạng.' : '.') : 'Thay đổi sẽ được gửi khi có mạng trở lại.'}`; }
   const sp = document.getElementById('sys-live'); if (sp) sp.innerHTML = sysStatusHTML();
   syncFabUI();
-  const ab = document.getElementById('acctbtn'); if (ab) { ab.style.display = MODE === 'idb' ? '' : 'none'; ab.classList.toggle('on', !!(AUTH.L && AUTH.L.on)); hdrAvatar(ab); }
+  const ab = document.getElementById('acctbtn'); if (ab) { const av = MODE === 'idb'; ab.style.display = av ? '' : 'none'; ab.classList.toggle('on', !!(AUTH.L && AUTH.L.on)); hdrAvatar(ab);
+    // 1.16.4: gộp ảnh đại diện + chấm trạng thái → 1 nút (chấm gắn góc ảnh). Khi chưa có ảnh đại diện (chế độ tạm) vẫn hiện chấm riêng.
+    ab.classList.remove('st-on', 'st-off', 'st-wait', 'st-err', 'st-sync'); ab.classList.add('st', 'st-' + k); ab.dataset.st = txt;
+    const al = 'Tài khoản · Trạng thái: ' + txt + '. Bấm để mở Ứng dụng & dữ liệu'; ab.setAttribute('aria-label', al); ab.title = 'Tài khoản · ' + txt;
+    p.hidden = av; }
 }
 // Nút đồng bộ nhanh (mũi tên xoay, trên nút +)
 let _syncSpinUntil = 0;
@@ -2272,9 +2290,9 @@ async function lockRender() {
   if (NATIVE) await nbioCheck();
   const isFace = NATIVE ? NBIO.type !== 1 : /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   const bioIco = isFace ? BIO_ICON.face : BIO_ICON.finger, bioLbl = NATIVE ? nbioName() : isFace ? 'Face ID / Touch ID (Passkey)' : 'Vân tay (Passkey)';
-  const top = `<div class="lk-top"><div class="lk-brand"><img src="icons/icon-192.png?v=${APP_VER}" alt=""><span>${esc(APP_NAME.toUpperCase())}</span></div>${prefUI(true)}</div>`;
+  const top = `<div class="lk-top"><div class="lk-brand"><img src="assets/happylucky-logo-512.png?v=${APP_VER}" alt=""><span>${esc(APP_NAME.toUpperCase())}</span></div>${prefUI(true)}</div>`;
   const photo = profileAvatar(L.avatar);
-  const avatar = (lock) => `<div class="lk-av ${photo || (ini && (mode !== 'login' || known)) ? '' : 'logo'}">${photo || (ini && (mode !== 'login' || known) ? `<span>${esc(ini)}</span>` : `<img src="icons/icon-192.png?v=${APP_VER}" alt="">`)}${lock ? '<i class="lk-lock">🔒</i>' : ''}</div>`;
+  const avatar = (lock) => `<div class="lk-av ${photo || (ini && (mode !== 'login' || known)) ? '' : 'logo'}">${photo || (ini && (mode !== 'login' || known) ? `<span>${esc(ini)}</span>` : `<img src="assets/happylucky-logo-512.png?v=${APP_VER}" alt="">`)}${lock ? '<i class="lk-lock">🔒</i>' : ''}</div>`;
   const greet = (mode !== 'login' || known)
     ? `<div class="lk-hi">${hello},</div><div class="lk-name noi18n">${esc(name || L.id || 'bạn')}</div>`
     : `<div class="lk-hi up">Kính chào Quý khách</div>`;
