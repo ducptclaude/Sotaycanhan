@@ -58,6 +58,21 @@
    "chain": "20bcaca93a8e7cb7776a40328d1c787f9c07cd220c755010cf25d25c49c22f72",
    "khoa": "ce407f7ed7ef",
    "ly_do": "weekly"
+  },
+  {
+   "stt": 5,
+   "tuan": "2026-W52",
+   "luc": "2026-12-22T04:41:10.866Z",
+   "tep": "sao-luu/2026/2026-W52-0005.json.enc",
+   "so_muc": 62,
+   "seq": 543,
+   "epoch": "abf47f259ae834e3",
+   "so_nguoi": 1,
+   "sha256": "63f360b73351c12391e37e8cfa42dd1419829b88a0a677a18cfcb217edac6296",
+   "truoc": "20bcaca93a8e7cb7776a40328d1c787f9c07cd220c755010cf25d25c49c22f72",
+   "chain": "7848ffdd7dfc0a8a2163c4b817e880d642a7cf20062b782d0e880cd201dc174b",
+   "khoa": "ce407f7ed7ef",
+   "ly_do": "weekly"
   }
  ]
 }
